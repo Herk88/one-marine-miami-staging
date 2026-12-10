@@ -3,6 +3,7 @@ import { createIcons, icons } from 'lucide';
 import { FLEET, ADDONS, CATERING_PLATTERS } from './data/catalog.js';
 import { I18N } from './data/i18n.js';
 import { calculateCharterQuote, getDefaultMultiDayEnd } from './lib/pricing.js';
+import { installGlobalClickTracking, trackCrmEvent, submitCrmLead } from './lib/crmClient.js';
 import { createHeroShowcase } from './components/heroShowcase.js';
 import { createGalleryModal } from './components/galleryModal.js';
 import { renderVesselReveal } from './components/vesselReveal.js';
@@ -142,12 +143,15 @@ window.addEventListener('DOMContentLoaded', () => {
     hero.loadVessel(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const name = FLEET.find((f) => f.id === id)?.name || '';
+    trackCrmEvent('vessel_preview', { page: 'home', vessel: name, language: state.lang });
     showToast(state.lang === 'es' ? `${name} en portada` : `Loaded ${name} in Hero Showcase`);
   };
 
   const handleBookVessel = (id) => {
     state.cart.vesselId = id;
     hero.loadVessel(id);
+    const name = FLEET.find((f) => f.id === id)?.name || '';
+    trackCrmEvent('vessel_customize', { page: 'home', vessel: name, language: state.lang });
     rerenderReveal();
     rerenderAddons();
     syncBuilders();
@@ -161,7 +165,10 @@ window.addEventListener('DOMContentLoaded', () => {
       state,
       onInspect3D: handleInspect3D,
       onBookVessel: handleBookVessel,
-      onOpenGallery: (title, subtitle, photos) => gallery.open(title, subtitle, photos),
+      onOpenGallery: (title, subtitle, photos) => {
+        trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: title, language: state.lang });
+        gallery.open(title, subtitle, photos);
+      },
       onSelectPackage: (dur) => {
         state.cart.duration = dur;
         syncBuilders();
@@ -176,7 +183,10 @@ window.addEventListener('DOMContentLoaded', () => {
       state,
       onInspect3D: handleInspect3D,
       onBookVessel: handleBookVessel,
-      onOpenGallery: (title, subtitle, photos) => gallery.open(title, subtitle, photos),
+      onOpenGallery: (title, subtitle, photos) => {
+        trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: title, language: state.lang });
+        gallery.open(title, subtitle, photos);
+      },
       refreshIcons,
     });
 
@@ -185,7 +195,10 @@ window.addEventListener('DOMContentLoaded', () => {
       state,
       onToggleAddon: handleToggleAddon,
       onAddCatering: handleAddCatering,
-      onOpenGallery: (title, subtitle, photos) => gallery.open(title, subtitle, photos),
+      onOpenGallery: (title, subtitle, photos) => {
+        trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: title, language: state.lang });
+        gallery.open(title, subtitle, photos);
+      },
       refreshIcons,
     });
 
@@ -323,7 +336,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('open-80ft-gallery')?.addEventListener('click', () => {
     const v80 = FLEET.find((f) => f.id === '80ft-azimut');
-    if (v80) gallery.open(v80.name, `${v80.marina} · ${v80.photos.length} Photos`, v80.photos);
+    if (v80) {
+      trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: v80.name, language: state.lang });
+      gallery.open(v80.name, `${v80.marina} · ${v80.photos.length} Photos`, v80.photos);
+    }
   });
 
   // Dribbble 5-field Quick Finder below Hero
@@ -349,6 +365,11 @@ window.addEventListener('DOMContentLoaded', () => {
     syncBuilders();
 
     const matched = document.getElementById('fleet-count')?.textContent || '0';
+    trackCrmEvent('quick_finder_search', {
+      page: 'home',
+      label: `${dur} | ${marina} | ${price}`,
+      language: state.lang,
+    });
     showToast(
       state.lang === 'es'
         ? `${matched} yate(s) filtrados y cotizador actualizado`
@@ -357,8 +378,14 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' });
   });
 
-  document.getElementById('cta-open-builder')?.addEventListener('click', openCartDrawer);
-  document.getElementById('hero-schedule-btn')?.addEventListener('click', openCartDrawer);
+  document.getElementById('cta-open-builder')?.addEventListener('click', () => {
+    trackCrmEvent('cart_drawer_open', { page: 'home', label: 'cta-banner', language: state.lang });
+    openCartDrawer();
+  });
+  document.getElementById('hero-schedule-btn')?.addEventListener('click', () => {
+    trackCrmEvent('cart_drawer_open', { page: 'home', label: 'hero-reserve', language: state.lang });
+    openCartDrawer();
+  });
 
   // Scrolled Header Surface (transparent over hero -> crisp dark glass over white sections)
   const siteHeader = document.getElementById('site-header');
@@ -411,7 +438,10 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   // Cart drawer controls
-  document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+  document.getElementById('open-cart-btn').addEventListener('click', () => {
+    trackCrmEvent('cart_drawer_open', { page: 'home', label: 'header-book-now', language: state.lang });
+    openCartDrawer();
+  });
   document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
   document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
   document.getElementById('cart-browse-addons').addEventListener('click', closeCartDrawer);
@@ -477,6 +507,23 @@ window.addEventListener('DOMContentLoaded', () => {
       estimatedTotal: `$${quote.finalTotal.toLocaleString()}`,
       ...contact,
     });
+    await submitCrmLead({
+      formName: 'charter-request',
+      sourcePage: 'index.html',
+      occasion: 'Private Charter',
+      vessel: quote.vessel.name,
+      marina: quote.vessel.marina,
+      duration: quote.durationKey,
+      date: state.cart.date,
+      endDate: state.cart.endDate || '',
+      startTime: state.cart.startTime,
+      guests: quote.guests,
+      addons: quote.selectedAddons.map((a) => a.name).join(', '),
+      catering: quote.selectedCatering.map((c) => `${c.qty}x ${c.name} (${c.sizeLabel})`).join(', '),
+      estimatedTotal: quote.finalTotal,
+      language: state.lang,
+      ...contact,
+    });
 
     document.getElementById('charter-whatsapp-link').href = buildWhatsAppQuoteUrl(state, contact);
     document.getElementById('charter-confirm-summary').textContent =
@@ -525,7 +572,17 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('offer-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    await postNetlifyForm('first-charter-offer', Object.fromEntries(fd.entries()));
+    const data = Object.fromEntries(fd.entries());
+    await postNetlifyForm('first-charter-offer', data);
+    await submitCrmLead({
+      formName: 'first-charter-offer',
+      sourcePage: 'index.html',
+      occasion: '10% First Charter Offer',
+      name: `${data.firstName || ''} ${data.lastName || ''}`.trim(),
+      email: data.email || '',
+      phone: data.phone || '',
+      language: state.lang,
+    });
     state.cart.firstCharterDiscount = true;
     syncBuilders();
     closeOffer();
@@ -546,7 +603,20 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('mgmt-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    await postNetlifyForm('vessel-management', Object.fromEntries(fd.entries()));
+    const data = Object.fromEntries(fd.entries());
+    await postNetlifyForm('vessel-management', data);
+    await submitCrmLead({
+      formName: 'vessel-management',
+      sourcePage: 'index.html',
+      occasion: `Vessel Management (${data.tier || 'Gold'})`,
+      name: data.ownerName || '',
+      email: data.email || '',
+      phone: data.phone || '',
+      vessel: data.vesselSpecs || '',
+      marina: data.preferredMarina || '',
+      notes: `Tier: ${data.tier || 'Gold'}`,
+      language: state.lang,
+    });
     closeMgmt();
     e.target.reset();
     showToast(
@@ -582,6 +652,7 @@ window.addEventListener('DOMContentLoaded', () => {
   rerenderMarinasFaq();
   rerenderCart();
   hero.init();
+  installGlobalClickTracking('home');
   if (urlParams.get('lang') === 'es') {
     applyLanguage('es');
   } else {

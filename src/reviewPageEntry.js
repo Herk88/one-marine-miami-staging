@@ -2,6 +2,7 @@ import './styles/main.css';
 import { createIcons, icons } from 'lucide';
 import { GOOGLE_REVIEW_URL, REVIEW_PROMPTS } from './data/reviews.js';
 import { postNetlifyForm } from './components/charterBuilder.js';
+import { installGlobalClickTracking, trackCrmEvent, submitCrmFeedback } from './lib/crmClient.js';
 
 function initGuestReviewPage() {
   const params = new URLSearchParams(window.location.search);
@@ -163,6 +164,12 @@ function initGuestReviewPage() {
     document.querySelectorAll('.rv-star-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedRating = Number(btn.dataset.star);
+        trackCrmEvent('review_star_selected', {
+          page: 'review',
+          vessel: yacht,
+          label: `${selectedRating} stars`,
+          language: lang,
+        });
         feedbackSent = false;
         render();
       });
@@ -184,7 +191,9 @@ function initGuestReviewPage() {
     document.getElementById('rv-private-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      await postNetlifyForm('post-charter-feedback', Object.fromEntries(fd.entries()));
+      const data = Object.fromEntries(fd.entries());
+      await postNetlifyForm('post-charter-feedback', data);
+      await submitCrmFeedback(data);
       feedbackSent = true;
       render();
     });
@@ -193,6 +202,7 @@ function initGuestReviewPage() {
   };
 
   render();
+  installGlobalClickTracking('review');
 }
 
 window.addEventListener('DOMContentLoaded', initGuestReviewPage);

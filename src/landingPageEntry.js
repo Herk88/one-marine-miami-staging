@@ -3,6 +3,7 @@ import { createIcons, icons } from 'lucide';
 import { FLEET, ADDONS, MANAGEMENT_TIERS } from './data/catalog.js';
 import { LANDING_PAGES, LANDING_PAGE_ORDER } from './data/landingPages.js';
 import { postNetlifyForm } from './components/charterBuilder.js';
+import { installGlobalClickTracking, submitCrmLead } from './lib/crmClient.js';
 
 function getInitialLang() {
   const q = new URLSearchParams(window.location.search).get('lang');
@@ -361,6 +362,18 @@ function renderLandingPage() {
       const fd = new FormData(e.target);
       const data = Object.fromEntries(fd.entries());
       await postNetlifyForm('landing-page-inquiry', data);
+      await submitCrmLead({
+        formName: 'landing-page-inquiry',
+        sourcePage: `${page.slug}.html`,
+        occasion: copy.navLabel,
+        vessel: data.vesselInterest || '',
+        date: data.preferredDate || '',
+        name: data.name || '',
+        phone: data.phone || '',
+        email: data.email || '',
+        notes: data.notes || '',
+        language: lang,
+      });
       const waText = `${copy.whatsappText}\n• Yacht: ${data.vesselInterest}\n• Date: ${data.preferredDate || 'Flexible'}\n• Name: ${data.name} | ${data.phone}\n• Notes: ${data.notes || '-'}`;
       const doneBox = document.getElementById('lp-form-done');
       document.getElementById('lp-done-summary').textContent = isEs
@@ -375,6 +388,7 @@ function renderLandingPage() {
   };
 
   render();
+  installGlobalClickTracking(slug);
 }
 
 window.addEventListener('DOMContentLoaded', renderLandingPage);

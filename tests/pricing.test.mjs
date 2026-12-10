@@ -14,6 +14,15 @@ import {
   buildReviewRequestMessage,
 } from '../src/data/reviews.js';
 import {
+  PIPELINE_STATUSES,
+  DEFAULT_TEST_SCENARIOS,
+  normalizeCrmEndpoint,
+  buildLeadPayload,
+  buildEventPayload,
+  buildFeedbackPayload,
+  computeFunnelMetrics,
+} from '../src/lib/crmClient.js';
+import {
   filterFleet,
   calculateCharterQuote,
   isWeekdayRate,
@@ -294,4 +303,80 @@ test('11. Reviews section data, post-charter link builder & HTML tools are valid
 
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'review.html')));
   assert.ok(fs.existsSync(path.join(ROOT_DIR, 'review-request.html')));
+});
+
+test('12. CRM client helpers, 3 [TEST] scenarios & Apps Script files are valid', () => {
+  assert.equal(PIPELINE_STATUSES.length, 7);
+  assert.equal(DEFAULT_TEST_SCENARIOS.length, 3);
+  for (const s of DEFAULT_TEST_SCENARIOS) {
+    assert.ok(s.name.includes('[TEST]') && s.notes.includes('[TEST'), `Missing [TEST] tag on ${s.leadId}`);
+    assert.ok(PIPELINE_STATUSES.includes(s.status), `Invalid status on ${s.leadId}`);
+  }
+
+  assert.equal(normalizeCrmEndpoint(' https://script.google.com/macros/s/ABC/exec '), 'https://script.google.com/macros/s/ABC/exec');
+  assert.equal(normalizeCrmEndpoint('http://insecure.example.com'), '');
+
+  const lead = buildLeadPayload({
+    formName: 'charter-request',
+    sourcePage: 'birthdays.html',
+    vessel: '65FT Azimut Lchaim',
+    estimatedTotal: '$3,850',
+    name: '[TEST] Alex Rivera',
+    guests: '10',
+  });
+  assert.equal(lead.kind, 'lead');
+  assert.equal(lead.estimatedTotal, 3850);
+  assert.equal(lead.isTest, true);
+  assert.ok(lead.leadId.startsWith('OMM-'));
+
+  const events = [
+    buildEventPayload({ eventType: 'page_view', page: 'home' }),
+    buildEventPayload({ eventType: 'page_view', page: 'birthdays' }),
+    buildEventPayload({ eventType: 'vessel_preview', page: 'home', vessel: '80FT Azimut' }),
+    buildEventPayload({ eventType: 'cart_drawer_open', page: 'home' }),
+    buildEventPayload({ eventType: 'whatsapp_click', page: 'home' }),
+  ];
+  const metrics = computeFunnelMetrics(events, DEFAULT_TEST_SCENARIOS);
+  assert.equal(metrics.pageViews, 2);
+  assert.equal(metrics.vesselInteractions, 1);
+  assert.equal(metrics.builderStarts, 1);
+  assert.equal(metrics.whatsappClicks, 1);
+  assert.equal(metrics.leadsCount, 3);
+  assert.equal(metrics.pipelineValue, 3850 + 8950 + 1349);
+
+  const fb = buildFeedbackPayload({ rating: 3, guest: 'Sam', message: 'AC needed check' });
+  assert.equal(fb.kind, 'feedback');
+  assert.equal(fb.rating, 3);
+
+  const codeGs = fs.readFileSync(path.join(ROOT_DIR, 'apps-script/Code.gs'), 'utf8');
+  assert.ok(codeGs.includes('function setupSheets()'));
+  assert.ok(codeGs.includes('function doPost('));
+  assert.ok(codeGs.includes('function doGet('));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'apps-script/SETUP-GUIDE.md')));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'crm.html')));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'src/crmEntry.js')));
+});
+
+test('13. Multi-page Vite config & CRM tracking wiring across all entry modules', () => {
+  const viteCfg = fs.readFileSync(path.join(ROOT_DIR, 'vite.config.js'), 'utf8');
+  for (const htmlFile of [
+    'index.html',
+    'birthdays.html',
+    'bachelorettes.html',
+    'sandbar-trips.html',
+    'corporate-events.html',
+    'proposals.html',
+    'yacht-management.html',
+    'review.html',
+    'review-request.html',
+    'crm.html',
+  ]) {
+    assert.ok(viteCfg.includes(htmlFile), `vite.config.js missing entry: ${htmlFile}`);
+  }
+
+  for (const entry of ['src/main.js', 'src/landingPageEntry.js', 'src/reviewPageEntry.js']) {
+    const src = fs.readFileSync(path.join(ROOT_DIR, entry), 'utf8');
+    assert.ok(src.includes('crmClient.js'), `${entry} does not import crmClient.js`);
+    assert.ok(src.includes('installGlobalClickTracking'), `${entry} does not wire installGlobalClickTracking`);
+  }
 });

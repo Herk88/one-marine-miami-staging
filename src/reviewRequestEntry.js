@@ -40,12 +40,14 @@ function initReviewRequestTool() {
   const app = document.getElementById('review-request-app');
   if (!app) return;
 
-  let guest = '';
-  let phone = '';
-  let email = '';
-  let yacht = FLEET[6]?.name || FLEET[0].name;
-  let occasion = OCCASIONS[0].en;
-  let lang = 'en';
+  const params = new URLSearchParams(window.location.search);
+  let guest = (params.get('guest') || '').trim();
+  let phone = (params.get('phone') || '').trim();
+  let email = (params.get('email') || '').trim();
+  let yacht = (params.get('yacht') || '').trim() || FLEET[6]?.name || FLEET[0].name;
+  let lang = params.get('lang') === 'es' ? 'es' : 'en';
+  const paramOccasion = (params.get('occasion') || '').trim();
+  let occasion = paramOccasion || (lang === 'es' ? OCCASIONS[0].es : OCCASIONS[0].en);
   let statusMsg = '';
   let history = loadHistory();
 

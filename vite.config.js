@@ -46,6 +46,7 @@ export default defineConfig({
           yachtManagement: resolve(__dirname, 'yacht-management.html'),
           review: resolve(__dirname, 'review.html'),
           reviewRequest: resolve(__dirname, 'review-request.html'),
+          crm: resolve(__dirname, 'crm.html'),
         },
         output: {
           manualChunks: {
