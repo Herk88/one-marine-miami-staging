@@ -5,6 +5,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { FLEET, ADDONS, CATERING_PLATTERS, MARINAS } from '../src/data/catalog.js';
+import { LANDING_PAGES, LANDING_PAGE_ORDER } from '../src/data/landingPages.js';
+import {
+  REVIEW_STATS,
+  CREDENTIALS,
+  REVIEWS,
+  buildGuestReviewUrl,
+  buildReviewRequestMessage,
+} from '../src/data/reviews.js';
 import {
   filterFleet,
   calculateCharterQuote,
@@ -14,6 +22,7 @@ import {
 } from '../src/lib/pricing.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 test('1. filterFleet Under $2,000 returns all 3 eligible vessels', () => {
@@ -230,4 +239,59 @@ test('9. Filesystem asset integrity: every image referenced in catalog.js and in
     const stat = fs.statSync(fullPath);
     assert.ok(stat.size > 0, `Empty asset (0 bytes): ${fullPath}`);
   }
+});
+
+test('10. All 6 occasion landing pages have bilingual EN/ES copy, valid fleet/addon IDs, assets & HTML shells', () => {
+  assert.equal(LANDING_PAGE_ORDER.length, 6);
+  const fleetIds = new Set(FLEET.map((v) => v.id));
+  const addonIds = new Set(ADDONS.map((a) => a.id));
+
+  for (const slug of LANDING_PAGE_ORDER) {
+    const page = LANDING_PAGES[slug];
+    assert.ok(page, `Missing landing page config: ${slug}`);
+    assert.ok(page.en?.titleHtml && page.es?.titleHtml, `Missing EN/ES titleHtml on ${slug}`);
+    assert.ok(page.en.pillars.length >= 4 && page.es.pillars.length >= 4, `Missing 4+ pillars on ${slug}`);
+    assert.ok(page.en.itinerary.length >= 4 && page.es.itinerary.length >= 4, `Missing 4+ itinerary steps on ${slug}`);
+    assert.ok(page.en.faqs.length >= 3 && page.es.faqs.length >= 3, `Missing 3+ FAQs on ${slug}`);
+
+    for (const fid of page.fleetIds) {
+      assert.ok(fleetIds.has(fid), `Invalid fleet ID ${fid} in ${slug}`);
+    }
+    for (const aid of page.addonIds) {
+      assert.ok(addonIds.has(aid), `Invalid addon ID ${aid} in ${slug}`);
+    }
+
+    const heroFile = path.join(PUBLIC_DIR, page.heroImg.replace(/^\//, ''));
+    assert.ok(fs.existsSync(heroFile), `Missing landing heroImg: ${heroFile}`);
+
+    const htmlFile = path.join(ROOT_DIR, `${slug}.html`);
+    assert.ok(fs.existsSync(htmlFile), `Missing landing HTML shell: ${htmlFile}`);
+  }
+});
+
+test('11. Reviews section data, post-charter link builder & HTML tools are valid', () => {
+  assert.equal(REVIEW_STATS.rating, '5.0');
+  assert.equal(CREDENTIALS.length, 4);
+  const featured = REVIEWS.find((r) => r.featured);
+  assert.ok(featured && featured.author === 'Natalia Guzman', 'Featured Natalia Guzman review missing');
+
+  const url = buildGuestReviewUrl({
+    origin: 'https://herk88.github.io',
+    basePath: '/one-marine-miami-staging/',
+    guest: 'Sofia Perez',
+    yacht: '65FT Azimut Lchaim',
+    occasion: 'Birthday Charter',
+    lang: 'es',
+  });
+  assert.ok(url.startsWith('https://herk88.github.io/one-marine-miami-staging/review.html?'));
+  assert.ok(url.includes('guest=Sofia+Perez') || url.includes('guest=Sofia%20Perez'));
+  assert.ok(url.includes('lang=es'));
+
+  const msgEn = buildReviewRequestMessage({ guest: 'Alex', yacht: '80FT Azimut', lang: 'en', reviewUrl: url });
+  const msgEs = buildReviewRequestMessage({ guest: 'Alex', yacht: '80FT Azimut', lang: 'es', reviewUrl: url });
+  assert.ok(msgEn.includes('Alex') && msgEn.includes(url));
+  assert.ok(msgEs.includes('Gracias') && msgEs.includes(url));
+
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'review.html')));
+  assert.ok(fs.existsSync(path.join(ROOT_DIR, 'review-request.html')));
 });

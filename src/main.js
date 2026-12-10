@@ -10,6 +10,7 @@ import { renderFleetSection, updateFleetFilterPills } from './components/fleetSe
 import { renderInlineBuilder } from './components/inlineBuilder.js';
 import { renderAddonsSection } from './components/addonsSection.js';
 import { renderManagementSection } from './components/managementSection.js';
+import { renderReviewsSection } from './components/reviewsSection.js';
 import { renderMarinasAndFaq } from './components/marinasFaqSection.js';
 import {
   renderCharterBuilder,
@@ -202,6 +203,8 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshIcons,
     });
 
+  const rerenderReviews = () => renderReviewsSection({ state, refreshIcons });
+
   const rerenderMarinasFaq = () =>
     renderMarinasAndFaq({
       state,
@@ -298,6 +301,7 @@ window.addEventListener('DOMContentLoaded', () => {
     rerenderFleet();
     rerenderAddons();
     rerenderManagement();
+    rerenderReviews();
     rerenderMarinasFaq();
     syncBuilders();
     refreshIcons();
@@ -560,14 +564,27 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Apply deep-linked ?vessel=... & ?lang=es from occasion landing pages
+  const urlParams = new URLSearchParams(window.location.search);
+  const deepVessel = urlParams.get('vessel');
+  if (deepVessel && FLEET.some((v) => v.id === deepVessel)) {
+    state.cart.vesselId = deepVessel;
+    cartSelect.value = deepVessel;
+  }
+
   // Initial renders
   rerenderReveal();
   rerenderFleet();
   rerenderInlineBuilder();
   rerenderAddons();
   rerenderManagement();
+  rerenderReviews();
   rerenderMarinasFaq();
   rerenderCart();
   hero.init();
-  refreshIcons();
+  if (urlParams.get('lang') === 'es') {
+    applyLanguage('es');
+  } else {
+    refreshIcons();
+  }
 });

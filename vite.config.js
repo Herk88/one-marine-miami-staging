@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'path';
 
 function rewritePublicBase(base) {
   if (!base || base === '/') return null;
@@ -31,16 +32,27 @@ export default defineConfig({
   preview: {
     allowedHosts: true,
   },
-  build: {
-    outDir: 'dist',
-    assetsInlineLimit: 4096,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          three: ['three'],
-          lucide: ['lucide'],
+    build: {
+      outDir: 'dist',
+      assetsInlineLimit: 4096,
+      rollupOptions: {
+        input: {
+          main: resolve(__dirname, 'index.html'),
+          birthdays: resolve(__dirname, 'birthdays.html'),
+          bachelorettes: resolve(__dirname, 'bachelorettes.html'),
+          sandbarTrips: resolve(__dirname, 'sandbar-trips.html'),
+          corporateEvents: resolve(__dirname, 'corporate-events.html'),
+          proposals: resolve(__dirname, 'proposals.html'),
+          yachtManagement: resolve(__dirname, 'yacht-management.html'),
+          review: resolve(__dirname, 'review.html'),
+          reviewRequest: resolve(__dirname, 'review-request.html'),
+        },
+        output: {
+          manualChunks: {
+            three: ['three'],
+            lucide: ['lucide'],
+          },
         },
       },
     },
-  },
 });

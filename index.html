@@ -144,6 +144,26 @@
     <input type="text" name="vesselSpecs" />
     <input type="text" name="preferredMarina" />
   </form>
+  <form name="landing-page-inquiry" data-netlify="true" hidden>
+    <input type="text" name="occasion" />
+    <input type="text" name="language" />
+    <input type="text" name="name" />
+    <input type="tel" name="phone" />
+    <input type="email" name="email" />
+    <input type="date" name="preferredDate" />
+    <input type="text" name="vesselInterest" />
+    <textarea name="notes"></textarea>
+  </form>
+  <form name="post-charter-feedback" data-netlify="true" hidden>
+    <input type="text" name="rating" />
+    <input type="text" name="guest" />
+    <input type="text" name="yacht" />
+    <input type="text" name="occasion" />
+    <input type="text" name="language" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <textarea name="message"></textarea>
+  </form>
 
   <!-- FLOATING VANTA-STYLE TRANSLUCENT-TO-DARK HEADER -->
   <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-gradient-to-b from-black/65 to-transparent">
@@ -193,6 +213,7 @@
       <a href="#charter-builder" data-i18n="nav_builder" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Builder</a>
       <a href="#addons" data-i18n="nav_addons" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Add-Ons</a>
       <a href="#management" data-i18n="nav_management" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Management</a>
+      <a href="#reviews" data-i18n="nav_reviews" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Reviews</a>
       <a href="#marinas" data-i18n="nav_marinas" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Marinas</a>
       <a href="#faq" data-i18n="nav_faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">FAQ</a>
       <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DDD0BE]">
@@ -379,6 +400,18 @@
                 <i data-lucide="external-link" class="w-3 h-3"></i>
               </a>
             </div>
+          </div>
+        </div>
+        <!-- Curated Occasion & Management Landing Page Strip -->
+        <div class="mt-12 pt-8 border-t border-[#D8A96B]/20 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-[#D8A96B] font-semibold" data-i18n="exp_bar_label">Curated Miami Experiences</span>
+          <div class="flex flex-wrap gap-2">
+            <a href="./birthdays.html" data-i18n="exp_birthdays" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Birthdays</a>
+            <a href="./bachelorettes.html" data-i18n="exp_bachelorettes" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Bachelorettes</a>
+            <a href="./sandbar-trips.html" data-i18n="exp_sandbar" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Sandbar Trips</a>
+            <a href="./corporate-events.html" data-i18n="exp_corporate" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Corporate Events</a>
+            <a href="./proposals.html" data-i18n="exp_proposals" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Proposals</a>
+            <a href="./yacht-management.html" data-i18n="exp_management" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Yacht Management</a>
           </div>
         </div>
       </div>
@@ -636,6 +669,25 @@
       </div>
     </section>
 
+    <!-- VERIFIED REVIEWS & USCG CREDENTIALS SECTION (#reviews) -->
+    <section id="reviews" class="bg-[#1C1510] text-[#FAF3E8] py-24 sm:py-28 border-t border-[#D8A96B]/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="reviews_eyebrow">Verified Client Trust</span>
+            <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] mt-2" data-i18n="reviews_title">
+              5.0 ★ Miami <span class="italic text-[#F3D9AD]">Charter Reviews</span>
+            </h2>
+          </div>
+          <p class="text-sm text-[#DDD0BE] max-w-md" data-i18n="reviews_sub">24 verified 5-star Google reviews across private birthday, bachelorette, sandbar, and executive corporate charters.</p>
+        </div>
+
+        <div id="reviews-credentials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="reviews-featured"></div>
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
     <!-- DEPARTURE POINTS (MARINAS - DEEP OBSIDIAN #140F0C) -->
     <section id="marinas" class="bg-[#140F0C] text-[#FAF3E8] py-24 sm:py-28 border-t border-[#D8A96B]/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -742,7 +794,20 @@
             <a href="#charter-builder" class="hover:text-[#FAF3E8]">Builder</a>
             <a href="#addons" class="hover:text-[#FAF3E8]">Add-Ons</a>
             <a href="#management" class="hover:text-[#FAF3E8]">Management</a>
+            <a href="#reviews" class="hover:text-[#FAF3E8]">Reviews</a>
             <a href="#faq" class="hover:text-[#FAF3E8]">FAQ</a>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-1 text-[11px] text-[#BFA992]">
+            <a href="./birthdays.html" class="hover:text-[#F3D9AD]">Birthdays</a>
+            <a href="./bachelorettes.html" class="hover:text-[#F3D9AD]">Bachelorettes</a>
+            <a href="./sandbar-trips.html" class="hover:text-[#F3D9AD]">Sandbar</a>
+            <a href="./corporate-events.html" class="hover:text-[#F3D9AD]">Corporate</a>
+            <a href="./proposals.html" class="hover:text-[#F3D9AD]">Proposals</a>
+            <a href="./yacht-management.html" class="hover:text-[#F3D9AD]">Management</a>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-1 text-[11px]">
+            <a href="./review.html" data-i18n="footer_leave_review" class="text-[#F3D9AD] hover:underline">Leave a Review</a>
+            <a href="./review-request.html" data-i18n="footer_crew_review" class="text-[#BFA992] hover:text-[#FAF3E8]">Crew Review Request Tool</a>
           </div>
         </div>
 
