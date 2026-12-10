@@ -207,19 +207,28 @@
 
   <main id="top">
 
-    <!-- VANTA-STYLE FULL-BLEED LIVE VIDEO HERO -->
-    <section id="studio-3d" class="relative min-h-[100svh] sm:h-[100svh] sm:min-h-[680px] sm:max-h-[920px] bg-[#021019] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-7 sm:pb-10">
+    <!-- FULL-BLEED DESKTOP / UNCROPPED FULL-YACHT MOBILE LIVE VIDEO HERO -->
+    <section id="studio-3d" class="relative bg-[#050608] overflow-hidden flex flex-col pt-[72px] pb-8 sm:pt-24 sm:pb-10 sm:h-[100svh] sm:min-h-[680px] sm:max-h-[920px] sm:justify-between">
+      <!-- Mobile-Only Soft Ambient Sunset Glow Behind Header & Video Seam -->
+      <img
+        src="/media/hero/hero-poster.jpg?v=2"
+        alt=""
+        aria-hidden="true"
+        class="sm:hidden pointer-events-none absolute inset-x-0 top-0 h-[340px] w-full object-cover blur-2xl opacity-35 scale-110"
+      />
+
       <!-- Live Looping HD Ocean & Yacht Video + Preview Photo Layers -->
-      <div class="absolute inset-0 z-0 overflow-hidden">
+      <div class="relative w-full aspect-video overflow-hidden bg-[#050608] sm:absolute sm:inset-0 sm:aspect-auto sm:h-full z-0">
         <video
           id="hero-video"
           autoplay
           muted
           loop
           playsinline
+          webkit-playsinline
           preload="auto"
           poster="/media/hero/hero-poster.jpg?v=2"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
+          class="absolute inset-0 w-full h-full object-contain sm:object-cover object-center transition-opacity duration-700 opacity-100"
         >
           <source src="/media/hero/hero-video.mp4?v=2" type="video/mp4" />
         </video>
@@ -227,23 +236,26 @@
           id="hero-img-a"
           src="/media/fleet/65ft-azimut-lchaim/0001.jpg"
           alt="One Marine Miami Yacht Preview"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          class="absolute inset-0 w-full h-full object-contain sm:object-cover object-center transition-opacity duration-700 opacity-0"
         />
         <img
           id="hero-img-b"
           src="/media/fleet/80ft-azimut/1.jpg"
           alt="Miami Yacht Charter"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          class="absolute inset-0 w-full h-full object-contain sm:object-cover object-center transition-opacity duration-700 opacity-0"
         />
+        <!-- Mobile-Only Feathered Top/Bottom Blend Into Obsidian -->
+        <div class="sm:hidden pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#050608]/80 to-transparent"></div>
+        <div class="sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#050608] to-transparent"></div>
       </div>
 
-      <!-- Delicate Top & Bottom Edge Gradients Only (Center ~80% Sunset & Yacht Completely Unobstructed) -->
-      <div class="pointer-events-none absolute top-0 inset-x-0 h-32 z-10 bg-gradient-to-b from-black/60 via-black/20 to-transparent"></div>
-      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-56 z-10 bg-gradient-to-t from-[#050608] via-[#050608]/55 to-transparent"></div>
+      <!-- Desktop-Only Delicate Top & Bottom Edge Gradients -->
+      <div class="hidden sm:block pointer-events-none absolute top-0 inset-x-0 h-32 z-10 bg-gradient-to-b from-black/60 via-black/20 to-transparent"></div>
+      <div class="hidden sm:block pointer-events-none absolute bottom-0 inset-x-0 h-56 z-10 bg-gradient-to-t from-[#050608] via-[#050608]/55 to-transparent"></div>
 
-      <!-- Unobstructed Low-Profile Bottom Waterline Bar -->
-      <div class="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-10 flex-1 flex flex-col justify-end">
-        <div class="mt-auto flex flex-col md:flex-row md:items-end justify-between gap-5 pt-6">
+      <!-- Unobstructed Low-Profile Bottom Waterline Bar (Below Video on Mobile, Bottom Edge on Desktop) -->
+      <div class="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-5 sm:pt-0 sm:flex-1 sm:flex sm:flex-col sm:justify-end">
+        <div class="sm:mt-auto flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-5 sm:pt-6">
           <div class="hero-anim-left max-w-[680px]">
             <p data-i18n="hero_min_eyebrow" class="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#C9A96E] font-semibold">
               ONE MARINE · MIAMI BEACH · BISCAYNE BAY
