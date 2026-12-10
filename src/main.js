@@ -275,8 +275,8 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.addon-cat-btn').forEach((b) => {
       b.className =
         b.dataset.addonCat === state.addonCategory
-          ? 'addon-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#C9A96E] text-[#050608]'
-          : 'addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#C9A96E]/50 hover:text-white';
+          ? 'addon-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#D8A96B] text-[#140F0C]'
+          : 'addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white';
     });
   }
 
@@ -361,10 +361,10 @@ window.addEventListener('DOMContentLoaded', () => {
   const syncHeaderScroll = () => {
     if (!siteHeader) return;
     const scrolled = window.scrollY > 40;
-    siteHeader.classList.toggle('bg-black/85', scrolled);
+    siteHeader.classList.toggle('bg-[#140F0C]/90', scrolled);
     siteHeader.classList.toggle('backdrop-blur-xl', scrolled);
     siteHeader.classList.toggle('border-b', scrolled);
-    siteHeader.classList.toggle('border-white/10', scrolled);
+    siteHeader.classList.toggle('border-[#D8A96B]/20', scrolled);
     siteHeader.classList.toggle('shadow-xl', scrolled);
   };
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });

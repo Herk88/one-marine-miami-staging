@@ -28,7 +28,7 @@ export function renderFleetSection({
       state.lang === 'es'
         ? 'Ningún yate coincide con esta combinación. Prueba restablecer los filtros.'
         : 'No vessels match this combination. Try resetting filters.';
-    grid.innerHTML = `<div class="col-span-full text-center py-16 bg-[#0B0C10] border border-[#C9A96E]/20 rounded-xl text-white/60 text-sm">${emptyMsg}</div>`;
+    grid.innerHTML = `<div class="col-span-full text-center py-16 bg-[#1C1510] border border-[#D8A96B]/20 rounded-xl text-white/60 text-sm">${emptyMsg}</div>`;
     return;
   }
 
@@ -52,19 +52,19 @@ export function renderFleetSection({
     const card = document.createElement('article');
     card.className = `${
       isFlagshipSpan ? 'lg:col-span-2 min-h-[420px] sm:min-h-[490px]' : 'min-h-[390px] sm:min-h-[440px]'
-    } relative rounded-xl overflow-hidden border border-[#C9A96E]/20 hover:border-[#C9A96E]/65 transition-all duration-500 group bg-[#0B0C10] flex flex-col justify-between`;
+    } relative rounded-xl overflow-hidden border border-[#D8A96B]/20 hover:border-[#D8A96B]/65 transition-all duration-500 group bg-[#1C1510] flex flex-col justify-between`;
 
     const hi = isEs ? v.highlightEs : v.highlight;
 
     card.innerHTML = `
       <img src="${v.img}" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 cursor-pointer open-gallery-trigger" data-gallery="${v.id}" loading="lazy" />
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050608] via-[#050608]/55 to-black/25"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/55 to-black/25"></div>
 
       <!-- Top Meta Bar -->
       <div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-2">
-        <span class="px-3.5 py-1 rounded-full bg-[#050608]/75 backdrop-blur-md border border-[#C9A96E]/30 text-[10px] uppercase tracking-[0.2em] font-medium text-[#E5CFA3]">${v.marina}</span>
-        <button type="button" data-gallery="${v.id}" class="open-gallery-btn px-3 py-1 rounded-full bg-[#050608]/70 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[0.14em] text-[#F5EFE6]/85 hover:border-[#C9A96E] hover:text-[#E5CFA3] transition-colors inline-flex items-center gap-1.5">
-          <i data-lucide="camera" class="w-3 h-3 text-[#C9A96E]"></i>
+        <span class="px-3.5 py-1 rounded-full bg-[#140F0C]/75 backdrop-blur-md border border-[#D8A96B]/30 text-[10px] uppercase tracking-[0.2em] font-medium text-[#F3D9AD]">${v.marina}</span>
+        <button type="button" data-gallery="${v.id}" class="open-gallery-btn px-3 py-1 rounded-full bg-[#140F0C]/70 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[0.14em] text-[#FAF3E8]/85 hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="camera" class="w-3 h-3 text-[#D8A96B]"></i>
           <span>${v.photos.length} ${photosLabel}</span>
         </button>
       </div>
@@ -73,12 +73,12 @@ export function renderFleetSection({
       <div class="relative z-10 p-5 sm:p-7 mt-auto">
         ${
           isFlagshipSpan
-            ? `<div class="text-[10px] uppercase tracking-[0.28em] text-[#C9A96E] font-semibold mb-1">${
+            ? `<div class="text-[10px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold mb-1">${
                 isEs ? 'Buque Insignia de la Flota' : 'Fleet Flagship Superyacht'
               }</div>`
             : ''
         }
-        <h3 class="font-luxury ${isFlagshipSpan ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'} font-normal text-[#F5EFE6] leading-none">
+        <h3 class="font-luxury ${isFlagshipSpan ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'} font-normal text-[#FAF3E8] leading-none">
           ${v.name}
         </h3>
         <p class="text-xs sm:text-sm text-white/70 mt-2 line-clamp-1">${hi}</p>
@@ -87,30 +87,30 @@ export function renderFleetSection({
         <div class="grid grid-cols-3 gap-3 border-y border-white/15 py-3 my-4 text-xs">
           <div>
             <div class="text-[9px] uppercase tracking-[0.18em] text-white/50">${lenLabel}</div>
-            <div class="font-medium text-[#F5EFE6] mt-0.5">${v.length} FT</div>
+            <div class="font-medium text-[#FAF3E8] mt-0.5">${v.length} FT</div>
           </div>
           <div>
             <div class="text-[9px] uppercase tracking-[0.18em] text-white/50">${capLabel}</div>
-            <div class="font-medium text-[#F5EFE6] mt-0.5">${guestsVal}</div>
+            <div class="font-medium text-[#FAF3E8] mt-0.5">${guestsVal}</div>
           </div>
           <div>
             <div class="text-[9px] uppercase tracking-[0.18em] text-white/50">${fromLabel}</div>
-            <div class="font-luxury text-lg sm:text-xl font-medium text-[#E5CFA3] leading-tight">$${v.price.toLocaleString()}</div>
+            <div class="font-luxury text-lg sm:text-xl font-medium text-[#F3D9AD] leading-tight">$${v.price.toLocaleString()}</div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-4 text-xs">
-            <button type="button" data-gallery="${v.id}" class="open-gallery-btn font-medium text-white/75 hover:text-[#E5CFA3] transition-colors inline-flex items-center gap-1.5">
-              <i data-lucide="images" class="w-3.5 h-3.5 text-[#C9A96E]"></i>
+            <button type="button" data-gallery="${v.id}" class="open-gallery-btn font-medium text-white/75 hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="images" class="w-3.5 h-3.5 text-[#D8A96B]"></i>
               <span>${t.btn_photos}</span>
             </button>
-            <button type="button" data-inspect="${v.id}" class="inspect-3d-btn font-medium text-[#C9A96E] hover:text-[#F5EFE6] transition-colors inline-flex items-center gap-1.5">
+            <button type="button" data-inspect="${v.id}" class="inspect-3d-btn font-medium text-[#D8A96B] hover:text-[#FAF3E8] transition-colors inline-flex items-center gap-1.5">
               <i data-lucide="eye" class="w-3.5 h-3.5"></i>
               <span>${t.btn_3d}</span>
             </button>
           </div>
-          <button type="button" data-book="${v.id}" class="book-vessel-btn py-2.5 px-5 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold bg-[#F5EFE6] text-[#050608] hover:bg-[#C9A96E] transition-colors inline-flex items-center gap-1.5">
+          <button type="button" data-book="${v.id}" class="book-vessel-btn py-2.5 px-5 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold bg-[#FAF3E8] text-[#140F0C] hover:bg-[#D8A96B] transition-colors inline-flex items-center gap-1.5">
             <span>${t.btn_customize}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
@@ -143,19 +143,19 @@ export function updateFleetFilterPills(state) {
   document.querySelectorAll('.marina-filter-btn').forEach((btn) => {
     const active = btn.dataset.marina === state.marinaFilter;
     btn.className = active
-      ? 'marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-semibold text-[#E5CFA3] border-b-2 border-[#C9A96E]'
+      ? 'marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]'
       : 'marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent';
   });
   document.querySelectorAll('.price-filter-btn').forEach((btn) => {
     const active = btn.dataset.price === state.priceFilter;
     btn.className = active
-      ? 'price-filter-btn pb-0.5 font-semibold text-[#E5CFA3] border-b-2 border-[#C9A96E]'
+      ? 'price-filter-btn pb-0.5 font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]'
       : 'price-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent';
   });
   document.querySelectorAll('.length-filter-btn').forEach((btn) => {
     const active = btn.dataset.length === state.lengthFilter;
     btn.className = active
-      ? 'length-filter-btn pb-0.5 font-semibold text-[#E5CFA3] border-b-2 border-[#C9A96E]'
+      ? 'length-filter-btn pb-0.5 font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]'
       : 'length-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent';
   });
 }

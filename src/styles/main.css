@@ -3,14 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --gold: #D4AF37;
-  --gold-soft: rgba(212, 175, 55, 0.22);
-  --glass-bg: rgba(10, 10, 10, 0.78);
+  --gold: #D8A96B;
+  --gold-soft: rgba(216, 169, 107, 0.24);
+  --glass-bg: rgba(26, 19, 14, 0.80);
 }
 
 body {
-  background-color: #050608;
-  color: #F5EFE6;
+  background-color: #140F0C;
+  color: #FAF3E8;
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(216, 169, 107, 0.08), transparent 70%);
   font-family: 'Geist', 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
@@ -26,7 +27,7 @@ body {
 }
 
 .hairline-gold {
-  border-color: rgba(201, 169, 110, 0.22);
+  border-color: rgba(216, 169, 107, 0.26);
 }
 
 .editorial-watermark {
@@ -37,26 +38,26 @@ body {
 }
 
 select option {
-  background-color: #0B0C10;
-  color: #F5EFE6;
+  background-color: #1F1712;
+  color: #FAF3E8;
 }
 
 .faq-divider {
-  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  border-bottom: 1px solid rgba(216, 169, 107, 0.22);
 }
 
 .glass-panel {
   background: var(--glass-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(216, 169, 107, 0.18);
 }
 
 .glass-gold {
-  background: linear-gradient(135deg, rgba(16, 20, 28, 0.92), rgba(6, 8, 12, 0.96));
+  background: linear-gradient(135deg, rgba(38, 28, 21, 0.94), rgba(20, 15, 12, 0.97));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(216, 169, 107, 0.34);
 }
 
 .tilt-card {
@@ -66,8 +67,8 @@ select option {
 }
 
 .tilt-card:hover {
-  border-color: rgba(212, 175, 55, 0.55);
-  box-shadow: 0 24px 55px -18px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.12);
+  border-color: rgba(216, 169, 107, 0.58);
+  box-shadow: 0 24px 55px -18px rgba(10, 6, 3, 0.82), 0 0 32px rgba(216, 169, 107, 0.16);
 }
 
 .hotspot-pin {
@@ -81,17 +82,17 @@ select option {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #D4AF37;
-  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 0 18px rgba(212, 175, 55, 0.85);
+  background: #D8A96B;
+  box-shadow: 0 0 0 4px rgba(216, 169, 107, 0.28), 0 0 18px rgba(216, 169, 107, 0.85);
   animation: pulseGold 2.2s infinite;
 }
 
 @keyframes pulseGold {
   0%, 100% {
-    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.3), 0 0 16px rgba(212, 175, 55, 0.85);
+    box-shadow: 0 0 0 4px rgba(216, 169, 107, 0.30), 0 0 16px rgba(216, 169, 107, 0.85);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0.08), 0 0 24px rgba(212, 175, 55, 1);
+    box-shadow: 0 0 0 10px rgba(216, 169, 107, 0.08), 0 0 24px rgba(216, 169, 107, 1);
   }
 }
 
@@ -114,12 +115,12 @@ select option {
 }
 
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.35);
+  background: rgba(216, 169, 107, 0.35);
   border-radius: 9999px;
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #FFF7D6 0%, #E5C158 50%, #C59B27 100%);
+  background: linear-gradient(135deg, #FFF5E1 0%, #F3D9AD 48%, #D8A96B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

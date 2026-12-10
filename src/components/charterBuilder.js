@@ -73,7 +73,7 @@ export function renderCharterBuilder({
     btn.className =
       key === state.cart.duration
         ? 'dur-btn py-2 rounded-lg text-xs font-semibold bg-gold text-abyss'
-        : 'dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-gold/40';
+        : 'dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-gold/40';
   });
 
   // Add-ons + Catering combined list
@@ -88,7 +88,7 @@ export function renderCharterBuilder({
     } else if (a.included) {
       statusLine = `<span class="text-emerald-400">${isEs ? 'Incluido ($0)' : 'Included ($0)'}</span>`;
     } else if (a.effectivePrice !== null) {
-      statusLine = `<span class="text-slate-300">$${a.effectivePrice.toLocaleString()}</span>`;
+      statusLine = `<span class="text-[#DDD0BE]">$${a.effectivePrice.toLocaleString()}</span>`;
     } else {
       statusLine = `<span class="text-aqua">${isEs ? 'Cotización personalizada' : 'Custom Quote'}</span>`;
     }
@@ -101,7 +101,7 @@ export function renderCharterBuilder({
           <div class="text-white font-medium">${name}</div>
           <div class="text-[11px]">${statusLine}</div>
         </div>
-        <button type="button" data-remove-addon="${a.id}" class="remove-addon-btn text-slate-400 hover:text-rose-400 p-1" aria-label="Remove add-on">
+        <button type="button" data-remove-addon="${a.id}" class="remove-addon-btn text-[#BFA992] hover:text-rose-400 p-1" aria-label="Remove add-on">
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
         </button>
       </div>
@@ -113,7 +113,7 @@ export function renderCharterBuilder({
       <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-abyss/80 border border-white/10 text-xs">
         <div>
           <div class="text-white font-medium">${c.name} (${c.sizeLabel})</div>
-          <div class="text-[11px] text-slate-300">$${c.unitPrice} × ${c.qty} = $${c.lineTotal}</div>
+          <div class="text-[11px] text-[#DDD0BE]">$${c.unitPrice} × ${c.qty} = $${c.lineTotal}</div>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" data-cat-dec="${c.id}" data-cat-size="${c.sizeId}" class="cat-qty-btn px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white">-</button>
@@ -127,7 +127,7 @@ export function renderCharterBuilder({
   addonsList.innerHTML =
     rows.length > 0
       ? rows.join('')
-      : `<div class="text-xs text-slate-500 italic py-2">${
+      : `<div class="text-xs text-[#9C8772] italic py-2">${
           isEs ? 'Sin extras ni catering seleccionados.' : 'No add-ons or catering selected yet.'
         }</div>`;
 

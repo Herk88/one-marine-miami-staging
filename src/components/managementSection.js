@@ -12,13 +12,13 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
     const btnText = isEs ? `Solicitar Plan ${tier.name}` : `Select ${tier.name} Program`;
     return `
       <div class="rounded-2xl p-6 flex flex-col justify-between ${
-        tier.featured ? 'bg-[#111318] border border-[#C9A96E]/60 shadow-2xl' : 'bg-[#0D0F13] border border-white/12'
+        tier.featured ? 'bg-[#2C211A] border border-[#D8A96B]/60 shadow-2xl' : 'bg-[#241B15] border border-white/12'
       }">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <h3 class="font-luxury text-2xl sm:text-3xl font-medium text-[#F6F3EE]">${title}</h3>
+            <h3 class="font-luxury text-2xl sm:text-3xl font-medium text-[#FAF3E8]">${title}</h3>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-              tier.featured ? 'bg-[#C9A96E] text-[#07080A]' : 'bg-white/10 text-[#E5CFA3]'
+              tier.featured ? 'bg-[#D8A96B] text-[#140F0C]' : 'bg-white/10 text-[#F3D9AD]'
             }">${badge}</span>
           </div>
           <p class="text-xs text-white/70 leading-relaxed mb-4">${summary}</p>
@@ -27,7 +27,7 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
               .map(
                 (f) => `
               <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-[#C9A96E] shrink-0 mt-0.5"></i>
+                <i data-lucide="check" class="w-4 h-4 text-[#D8A96B] shrink-0 mt-0.5"></i>
                 <span>${f}</span>
               </li>
             `
@@ -37,8 +37,8 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
         </div>
         <button type="button" data-tier="${tier.id}" class="select-mgmt-tier-btn mt-6 w-full py-2.5 rounded-full text-xs font-semibold transition-colors ${
           tier.featured
-            ? 'bg-[#C9A96E] text-[#07080A] hover:bg-[#E5CFA3]'
-            : 'bg-white/10 text-[#F6F3EE] hover:bg-[#C9A96E] hover:text-[#07080A]'
+            ? 'bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD]'
+            : 'bg-white/10 text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C]'
         }">
           ${btnText}
         </button>
@@ -57,21 +57,21 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
-      active ? 'bg-[#111318] border-[#C9A96E]/60' : 'bg-[#0D0F13] border-white/12 hover:border-[#C9A96E]/35'
+      active ? 'bg-[#2C211A] border-[#D8A96B]/60' : 'bg-[#241B15] border-white/12 hover:border-[#D8A96B]/35'
     }`;
     btn.innerHTML = `
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl ${
-          active ? 'bg-[#C9A96E] text-[#07080A]' : 'bg-white/10 text-[#E5CFA3]'
+          active ? 'bg-[#D8A96B] text-[#140F0C]' : 'bg-white/10 text-[#F3D9AD]'
         } flex items-center justify-center shrink-0">
           <i data-lucide="${p.icon}" class="w-4 h-4"></i>
         </div>
         <div>
-          <div class="font-semibold text-sm text-[#F6F3EE]">${isEs ? p.titleEs : p.title}</div>
+          <div class="font-semibold text-sm text-[#FAF3E8]">${isEs ? p.titleEs : p.title}</div>
           <div class="text-xs text-white/55 line-clamp-1">${isEs ? p.subEs : p.sub}</div>
         </div>
       </div>
-      <i data-lucide="chevron-right" class="w-4 h-4 ${active ? 'text-[#E5CFA3]' : 'text-white/40'} shrink-0"></i>
+      <i data-lucide="chevron-right" class="w-4 h-4 ${active ? 'text-[#F3D9AD]' : 'text-white/40'} shrink-0"></i>
     `;
     btn.addEventListener('click', () => onSelectPillar(p.id));
     tabs.appendChild(btn);
@@ -86,7 +86,7 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
     .map(
       (item) => `
       <li class="flex items-start gap-2.5 text-sm text-white/85">
-        <i data-lucide="check" class="w-4 h-4 text-[#C9A96E] shrink-0 mt-0.5"></i>
+        <i data-lucide="check" class="w-4 h-4 text-[#D8A96B] shrink-0 mt-0.5"></i>
         <span>${item}</span>
       </li>
     `

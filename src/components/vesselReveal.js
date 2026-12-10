@@ -57,21 +57,21 @@ export function renderVesselReveal({
     chaptersEl.querySelectorAll('.reveal-chapter-card').forEach((card, cIdx) => {
       const active = cIdx === idx;
       card.className = active
-        ? 'reveal-chapter-card cursor-pointer rounded-2xl p-5 sm:p-6 transition-all bg-[#111318] border border-[#C9A96E]/60 shadow-2xl'
-        : 'reveal-chapter-card cursor-pointer rounded-2xl p-5 sm:p-6 transition-all bg-[#0D0F13] border border-white/10 opacity-65 hover:opacity-100';
+        ? 'reveal-chapter-card cursor-pointer rounded-2xl p-5 sm:p-6 transition-all bg-[#2C211A] border border-[#D8A96B]/60 shadow-2xl'
+        : 'reveal-chapter-card cursor-pointer rounded-2xl p-5 sm:p-6 transition-all bg-[#241B15] border border-white/10 opacity-65 hover:opacity-100';
     });
   }
 
   chaptersEl.innerHTML = REVEAL_CHAPTERS.map(
     (ch, idx) => `
       <article data-chapter-idx="${idx}" class="reveal-chapter-card cursor-pointer rounded-2xl p-5 sm:p-6 transition-all ${
-        idx === 0 ? 'bg-[#111318] border border-[#C9A96E]/60 shadow-2xl' : 'bg-[#0D0F13] border border-white/10 opacity-65 hover:opacity-100'
+        idx === 0 ? 'bg-[#2C211A] border border-[#D8A96B]/60 shadow-2xl' : 'bg-[#241B15] border border-white/10 opacity-65 hover:opacity-100'
       }">
         <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span class="text-[11px] uppercase tracking-[0.22em] text-[#C9A96E] font-semibold">${isEs ? ch.kickerEs : ch.kicker}</span>
-          <span class="font-luxury text-xl text-[#E5CFA3]/70 font-medium">${ch.index}</span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#D8A96B] font-semibold">${isEs ? ch.kickerEs : ch.kicker}</span>
+          <span class="font-luxury text-xl text-[#F3D9AD]/70 font-medium">${ch.index}</span>
         </div>
-        <h3 class="font-luxury text-2xl sm:text-3xl font-medium text-[#F6F3EE]">${isEs ? ch.titleEs : ch.title}</h3>
+        <h3 class="font-luxury text-2xl sm:text-3xl font-medium text-[#FAF3E8]">${isEs ? ch.titleEs : ch.title}</h3>
         <p class="text-xs sm:text-sm text-white/70 mt-2 leading-relaxed">${isEs ? ch.bodyEs : ch.body}</p>
       </article>
     `
@@ -128,33 +128,33 @@ export function renderVesselReveal({
     const imgSrc = pkgPhotos[pkg.duration] || '/media/fleet/80ft-azimut/1.jpg';
     return `
       <div class="rounded-xl overflow-hidden flex flex-col justify-between transition-all ${
-        pkg.featured ? 'bg-[#111318] border border-[#C9A96E]/60 shadow-2xl' : 'bg-[#0D0F13] border border-white/12 hover:border-[#C9A96E]/35'
+        pkg.featured ? 'bg-[#2C211A] border border-[#D8A96B]/60 shadow-2xl' : 'bg-[#241B15] border border-white/12 hover:border-[#D8A96B]/35'
       }">
         <div>
-          <div class="relative h-40 overflow-hidden bg-[#050608]">
+          <div class="relative h-40 overflow-hidden bg-[#140F0C]">
             <img src="${imgSrc}" alt="${isEs ? pkg.titleEs : pkg.title}" class="w-full h-full object-cover" loading="lazy" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0D0F13] via-black/25 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#241B15] via-black/25 to-transparent"></div>
             <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold ${
-                pkg.featured ? 'bg-[#C9A96E] text-[#050608]' : 'bg-[#050608]/80 border border-white/15 text-[#E5CFA3]'
+                pkg.featured ? 'bg-[#D8A96B] text-[#140F0C]' : 'bg-[#140F0C]/80 border border-white/15 text-[#F3D9AD]'
               }">${isEs ? pkg.badgeEs : pkg.badge}</span>
-              <span class="px-2.5 py-1 rounded-full bg-[#050608]/75 text-[11px] font-medium text-white/80">${isEs ? pkg.durationLabelEs : pkg.durationLabel}</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#140F0C]/75 text-[11px] font-medium text-white/80">${isEs ? pkg.durationLabelEs : pkg.durationLabel}</span>
             </div>
           </div>
           <div class="p-6 pb-4">
-            <h4 class="font-luxury text-2xl sm:text-3xl font-normal text-[#F5EFE6]">${isEs ? pkg.titleEs : pkg.title}</h4>
+            <h4 class="font-luxury text-2xl sm:text-3xl font-normal text-[#FAF3E8]">${isEs ? pkg.titleEs : pkg.title}</h4>
             <p class="text-xs text-white/65 mt-2 leading-relaxed">${isEs ? pkg.descEs : pkg.desc}</p>
           </div>
         </div>
-        <div class="px-6 pb-6 pt-4 border-t border-[#C9A96E]/15 flex items-center justify-between gap-2">
+        <div class="px-6 pb-6 pt-4 border-t border-[#D8A96B]/15 flex items-center justify-between gap-2">
           <div>
             <div class="text-[10px] uppercase tracking-wider text-white/50">${activeVessel.name}</div>
-            <div class="font-luxury text-2xl font-normal text-[#E5CFA3]">$${pkgRate.toLocaleString()}</div>
+            <div class="font-luxury text-2xl font-normal text-[#F3D9AD]">$${pkgRate.toLocaleString()}</div>
           </div>
           <button type="button" data-pkg-dur="${pkg.duration}" class="select-pkg-btn px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
             pkg.featured
-              ? 'bg-[#C9A96E] text-[#050608] hover:bg-[#E5CFA3]'
-              : 'bg-white/10 text-[#F5EFE6] hover:bg-[#C9A96E] hover:text-[#050608]'
+              ? 'bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD]'
+              : 'bg-white/10 text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C]'
           }">
             ${t.pkg_cta}
           </button>
