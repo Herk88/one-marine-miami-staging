@@ -128,9 +128,9 @@ export function createHeroShowcase(_state) {
     if (reduced) return;
 
     const tl = gsap.timeline({ delay: 0.45 });
-    tl.from('.hero-anim-left', { y: 16, opacity: 0, duration: 0.7, ease: 'power3.out' }).from(
-      '.hero-anim-bottom',
-      { y: 16, opacity: 0, duration: 0.65, ease: 'power3.out' },
+    tl.from('.hero-anim-left', { y: -12, opacity: 0, duration: 0.7, ease: 'power3.out' }).from(
+      '.hero-anim-ctas',
+      { y: 14, opacity: 0, duration: 0.65, ease: 'power3.out' },
       '-=0.5'
     );
   }
