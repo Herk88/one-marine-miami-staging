@@ -210,6 +210,8 @@ test('9. Filesystem asset integrity: every image referenced in catalog.js and in
     '/media/brand/OneMarineLogo.png',
     '/media/hero/hero-video.mp4',
     '/media/hero/hero-poster.jpg',
+    '/media/hero/hero-video-mobile.mp4',
+    '/media/hero/hero-poster-mobile.jpg',
   ]);
   for (const v of FLEET) {
     refs.add(v.img);

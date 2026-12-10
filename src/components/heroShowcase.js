@@ -2,10 +2,16 @@ import gsap from 'gsap';
 import { createIcons, icons } from 'lucide';
 import { FLEET } from '../data/catalog.js';
 
+const DESKTOP_VIDEO = '/media/hero/hero-video.mp4?v=2';
+const DESKTOP_POSTER = '/media/hero/hero-poster.jpg?v=2';
+const MOBILE_VIDEO = '/media/hero/hero-video-mobile.mp4?v=1';
+const MOBILE_POSTER = '/media/hero/hero-poster-mobile.jpg?v=1';
+
 export function createHeroShowcase(_state) {
   let activeVesselId = '65ft-azimut-lchaim';
   let previewingStaticBg = false;
   let isVideoPaused = false;
+  let activeSourceUrl = '';
 
   const updatePreviewName = (vessel) => {
     const v = vessel || FLEET.find((f) => f.id === activeVesselId) || FLEET[0];
@@ -32,6 +38,32 @@ export function createHeroShowcase(_state) {
       previewBar.classList.toggle('inline-flex', previewingStaticBg);
     }
   };
+
+  function syncVideoSource({ autoplay = true } = {}) {
+    const videoEl = document.getElementById('hero-video');
+    if (!videoEl) return;
+
+    const isMobile = window.matchMedia && window.matchMedia('(max-width: 639px)').matches;
+    const targetSrc = isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO;
+    const targetPoster = isMobile ? MOBILE_POSTER : DESKTOP_POSTER;
+
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', '');
+
+    if (activeSourceUrl !== targetSrc) {
+      activeSourceUrl = targetSrc;
+      videoEl.poster = targetPoster;
+      videoEl.src = targetSrc;
+      videoEl.load();
+    }
+
+    if (autoplay && !isVideoPaused && !previewingStaticBg) {
+      videoEl.play().catch(() => {});
+    }
+  }
 
   function returnToLiveVideo() {
     previewingStaticBg = false;
@@ -114,10 +146,20 @@ export function createHeroShowcase(_state) {
     if (videoEl) {
       if (reduced) {
         isVideoPaused = true;
+        syncVideoSource({ autoplay: false });
         videoEl.pause();
       } else {
-        videoEl.muted = true;
-        videoEl.play().catch(() => {});
+        syncVideoSource({ autoplay: true });
+      }
+    }
+
+    const mobileMq = window.matchMedia && window.matchMedia('(max-width: 639px)');
+    if (mobileMq) {
+      const onMqChange = () => syncVideoSource({ autoplay: !reduced });
+      if (mobileMq.addEventListener) {
+        mobileMq.addEventListener('change', onMqChange);
+      } else if (mobileMq.addListener) {
+        mobileMq.addListener(onMqChange);
       }
     }
 
