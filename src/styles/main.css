@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #D4AF37;
+  --gold-soft: rgba(212, 175, 55, 0.22);
+  --glass-bg: rgba(10, 10, 10, 0.78);
+}
+
+body {
+  background-color: #050608;
+  color: #F5EFE6;
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.hairline-gold {
+  border-color: rgba(201, 169, 110, 0.22);
+}
+
+.editorial-watermark {
+  pointer-events: none;
+  user-select: none;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+select option {
+  background-color: #0B0C10;
+  color: #F5EFE6;
+}
+
+.faq-divider {
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-gold {
+  background: linear-gradient(135deg, rgba(16, 20, 28, 0.92), rgba(6, 8, 12, 0.96));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 24px 55px -18px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.12);
+}
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hotspot-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #D4AF37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 0 18px rgba(212, 175, 55, 0.85);
+  animation: pulseGold 2.2s infinite;
+}
+
+@keyframes pulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.3), 0 0 16px rgba(212, 175, 55, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0.08), 0 0 24px rgba(212, 175, 55, 1);
+  }
+}
+
+#yacht-canvas-wrap {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#yacht-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 9999px;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF7D6 0%, #E5C158 50%, #C59B27 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.065);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 16s ease-out forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken-burns {
+    animation: none;
+  }
+}

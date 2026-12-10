@@ -1,0 +1,231 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { FLEET, ADDONS, CATERING_PLATTERS, MARINAS } from '../src/data/catalog.js';
+import {
+  filterFleet,
+  calculateCharterQuote,
+  isWeekdayRate,
+  isWeekendRate,
+  getDefaultMultiDayEnd,
+} from '../src/lib/pricing.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = path.resolve(__dirname, '../public');
+
+test('1. filterFleet Under $2,000 returns all 3 eligible vessels', () => {
+  const res = filterFleet(FLEET, { price: 'under2000' });
+  assert.equal(res.length, 3);
+  assert.deepEqual(
+    res.map((v) => v.id),
+    ['50ft-sea-ray', '53ft-azimut-el-faraon', '50ft-azimut-good-vibes']
+  );
+});
+
+test('2. All 9 yachts have strictly increasing 4h < 6h < 8h < fullDay rates and consistent FT naming', () => {
+  assert.equal(FLEET.length, 9);
+  for (const v of FLEET) {
+    assert.match(v.name, /^\d+FT /);
+    assert.ok(v.rates['4h'] < v.rates['6h'], `${v.id} 4h < 6h failed`);
+    assert.ok(v.rates['6h'] < v.rates['8h'], `${v.id} 6h < 8h failed`);
+    assert.ok(v.rates['8h'] < v.rates.fullDay, `${v.id} 8h < fullDay failed`);
+  }
+});
+
+test('3. 50FT Sea Ray applies automatic 10% small-group discount for <10 guests and 0% for >=10 guests', () => {
+  const qSmall = calculateCharterQuote({
+    vesselId: '50ft-sea-ray',
+    duration: '4h',
+    guests: 4,
+    date: '2026-12-12', // Saturday (no weekday perk)
+    startTime: '10:30',
+    addonIds: [],
+    cateringItems: [],
+  });
+  assert.equal(qSmall.smallGroupDiscount, 150);
+  assert.equal(qSmall.finalTotal, 1349);
+
+  const qLarge = calculateCharterQuote({
+    vesselId: '50ft-sea-ray',
+    duration: '4h',
+    guests: 11,
+    date: '2026-12-12',
+    startTime: '10:30',
+    addonIds: [],
+    cateringItems: [],
+  });
+  assert.equal(qLarge.smallGroupDiscount, 0);
+  assert.equal(qLarge.finalTotal, 1499);
+});
+
+test('4. Mon-Wed weekday discount applies Mon/Wed and NOT Thursday or Saturday', () => {
+  assert.equal(isWeekdayRate('2026-12-14'), true); // Monday
+  assert.equal(isWeekdayRate('2026-12-16'), true); // Wednesday
+  assert.equal(isWeekdayRate('2026-12-17'), false); // Thursday
+  assert.equal(isWeekendRate('2026-12-17'), true); // Thursday is weekend
+  assert.equal(isWeekendRate('2026-12-12'), true); // Saturday
+
+  const qWed = calculateCharterQuote({
+    vesselId: '80ft-azimut',
+    duration: '4h',
+    guests: 8,
+    date: '2026-12-16',
+    addonIds: [],
+    cateringItems: [],
+  });
+  assert.equal(qWed.weekdayDiscount, 100);
+
+  const qThu = calculateCharterQuote({
+    vesselId: '80ft-azimut',
+    duration: '4h',
+    guests: 8,
+    date: '2026-12-17',
+    addonIds: [],
+    cateringItems: [],
+  });
+  assert.equal(qThu.weekdayDiscount, 0);
+});
+
+test('5. 6h minimum violation blocks 4h charter with Water Slide or Floating Pool and clears on 6h', () => {
+  const blocked = calculateCharterQuote({
+    vesselId: '80ft-azimut',
+    duration: '4h',
+    guests: 8,
+    date: '2026-12-19',
+    addonIds: ['waterslide', 'floating-pool'],
+    cateringItems: [],
+  });
+  assert.equal(blocked.canSubmit, false);
+  assert.equal(blocked.violations.filter((v) => v.type === 'min_hours').length, 2);
+
+  const allowed = calculateCharterQuote({
+    vesselId: '80ft-azimut',
+    duration: '6h',
+    guests: 8,
+    date: '2026-12-19',
+    addonIds: ['waterslide', 'floating-pool'],
+    cateringItems: [],
+  });
+  assert.equal(allowed.canSubmit, true);
+  assert.equal(allowed.addonsTotal, 1100);
+});
+
+test('6. 105FT Dominator Senay prices Floating Pool as $0 (included, no 6h block) and Water Slide as $800', () => {
+  const q4hPool = calculateCharterQuote({
+    vesselId: '105ft-dominator-senay',
+    duration: '4h',
+    guests: 10,
+    date: '2026-12-19',
+    addonIds: ['floating-pool'],
+    cateringItems: [],
+  });
+  assert.equal(q4hPool.canSubmit, true);
+  assert.equal(q4hPool.addonsTotal, 0);
+  assert.deepEqual(q4hPool.includedItems, ['Inflatable Floating Pool (14×14ft)']);
+
+  const q6hSlide = calculateCharterQuote({
+    vesselId: '105ft-dominator-senay',
+    duration: '6h',
+    guests: 10,
+    date: '2026-12-19',
+    addonIds: ['waterslide', 'floating-pool'],
+    cateringItems: [],
+  });
+  assert.equal(q6hSlide.canSubmit, true);
+  assert.equal(q6hSlide.addonsTotal, 800);
+});
+
+test('7. Multi-Day defaults end date to start + 1 day, rejects end <= start, and computes valid summary', () => {
+  assert.equal(getDefaultMultiDayEnd('2026-12-12'), '2026-12-13');
+
+  const invalid = calculateCharterQuote({
+    vesselId: '105ft-dominator-senay',
+    duration: 'multiDay',
+    date: '2026-12-12',
+    endDate: '2026-12-11',
+    guests: 10,
+    addonIds: [],
+    cateringItems: [],
+  });
+  assert.equal(invalid.canSubmit, false);
+  assert.ok(invalid.violations.some((v) => v.type === 'multiday_invalid_dates'));
+
+  const valid = calculateCharterQuote({
+    vesselId: '105ft-dominator-senay',
+    duration: 'multiDay',
+    date: '2026-12-12',
+    endDate: '2026-12-14',
+    guests: 10,
+    addonIds: [],
+    cateringItems: [],
+  });
+  assert.equal(valid.canSubmit, true);
+  assert.equal(valid.multiDayCount, 2);
+  assert.equal(valid.baseCost, 20500);
+});
+
+test('8. Catering enforces minimum 2 platters and 36h advance lead time', () => {
+  const now = new Date('2026-12-10T10:00:00');
+  const onePlatterTooSoon = calculateCharterQuote(
+    {
+      vesselId: '80ft-azimut',
+      duration: '4h',
+      date: '2026-12-11',
+      startTime: '10:30', // ~24.5h ahead
+      guests: 8,
+      addonIds: [],
+      cateringItems: [{ id: 'cat-cuban', sizeId: 'sm', qty: 1 }],
+    },
+    now
+  );
+  assert.equal(onePlatterTooSoon.canSubmit, false);
+  assert.ok(onePlatterTooSoon.violations.some((v) => v.type === 'catering_min_platters'));
+  assert.ok(onePlatterTooSoon.violations.some((v) => v.type === 'catering_lead_time'));
+
+  const twoPlattersValid = calculateCharterQuote(
+    {
+      vesselId: '80ft-azimut',
+      duration: '4h',
+      date: '2026-12-13',
+      startTime: '10:30', // ~72.5h ahead
+      guests: 8,
+      addonIds: [],
+      cateringItems: [{ id: 'cat-cuban', sizeId: 'sm', qty: 2 }],
+    },
+    now
+  );
+  assert.equal(twoPlattersValid.canSubmit, true);
+  assert.equal(twoPlattersValid.cateringTotal, 160);
+});
+
+test('9. Filesystem asset integrity: every image referenced in catalog.js and index.html exists under public/ with >0 bytes', () => {
+  const refs = new Set([
+    '/favicon.ico',
+    '/icon.png',
+    '/apple-icon.png',
+    '/og-image.png',
+    '/media/brand/OneMarineLogo.png',
+    '/media/hero/hero-video.mp4',
+    '/media/hero/hero-poster.jpg',
+  ]);
+  for (const v of FLEET) {
+    refs.add(v.img);
+    for (const p of v.photos) refs.add(p);
+  }
+  for (const a of ADDONS) {
+    refs.add(a.img);
+    if (a.gallery) for (const g of a.gallery) refs.add(g);
+  }
+  for (const c of CATERING_PLATTERS) refs.add(c.img);
+  for (const m of MARINAS) refs.add(m.img);
+
+  for (const rel of refs) {
+    const fullPath = path.join(PUBLIC_DIR, rel.replace(/^\//, ''));
+    assert.ok(fs.existsSync(fullPath), `Missing asset: ${fullPath}`);
+    const stat = fs.statSync(fullPath);
+    assert.ok(stat.size > 0, `Empty asset (0 bytes): ${fullPath}`);
+  }
+});
