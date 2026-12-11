@@ -117,14 +117,14 @@
   }
   </script>
 <script>try{var t=localStorage.getItem('omm-theme');document.documentElement.dataset.theme=(!t||t==='warm')?'brand':t}catch(e){document.documentElement.dataset.theme='brand'}</script>
-  <script type="module" crossorigin src="/one-marine-miami-staging/assets/main-QzF8Rj0d.js"></script>
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/icons-CdSJwfOe.js">
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/heroSrc-BsekeR7X.js">
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/catalog-BcQBNphu.js">
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/charterBuilder-Dy582nMm.js">
+  <script type="module" crossorigin src="/one-marine-miami-staging/assets/main-BuBagB31.js"></script>
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/icons-CEl32ZAy.js">
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/heroSrc-B-p1FmYB.js">
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/catalog-DuwwUmC2.js">
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/charterBuilder-BAhrlyMI.js">
   <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/crmClient-DOJG2150.js">
   <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/reviews-DL6Aq_iq.js">
-  <link rel="stylesheet" crossorigin href="/one-marine-miami-staging/assets/icons-XpUNVsHO.css">
+  <link rel="stylesheet" crossorigin href="/one-marine-miami-staging/assets/icons-BmeXu9FQ.css">
 </head>
 <body class="bg-[#140F0C] text-[#FAF3E8] antialiased selection:bg-[#D8A96B] selection:text-[#140F0C]">
 
@@ -555,6 +555,7 @@
               <button type="button" data-price="superyacht" data-i18n="filter_superyacht" class="price-filter-btn pb-0.5 text-[#140F0C]/55 hover:text-[#140F0C] border-b-2 border-transparent">Superyacht</button>
             </div>
             <select id="fleet-sort" aria-label="Sort fleet" class="bg-transparent border border-black/10 rounded-full px-3 py-1 text-xs font-medium text-[#140F0C] focus:outline-none focus:border-[#D8A96B]">
+              <option value="featured" data-i18n="sort_featured" selected>Featured</option>
               <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
               <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
               <option value="length-desc" data-i18n="sort_len_desc">Length: Largest First</option>
@@ -570,6 +571,8 @@
             </div>
           </div>
         </div>
+
+        <p class="text-xs text-[#9A7434] font-medium -mt-6 mb-6" data-i18n="fleet_weekday_note">Weekday charters (Mon–Wed) −$100 · Prices shown are 4-hour rates</p>
 
         <!-- Horizontal Snap-Scroll Yacht Rail (or 3-Col Expanded Grid) -->
         <div id="fleet-grid" class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4"></div>
