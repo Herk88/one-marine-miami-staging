@@ -110,7 +110,7 @@
     ]
   }
   </script>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('omm-theme')||'warm'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('omm-theme');document.documentElement.dataset.theme=(!t||t==='warm')?'brand':t}catch(e){document.documentElement.dataset.theme='brand'}</script>
 </head>
 <body class="bg-[#140F0C] text-[#FAF3E8] antialiased selection:bg-[#D8A96B] selection:text-[#140F0C]">
 
@@ -249,7 +249,7 @@
           <span data-i18n="nav_offer">10% Off</span>
         </button>
 
-        <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] transition-colors shadow-lg">
+        <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 min-h-[44px] rounded-full text-xs sm:text-[13px] font-semibold bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] transition-colors shadow-lg">
           <span data-i18n="nav_book">Book Now</span>
           <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-[#140F0C] text-[#F3D9AD]">1</span>
         </button>
@@ -358,7 +358,7 @@
               <span data-i18n="hero_cta_fleet">Explore Fleet</span>
             </a>
 
-            <button id="hero-schedule-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 sm:px-6 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-[11px] sm:text-xs tracking-[0.04em] whitespace-nowrap transition-colors shadow-md">
+            <button id="hero-schedule-btn" type="button" class="inline-flex items-center justify-center gap-1.5 h-11 px-4 sm:px-6 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-[11px] sm:text-xs tracking-[0.04em] whitespace-nowrap transition-colors shadow-md">
               <span data-i18n="hero_cta_reserve">Reserve Charter</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </button>
@@ -746,7 +746,19 @@
         <p class="text-xs sm:text-sm text-white/75 mt-3 max-w-xl mx-auto" data-i18n="cta_banner_sub">
           Lock your preferred yacht, watersports toys, and departure marina in under 60 seconds with direct concierge confirmation.
         </p>
-        <button id="cta-open-builder" type="button" class="mt-6 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#D8A96B] text-[#140F0C] text-xs sm:text-sm font-semibold hover:bg-[#F3D9AD] transition-colors shadow-xl">
+        <!-- Verified Google review directly above the booking button (brand UX guideline) -->
+        <div class="mt-7 mx-auto max-w-xl rounded-2xl bg-white/5 border border-white/10 px-5 py-4 backdrop-blur-sm">
+          <div class="flex items-center justify-center gap-1" aria-label="5.0 stars on Google">
+            <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
+          </div>
+          <p class="mt-2 text-sm text-[#FAF3E8] leading-relaxed" data-i18n="cta_review_quote">&ldquo;We chartered a boat with Julio this past weekend and had a fantastic experience from start to finish&hellip;&rdquo;</p>
+          <p class="mt-2 text-[11px] uppercase tracking-[0.18em] text-white/60" data-i18n="cta_review_meta">Natalia Guzman &middot; Verified Google Review &middot; 5.0 &#9733; (24 reviews)</p>
+        </div>
+        <button id="cta-open-builder" type="button" class="mt-6 inline-flex items-center gap-2 px-7 min-h-[48px] rounded-full bg-[#D8A96B] text-[#140F0C] text-xs sm:text-sm font-semibold hover:bg-[#F3D9AD] transition-colors shadow-xl">
           <span data-i18n="cta_banner_btn">Let's build your charter</span>
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
@@ -831,7 +843,7 @@
         <div id="sticky-vessel-name" class="text-xs font-semibold text-[#FAF3E8] truncate">80FT Azimut</div>
         <div id="sticky-total-price" class="text-[11px] text-[#F3D9AD] font-semibold">Est. $3,500</div>
       </div>
-      <button id="sticky-checkout-btn" type="button" class="shrink-0 px-4 py-2 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] text-xs font-semibold transition-colors" data-i18n="sticky_checkout">
+      <button id="sticky-checkout-btn" type="button" class="shrink-0 px-5 min-h-[44px] rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] text-xs font-semibold transition-colors" data-i18n="sticky_checkout">
         Checkout →
       </button>
     </div>

@@ -66,7 +66,7 @@ function renderLandingPage() {
               ${isEs ? '<span class="text-[#BFA992]">EN</span> <span class="text-white/30">|</span> ES' : 'EN <span class="text-white/30">|</span> <span class="text-[#BFA992]">ES</span>'}
             </button>
 
-            <a href="./index.html?vessel=${primaryVessel.id}&lang=${lang}#charter-builder" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] transition-colors shadow-lg">
+            <a href="./index.html?vessel=${primaryVessel.id}&lang=${lang}#charter-builder" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full text-xs font-semibold bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] transition-colors shadow-lg">
               <span>${isEs ? 'Cotizar Ahora' : 'Book Charter'}</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
@@ -197,7 +197,7 @@ function renderLandingPage() {
                       </div>
                     </div>
                     <div class="px-6 pb-6">
-                      <a href="./index.html?vessel=${v.id}&lang=${lang}#charter-builder" class="block text-center w-full py-2.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-xs transition-colors">
+                      <a href="./index.html?vessel=${v.id}&lang=${lang}#charter-builder" class="flex items-center justify-center w-full min-h-[44px] rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-xs transition-colors">
                         ${isEs ? 'Configurar Este Yate →' : 'Configure This Yacht →'}
                       </a>
                     </div>

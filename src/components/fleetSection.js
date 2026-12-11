@@ -99,7 +99,7 @@ export function renderFleetSection({
             <div class="text-[9px] uppercase tracking-[0.2em] text-white/55">${fromLabel}</div>
             <div class="font-luxury text-3xl font-medium text-[#F3D9AD] leading-tight">$${v.price.toLocaleString()}</div>
           </div>
-          <button type="button" data-book="${v.id}" class="book-vessel-btn py-2.5 px-5 rounded-full text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-1.5 shadow-lg">
+          <button type="button" data-book="${v.id}" class="book-vessel-btn min-h-[44px] px-5 rounded-full text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-1.5 shadow-lg">
             <span>${t.btn_customize}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>

@@ -1,20 +1,23 @@
 // Clickable color-palette switcher for the client meeting: Hernan taps
-// Warm / Navy / Light live in front of Julio + Kevin and they pick.
-// Themes are CSS overrides in main.css keyed on html[data-theme]; the
-// choice persists in localStorage and applies to homepage + landings.
+// Brand / Navy / Light live in front of Julio + Kevin and they pick.
+// Brand = the client's own guidelines (Midnight Navy hero/navbar, Warm
+// Pearl body sections, Champagne Gold only on primary action buttons)
+// and is the default. Themes are CSS overrides in main.css keyed on
+// html[data-theme]; the choice persists in localStorage and applies to
+// homepage + landings.
 const THEMES = [
-  { id: 'warm', label: 'Warm', swatch: 'linear-gradient(135deg,#140F0C 55%,#D8A96B 55%)' },
+  { id: 'brand', label: 'Brand', swatch: 'linear-gradient(135deg,#0A1F33 55%,#C9A227 55%)' },
   { id: 'navy', label: 'Navy', swatch: 'linear-gradient(135deg,#0A1F33 55%,#2E86AB 55%)' },
   { id: 'light', label: 'Light', swatch: 'linear-gradient(135deg,#F0EEE9 55%,#14486B 55%)' },
 ];
 const KEY = 'omm-theme';
 
 export function initThemeSwitcher() {
-  let current = 'warm';
+  let current = 'brand';
   try {
-    current = localStorage.getItem(KEY) || 'warm';
+    current = localStorage.getItem(KEY) || 'brand';
   } catch (_) {}
-  if (!THEMES.some((t) => t.id === current)) current = 'warm';
+  if (!THEMES.some((t) => t.id === current)) current = 'brand';
   document.documentElement.dataset.theme = current;
   if (document.getElementById('theme-switcher')) return;
 
@@ -29,7 +32,7 @@ export function initThemeSwitcher() {
     THEMES.map(
       (t) => `
       <button type="button" data-theme-btn="${t.id}" aria-pressed="${t.id === current}"
-        class="flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+        class="flex items-center gap-2 pl-1.5 pr-3.5 min-h-[44px] rounded-full text-xs font-semibold transition-colors ${
           t.id === current ? 'bg-white text-black' : 'text-white hover:bg-white/15'
         }">
         <span class="w-5 h-5 rounded-full border border-white/40 shrink-0" style="background:${t.swatch}"></span>

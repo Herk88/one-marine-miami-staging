@@ -3,7 +3,7 @@ export const I18N = {
     brand_sub: 'Miami Yacht Charters',
     nav_3d: 'Home',
     nav_reveal: 'Experience',
-    nav_fleet: 'Yachts',
+    nav_fleet: 'Yachts & Pricing',
     nav_experiences: 'Experiences',
     nav_builder: 'Builder',
     nav_addons: 'Upgrades',
@@ -182,6 +182,9 @@ export const I18N = {
     cta_banner_sub:
       'Lock your preferred yacht, watersports toys, and departure marina in under 60 seconds with direct concierge confirmation.',
     cta_banner_btn: "Let's build your charter",
+    cta_review_quote:
+      '&ldquo;We chartered a boat with Julio this past weekend and had a fantastic experience from start to finish&hellip;&rdquo;',
+    cta_review_meta: 'Natalia Guzman &middot; Verified Google Review &middot; 5.0 &#9733; (24 reviews)',
     footer_hours: 'Open 24 Hours / 7 Days',
     footer_concierge: '24/7 Charter Concierge',
     footer_touch: 'GET IN TOUCH',
@@ -237,7 +240,7 @@ export const I18N = {
     brand_sub: 'Chárters de Yates en Miami',
     nav_3d: 'Inicio',
     nav_reveal: 'Experiencia',
-    nav_fleet: 'Yates',
+    nav_fleet: 'Yates y Precios',
     nav_experiences: 'Experiencias',
     nav_builder: 'Cotizador',
     nav_addons: 'Extras',
@@ -416,6 +419,9 @@ export const I18N = {
     cta_banner_sub:
       'Aparta tu yate, juguetes acuáticos y marina de salida en menos de 60 segundos con confirmación directa.',
     cta_banner_btn: 'Configurar mi chárter',
+    cta_review_quote:
+      '&ldquo;Alquilamos un barco con Julio este pasado fin de semana y tuvimos una experiencia fantástica de principio a fin&hellip;&rdquo;',
+    cta_review_meta: 'Natalia Guzman &middot; Reseña Verificada en Google &middot; 5.0 &#9733; (24 reseñas)',
     footer_hours: 'Abierto 24 Horas / 7 Días',
     footer_concierge: 'Concierge 24/7 en Miami',
     footer_touch: 'CONTÁCTANOS',

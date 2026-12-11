@@ -204,3 +204,33 @@ html[data-theme="light"] [class*="hover:text-[#F3D9AD]"]:hover { color: #D9E4EC 
 html[data-theme="light"] [class*="border-[#D8A96B]"] { border-color: rgba(20,72,107,0.30) !important; }
 html[data-theme="light"] [class*="from-[#140F0C]"] { --tw-gradient-from: #14486B var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
 html[data-theme="light"] [class*="via-[#140F0C]"] { --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #14486B var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+/* Brand theme — client's own guidelines ("One Marine Miami Website Color
+   Palette and Usage Guidelines", via Hernan 2026-12-11): Midnight Navy
+   #0A1F33 leads hero + navbar, Warm Pearl #F7F1E6 for readable body
+   sections (pricing, reviews, fleet), Champagne Gold #C9A227 STRICTLY
+   for primary action buttons — gold removed from accent text, borders,
+   tints and dividers (marine navy #14486B carries accents instead). */
+html[data-theme="brand"] body { background-color: #0A1F33; }
+html[data-theme="brand"] [class~="bg-[#FAF6EE]"] { background-color: #F7F1E6 !important; }
+html[data-theme="brand"] [class~="bg-[#FFFDF8]"] { background-color: #FDFBF6 !important; }
+html[data-theme="brand"] [class~="bg-[#140F0C]"] { background-color: #0A1F33 !important; }
+html[data-theme="brand"] [class*="bg-[#140F0C]/"] { background-color: rgba(10,31,51,0.75) !important; }
+html[data-theme="brand"] [class~="bg-[#19120E]"] { background-color: #0A1F33 !important; }
+html[data-theme="brand"] [class*="bg-[#19120E]/"] { background-color: rgba(10,31,51,0.95) !important; }
+html[data-theme="brand"] [class*="bg-[#1C1510]"] { background-color: #0E2A44 !important; }
+html[data-theme="brand"] [class*="bg-[#241B15]"], html[data-theme="brand"] [class*="bg-[#2C211A]"] { background-color: #123453 !important; }
+html[data-theme="brand"] [class*="text-[#140F0C]"] { color: #122A40 !important; }
+html[data-theme="brand"] [class*="text-[#FAF3E8]"] { color: #F7F1E6 !important; }
+html[data-theme="brand"] [class*="text-[#9A7434]"] { color: #14486B !important; }
+html[data-theme="brand"] [class*="text-[#D8A96B]"] { color: #F7F1E6 !important; }
+html[data-theme="brand"] [class*="text-[#F3D9AD]"] { color: #F7F1E6 !important; }
+html[data-theme="brand"] [class*="text-[#BFA992]"] { color: #A9BCCB !important; }
+html[data-theme="brand"] [class~="bg-[#D8A96B]"] { background-color: #C9A227 !important; color: #0A1F33 !important; }
+html[data-theme="brand"] [class*="bg-[#D8A96B]/"] { background-color: rgba(20,72,107,0.14) !important; }
+html[data-theme="brand"] [class*="hover:bg-[#D8A96B]"]:hover { background-color: #0E2A44 !important; color: #F7F1E6 !important; }
+html[data-theme="brand"] [class*="hover:bg-[#F3D9AD]"]:hover { background-color: #DDBC4E !important; color: #0A1F33 !important; }
+html[data-theme="brand"] [class*="hover:text-[#F3D9AD]"]:hover { color: #FFFFFF !important; }
+html[data-theme="brand"] [class*="border-[#D8A96B]"] { border-color: rgba(20,72,107,0.30) !important; }
+html[data-theme="brand"] [class*="from-[#140F0C]"] { --tw-gradient-from: #0A1F33 var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html[data-theme="brand"] [class*="via-[#140F0C]"] { --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #0A1F33 var(--tw-gradient-via-position), var(--tw-gradient-to); }
