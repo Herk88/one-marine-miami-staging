@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paint Test — One Marine</title>
+<style>
+  body { font-family: -apple-system, sans-serif; background: #111; color: #fff; margin: 0; padding: 16px; }
+  h1 { font-size: 20px; }
+  .test { border: 3px solid #888; margin: 24px 0; padding: 12px; background: #222; }
+  .test h2 { font-size: 16px; margin: 0 0 8px; }
+  .status { font-size: 14px; color: #ffd75e; margin-top: 8px; }
+  .card { position: relative; height: 224px; overflow: hidden; background: #000; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .rail .cell { flex: 0 0 85%; scroll-snap-align: start; }
+  .rail img { width: 100%; display: block; }
+  .paint-fix { -webkit-transform: translateZ(0); transform: translateZ(0); will-change: transform; }
+  .bgtest { height: 224px; background-image: url("https://herk88.github.io/one-marine-miami-staging/media/fleet/65ft-azimut-lchaim/0001.jpg"); background-size: cover; background-position: center; }
+  #scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.6); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 40; }
+  #scrim.on { opacity: 1; pointer-events: auto; }
+  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: 85%; max-width: 380px; background: #fff; color: #000; z-index: 50; transform: translateX(100%); transition: transform .3s; padding: 20px; }
+  #panel.on { transform: translateX(0); }
+  button { font-size: 18px; padding: 12px 20px; }
+</style>
+</head>
+<body>
+<h1>Paint Test — which images show on this iPhone?</h1>
+<p>Each box says LOADED (file decoded, naturalWidth &gt; 0) or NOT LOADED. Compare that with whether you SEE the photo. If it says LOADED but the box looks black, the file is fine and the browser is failing to paint it.</p>
+
+<div class="test"><h2>A — hero poster, plain img (control, known to work)</h2>
+<img data-t="A" src="https://herk88.github.io/one-marine-miami-staging/media/hero/hero-poster.jpg" style="width:100%;display:block">
+<div class="status" id="s-A">checking…</div></div>
+
+<div class="test"><h2>B — fleet photo (Lchaim 0001), plain img, no classes</h2>
+<img data-t="B" src="https://herk88.github.io/one-marine-miami-staging/media/fleet/65ft-azimut-lchaim/0001.jpg" style="width:100%;display:block">
+<div class="status" id="s-B">checking…</div></div>
+
+<div class="test"><h2>C — same fleet photo, with translateZ(0) + will-change (paint-fix)</h2>
+<img data-t="C" class="paint-fix" src="https://herk88.github.io/one-marine-miami-staging/media/fleet/65ft-azimut-lchaim/0001.jpg" style="width:100%;display:block">
+<div class="status" id="s-C">checking…</div></div>
+
+<div class="test"><h2>D — fleet photo inside a horizontal snap-scroll rail</h2>
+<div class="rail"><div class="cell"><img data-t="D" src="https://herk88.github.io/one-marine-miami-staging/media/fleet/80ft-azimut/1.jpg"></div><div class="cell"><img data-t="D2" src="https://herk88.github.io/one-marine-miami-staging/media/fleet/53ft-azimut-el-faraon/0.jpg"></div></div>
+<div class="status" id="s-D">checking…</div></div>
+
+<div class="test"><h2>E — fleet photo, exact card structure (absolute img, object-cover, fixed-height container)</h2>
+<div class="card"><img data-t="E" src="https://herk88.github.io/one-marine-miami-staging/media/fleet/60ft-azimut-freedom/boat-7.jpg"></div>
+<div class="status" id="s-E">checking…</div></div>
+
+<div class="test"><h2>F — same fleet photo as CSS background-image</h2>
+<div class="bgtest"></div>
+<div class="status" id="s-F">background-image has no load event — just say if you SEE it</div></div>
+
+<div class="test"><h2>G — fleet photo, explicit width/height + loading=eager + decoding=sync</h2>
+<img data-t="G" src="https://herk88.github.io/one-marine-miami-staging/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg" width="1600" height="900" loading="eager" decoding="sync" style="width:100%;display:block">
+<div class="status" id="s-G">checking…</div></div>
+
+<div class="test"><h2>H — drawer test: tap the button. A white panel should slide in from the right over a dimmed page.</h2>
+<button id="openBtn">Open panel</button>
+<div class="status" id="s-H">tap the button, then say if the white panel appears</div></div>
+
+<div id="scrim"></div>
+<div id="panel"><h2>Panel</h2><p>If you can read this, the panel painted.</p><button id="closeBtn">Close</button></div>
+
+<script>
+  function check(img) {
+    var t = img.getAttribute('data-t');
+    var el = document.getElementById('s-' + t);
+    if (!el) return;
+    var done = function() {
+      el.textContent = (img.complete && img.naturalWidth > 0)
+        ? 'LOADED — decoded ' + img.naturalWidth + 'x' + img.naturalHeight
+        : 'NOT LOADED — complete=' + img.complete + ' naturalWidth=' + img.naturalWidth;
+    };
+    if (img.complete) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+    setTimeout(done, 3000);
+  }
+  document.querySelectorAll('img[data-t]').forEach(check);
+  var scrim = document.getElementById('scrim'), panel = document.getElementById('panel');
+  document.getElementById('openBtn').addEventListener('click', function() {
+    scrim.classList.add('on'); panel.classList.add('on');
+    void panel.offsetWidth;
+  });
+  document.getElementById('closeBtn').addEventListener('click', function() {
+    scrim.classList.remove('on'); panel.classList.remove('on');
+  });
+  scrim.addEventListener('click', function() {
+    scrim.classList.remove('on'); panel.classList.remove('on');
+  });
+</script>
+</body>
+</html>
