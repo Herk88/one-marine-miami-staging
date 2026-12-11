@@ -30,11 +30,17 @@ is verified vs. still to check. Only claim DONE when verified live.
 
 ## Current state — 2026-12-10 evening (all verified unless noted)
 
-### Site fixes — DONE on staging
-- Booking & Pricing 8/8 fixed, unit tests 9/9 passed. Lead forms wired
-  (Netlify Forms activate on deploy; WhatsApp handoff to 645-400-5499 live).
-- Hero: unobstructed sunset video, desktop 16:9 + mobile 9:16.
-  246 photos optimized 281 MB → 58.4 MB. Warm Cozy Luxury palette.
+### Site fixes — DONE on staging (updated 2026-12-10, `f40f994` main / `9d5a48f` gh-pages)
+- Booking & Pricing 8/8 fixed, unit tests 13/13 passed across both passes. Lead forms wired
+  to Netlify Forms + WhatsApp handoff (`645-400-5499`) + live Google Sheets CRM (`DEFAULT_CRM_ENDPOINT`).
+- Hero: unobstructed sunset video, desktop 16:9 + mobile 9:16 with centered upper-sky serif title & bottom glass concierge pill (`20ba89c`).
+- Compact Luxury UX & Checkout Overhaul (`f40f994` main / `9d5a48f` gh-pages):
+  - Cut homepage scroll height by **71.3% on desktop** (`16,307.58px` -> `4,679.08px` at `1280x800`) and **74.4% on mobile** (`27,676.48px` -> `7,086.02px` at `390x844`).
+  - Single-line top nav (`82px` height in EN & ES) with a visual `Experiences ▾` dropdown showing thumbnails for all 6 bilingual landing pages, plus 6 full-bleed photo cards below the simplified 3-pill Finder.
+  - Fleet & Add-Ons (including all 24 Catering platters) converted to horizontal snap-scroll rails (with optional `Show All 9` 3-col Grid toggle on Fleet).
+  - Consolidated Reviews (with real yacht banner photos on the 4 occasion highlight cards), 3 Marinas, Yacht Management, and FAQ/Policies into a unified **4-Tab Concierge Hub** (`#info-hub`).
+  - Replaced duplicate on-page Charter Builder + 14-field drawer with one **2-Step Private Boarding Pass Checkout Drawer** (pinned yacht photo + live total, Step 1 Trip + 1-tap toys -> Step 2 itemized receipt + 3 required contact fields) and a **Sticky Mobile Checkout Bar** (`#mobile-sticky-bar`).
+- 246 photos optimized 281 MB → 58.4 MB. Warm Cozy Luxury palette.
   SEO/schema/sitemap/robots done. FAQ reconciled with Terms.
 - Watersports standardized pending client confirmation:
   Trampoline $400, Pool $600, Slide $500–$800, Seabob $600.
@@ -107,3 +113,6 @@ end-to-end test passes AND check the code, not just the UI.
   - **Changed:** Fixed CRM leading-`+` phone formula bug (`sanitizeForSheetCell()` in `src/lib/crmClient.js` + `safeSheetText_()` in `apps-script/Code.gs`), added dynamic `[TEST]` count & `#ERROR!` guard in `src/crmEntry.js`, cleaned `src/data/reviews.js` & `src/components/reviewsSection.js` to show ONLY Natalia Guzman's verified review + 4 real bilingual occasion cards (zero invented testimonials, zero `/media/reviews/` 404s), fixed `v.guests` / `Custom Quote` (`Cotización`) / ES translations in `src/landingPageEntry.js`, tightened `tests/pricing.test.mjs`, and deployed `3e18e73` (`main`) / `02fb7ee` (`gh-pages`).
   - **Verified live (2 full passes):** `npm run test` `13/13` on both Pass 1 & Pass 2; GitHub Pages `status: built` + HTTP `200` on all 10 routes; live staging E2E on `crm.html` (`OMM-MXI9I8KW-UCW7` synced with literal `+1 305 555 0199` confirmed in browser & `/exec` GET), `birthdays.html` ES (`13 Invitados USCG`, `Cotización`, 0 errors/404s), `/#reviews` (0 errors/404s), plus interactive QA on `yacht-management.html`, `review.html`, and `review-request.html`.
   - **Next (Muse / Hernan):** Everything engineering-wise on staging & CRM is DONE and verified live. Only client-blocked/approval items remain (confirm recipient & channel before sending proposal/agreement; get GBP Place ID, Search Console, Analytics, watersports rates, Julia Valentine & Allegra photos, Stripe keys, DNS access; delete the 2 extra E2E test rows from Master Sheet before showing Mel).
+- **2026-12-10 8:05 PM EST (Gemini / Antigravity — Full UX & 2-Step Checkout Overhaul):**
+  - **Changed (`f40f994` main / `9d5a48f` gh-pages):** Executed compact luxury redesign across `index.html`, `src/styles/main.css`, `src/data/reviews.js`, `src/components/reviewsSection.js`, `src/data/i18n.js`, `src/components/fleetSection.js`, `src/components/addonsSection.js`, `src/components/charterBuilder.js`, and `src/main.js` — simplified Quick Finder (5 -> 3 pills), added `Experiences ▾` photo menu + 6 full-bleed landing page photo cards + occasion card photos, converted Fleet & 24-platter Catering into horizontal `.luxury-rail` carousels, unified Reviews / 3 Marinas / Yacht Management / FAQ into `#info-hub`, and replaced duplicate checkout forms with a 2-step Private Boarding Pass drawer + sticky mobile bar.
+  - **Verified live (2 passes):** Pass 1 browser QA confirmed desktop scroll cut `16,307px` -> `4,679px` (-71.3%), mobile `27,676px` -> `7,086px` (-74.4%), `82px` single-line header in EN/ES, 2-step checkout (`$5,650 -> $7,750`), `0` console errors, `0` broken images/404s. Pass 2 confirmed `npm run test` `13/13`, GitHub Pages `status=built` (`9d5a48f`), and HTTP `200` on all 10 live routes.
