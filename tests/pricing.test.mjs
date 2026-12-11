@@ -391,3 +391,50 @@ test('13. Multi-page Vite config & CRM tracking wiring across all entry modules'
     assert.ok(src.includes('installGlobalClickTracking'), `${entry} does not wire installGlobalClickTracking`);
   }
 });
+
+test('14. First-Charter 10% and small-group 10% never stack — better single % wins, weekday still applies', () => {
+  // Sea Ray Mon 2026-12-14, 4 guests: base 1499, weekday -100,
+  // small-group 10% of base = 150. First-charter candidate would be
+  // 10% of (1399-150)=125 < 150, so small-group wins, first-charter 0.
+  const q = calculateCharterQuote({
+    vesselId: '50ft-sea-ray', duration: '4h', guests: 4,
+    date: '2026-12-14', startTime: '10:30',
+    addonIds: [], cateringItems: [], firstCharterDiscount: true,
+  });
+  assert.equal(q.weekdayDiscount, 100);
+  assert.equal(q.smallGroupDiscount, 150);
+  assert.equal(q.firstCharterDiscount, 0);
+  assert.equal(q.finalTotal, 1499 - 100 - 150);
+
+  // With a $600 Seabob added, first-charter (10% of 1999 = 200) beats
+  // small-group (150): small-group drops to 0, only one % applies.
+  const q2 = calculateCharterQuote({
+    vesselId: '50ft-sea-ray', duration: '4h', guests: 4,
+    date: '2026-12-14', startTime: '10:30',
+    addonIds: ['seabob'], cateringItems: [], firstCharterDiscount: true,
+  });
+  assert.equal(q2.smallGroupDiscount, 0);
+  assert.equal(q2.firstCharterDiscount, 200);
+  assert.equal(q2.finalTotal, 1499 - 100 + 600 - 200);
+
+  // Non-Sea-Ray yacht: first-charter still works on its own.
+  const q3 = calculateCharterQuote({
+    vesselId: '80ft-azimut', duration: '4h', guests: 8,
+    date: '2026-12-14', startTime: '10:30',
+    addonIds: [], cateringItems: [], firstCharterDiscount: true,
+  });
+  assert.equal(q3.smallGroupDiscount, 0);
+  assert.equal(q3.firstCharterDiscount, 270); // 10% of (2800-100)
+  assert.equal(q3.finalTotal, 2430);
+});
+
+test('15. Fleet sort honesty: price sorts strictly ordered, flagship last on Low-to-High', () => {
+  const asc = filterFleet(FLEET, { sort: 'price-asc' });
+  for (let i = 1; i < asc.length; i++) assert.ok(asc[i].price >= asc[i - 1].price);
+  assert.equal(asc[asc.length - 1].id, '105ft-dominator-senay');
+  const desc = filterFleet(FLEET, { sort: 'price-desc' });
+  for (let i = 1; i < desc.length; i++) assert.ok(desc[i].price <= desc[i - 1].price);
+  assert.equal(desc[0].id, '105ft-dominator-senay');
+  const featured = filterFleet(FLEET, { sort: 'featured' });
+  assert.equal(featured.length, 9);
+});

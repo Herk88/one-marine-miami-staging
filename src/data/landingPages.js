@@ -27,7 +27,7 @@ export const LANDING_PAGES = {
       pillars: [
         { icon: 'music', title: 'Club-Grade Sound & DJs', desc: 'Bring your playlist or book our live Sax & DJ add-ons for upper-deck energy.' },
         { icon: 'sparkles', title: 'Custom Birthday Decor', desc: 'Arrive to curated balloon installations, table styling, and chilled champagne setup.' },
-        { icon: 'waves', title: 'Sandbar + Toy Ready', desc: 'Upgrade 6h+ cruises with our Heated Floating Pool, Water Slide, and dual Seabobs.' },
+        { icon: 'waves', title: 'Sandbar + Toy Ready', desc: 'Upgrade 6h+ cruises with our 14×14ft Floating Pool, Water Slide, and Seabob.' },
         { icon: 'utensils', title: 'Onboard Catering Platters', desc: 'Add up to 24 artisanal sandwich, wrap, seafood, and dessert platters (36h notice).' },
       ],
       itineraryTitle: 'Signature 6-Hour Birthday Flow',
@@ -154,13 +154,13 @@ export const LANDING_PAGES = {
       eyebrow: 'Nixon & Haulover Sandbars · Crystal Shallow Waters',
       titleHtml: 'Miami Sandbar <span class="italic text-[#F3D9AD]">Yacht Charters</span>',
       subtitle:
-        'Anchor in waist-deep aquamarine water at Nixon Sandbar, Haulover Inlet, or Pace Picnic Island with heated floating pools, giant water slides, jet skis, and Seabobs.',
-      startingTag: 'Best Value From $1,499 (4h–8h) · Departing 3 Miami Marinas',
+        'Anchor in waist-deep aquamarine water at Nixon Sandbar, Haulover Inlet, or Pace Picnic Island with 14×14ft floating pools, giant water slides, jet skis, and Seabobs.',
+      startingTag: 'From $1,499 · 4 hours · Departing 3 Miami Marinas',
       ctaPrimary: 'Plan Sandbar Escape',
       whatsappText: 'Hi One Marine Miami! Looking to book a Nixon or Haulover Sandbar yacht trip.',
       pillars: [
         { icon: 'compass', title: 'Top Sandbar Spots', desc: 'Captains know the calmest clear-water pockets at Nixon, Haulover, and Marine Stadium.' },
-        { icon: 'life-buoy', title: 'Playground in the Bay', desc: 'Deploy our 12x12 Floating Pool, Water Trampoline, E-Foil, or 6h+ Water Slide right off the swim platform.' },
+        { icon: 'life-buoy', title: 'Playground in the Bay', desc: 'Deploy our 14×14ft Floating Pool, Water Trampoline, E-Foil, or 6h+ Water Slide right off the swim platform.' },
         { icon: 'badge-dollar-sign', title: '10% Under-10 Guest Perk', desc: 'Book our 50FT Sea Ray with under 10 guests for automatic 10% savings — ideal for sandbar days.' },
         { icon: 'anchor', title: 'Hydraulic Swim Platforms', desc: 'Easy water entry for swimmers of all comfort levels plus freshwater stern showers.' },
       ],
@@ -184,7 +184,7 @@ export const LANDING_PAGES = {
       titleHtml: 'Escapadas Al <span class="italic text-[#F3D9AD]">Sandbar de Miami</span>',
       subtitle:
         'Ancla en bancos de arena de aguas cristalinas poco profundas en Nixon Sandbar o Haulover con piscina flotante, Seabobs, paddleboards, trampolín y jet skis.',
-      startingTag: 'Desde $1,499 (4h a 8h) · Saliendo de 3 Marinas',
+      startingTag: 'Desde $1,499 · 4 horas · Saliendo de 3 Marinas',
       ctaPrimary: 'Armar Día de Sandbar',
       whatsappText: '¡Hola One Marine Miami! Quiero reservar un paseo en yate al sandbar.',
       pillars: [
@@ -240,7 +240,7 @@ export const LANDING_PAGES = {
       ],
       faqs: [
         { q: 'Can you handle corporate wire payments and formal quotes?', a: 'Yes — submit your itinerary in our builder or form below and our concierge issues formal itemized invoicing via Wire, Card, or Zelle.' },
-        { q: 'What is included with the 105FT Dominator Senay?', a: 'The flagship includes our Heated Floating Pool and Paddleboards at $0 extra charge, plus 6h+ Water Slide available at $800.' },
+        { q: 'What is included with the 105FT Dominator Senay?', a: 'The flagship includes our 14×14ft Floating Pool and Paddleboards at $0 extra charge, plus 6h+ Water Slide available at $800.' },
         { q: 'What is the maximum guest count per vessel?', a: 'Individual bareboat charters cap at 13 guests per USCG rules. For larger executive retreats, ask our concierge about multi-yacht tandem bookings!' },
         { q: 'Do you coordinate catering and live musicians in one invoice?', a: 'Yes — Catering Platters, Live Sax, DJ, Photography, and Sprinter transfers all bundle into one single transparent total.' },
       ],

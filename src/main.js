@@ -32,7 +32,7 @@ const state = {
   marinaFilter: 'all',
   priceFilter: 'all',
   lengthFilter: 'all',
-  fleetSort: 'price-asc',
+  fleetSort: 'featured',
   fleetView: 'carousel',
   fleetExpanded: false,
   addonCategory: 'all',
@@ -308,8 +308,12 @@ window.addEventListener('DOMContentLoaded', () => {
     });
     showToast(
       state.lang === 'es'
-        ? `${matched} yate(s) filtrados y cotizador actualizado`
-        : `${matched} matching yacht(s) loaded & quote synced`
+        ? matched === '0'
+          ? 'Ningún yate coincide — prueba otros filtros.'
+          : `Te mostramos ${matched} yate${matched === '1' ? '' : 's'} que coinciden con tu búsqueda.`
+        : matched === '0'
+          ? 'No yachts match — try different filters.'
+          : `Showing ${matched} yacht${matched === '1' ? '' : 's'} that match your search.`
     );
     document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' });
   });
@@ -707,6 +711,21 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     if (e.target?.closest?.('.fleet-show-all-btn')) {
       state.fleetExpanded = !state.fleetExpanded;
+      // "Show all" reveals every yacht in a grid — never a sideways
+      // carousel claiming "9 of 9" (audit 2026-12-11).
+      state.fleetView = state.fleetExpanded ? 'grid' : 'carousel';
+      rerenderFleet();
+    }
+    if (e.target?.closest?.('.fleet-reset-filters-btn')) {
+      state.marinaFilter = 'all';
+      state.priceFilter = 'all';
+      state.lengthFilter = 'all';
+      state.fleetSort = 'featured';
+      state.fleetExpanded = false;
+      state.fleetView = 'carousel';
+      const sortSel = document.getElementById('fleet-sort');
+      if (sortSel) sortSel.value = 'featured';
+      updateFleetFilterPills(state);
       rerenderFleet();
     }
   });

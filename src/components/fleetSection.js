@@ -51,9 +51,13 @@ export function renderFleetSection({
     document.getElementById('fleet-show-all-wrap')?.remove();
     const emptyMsg =
       state.lang === 'es'
-        ? 'Ningún yate coincide con esta combinación. Prueba restablecer los filtros.'
-        : 'No vessels match this combination. Try resetting filters.';
-    grid.innerHTML = `<div class="w-full col-span-full text-center py-14 bg-white border border-black/5 rounded-xl text-[#140F0C]/60 text-sm">${emptyMsg}</div>`;
+        ? 'Ningún yate coincide con esta combinación.'
+        : 'No vessels match this combination.';
+    const resetLabel = state.lang === 'es' ? 'Restablecer filtros' : 'Reset filters';
+    grid.innerHTML = `<div class="w-full col-span-full text-center py-14 bg-white border border-black/5 rounded-xl text-[#140F0C]/60 text-sm">
+      <p>${emptyMsg}</p>
+      <button type="button" class="fleet-reset-filters-btn mt-4 px-6 py-3 rounded-full border border-black/15 bg-white text-[#140F0C] hover:bg-[#D8A96B] font-semibold text-xs uppercase tracking-[0.16em] transition-colors">${resetLabel}</button>
+    </div>`;
     return;
   }
 
@@ -69,7 +73,7 @@ export function renderFleetSection({
     state.marinaFilter === 'all' &&
     state.priceFilter === 'all' &&
     state.lengthFilter === 'all' &&
-    state.fleetSort === 'price-asc';
+    state.fleetSort === 'featured';
   const flagshipIdx = ordered.findIndex((v) => v.id === '105ft-dominator-senay');
   if (isDefaultView && flagshipIdx > 0 && ordered.length > 2) {
     const [flagship] = ordered.splice(flagshipIdx, 1);

@@ -546,6 +546,7 @@
               <button type="button" data-price="superyacht" data-i18n="filter_superyacht" class="price-filter-btn pb-0.5 text-[#140F0C]/55 hover:text-[#140F0C] border-b-2 border-transparent">Superyacht</button>
             </div>
             <select id="fleet-sort" aria-label="Sort fleet" class="bg-transparent border border-black/10 rounded-full px-3 py-1 text-xs font-medium text-[#140F0C] focus:outline-none focus:border-[#D8A96B]">
+              <option value="featured" data-i18n="sort_featured" selected>Featured</option>
               <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
               <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
               <option value="length-desc" data-i18n="sort_len_desc">Length: Largest First</option>
@@ -561,6 +562,8 @@
             </div>
           </div>
         </div>
+
+        <p class="text-xs text-[#9A7434] font-medium -mt-6 mb-6" data-i18n="fleet_weekday_note">Weekday charters (Mon–Wed) −$100 · Prices shown are 4-hour rates</p>
 
         <!-- Horizontal Snap-Scroll Yacht Rail (or 3-Col Expanded Grid) -->
         <div id="fleet-grid" class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4"></div>

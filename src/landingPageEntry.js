@@ -31,6 +31,12 @@ function renderLandingPage() {
     const vessels = page.fleetIds.map((id) => FLEET.find((v) => v.id === id)).filter(Boolean);
     const addons = page.addonIds.map((id) => ADDONS.find((a) => a.id === id)).filter(Boolean);
     const primaryVessel = vessels[0] || FLEET[0];
+    const isMgmt = !!page.showManagementTiers;
+    // Corporate/Bachelorette don't recommend the Sea Ray — never default
+    // their form to it (audit 2026-12-11).
+    const vesselDefaultNotSure = ['corporate-events', 'bachelorettes'].includes(page.slug);
+    const inputCls =
+      'bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]';
     const waUrl = `https://wa.me/16454005499?text=${encodeURIComponent(copy.whatsappText)}`;
 
     app.innerHTML = `
@@ -287,7 +293,7 @@ function renderLandingPage() {
             <div class="lg:col-span-6 bg-white border border-[#D8A96B]/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
               <div class="text-[11px] uppercase tracking-[0.24em] text-[#9A7434] font-semibold">${isEs ? 'Cotización Personalizada' : 'Concierge Request'}</div>
               <h3 class="font-luxury text-3xl sm:text-4xl text-[#140F0C] mt-1">${copy.ctaPrimary}</h3>
-              <p class="text-xs text-[#140F0C]/60 mt-1.5">${isEs ? 'Respuesta directa en minutos por Julio & el equipo One Marine Miami.' : 'Direct confirmation within minutes from Julio & the One Marine team.'}</p>
+              <p class="text-xs text-[#140F0C]/60 mt-1.5">${isEs ? 'Confirmación directa en 24 horas por Julio & el equipo One Marine Miami.' : 'Direct confirmation within 24 hours from Julio & the One Marine team.'}</p>
 
               <form id="lp-form" class="mt-5 space-y-3.5">
                 <input type="hidden" name="occasion" value="${copy.navLabel}" />
@@ -296,14 +302,34 @@ function renderLandingPage() {
                   <input type="text" name="name" required placeholder="${isEs ? 'Tu Nombre Completo' : 'Full Name'}" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
                   <input type="tel" name="phone" required placeholder="${isEs ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
                 </div>
+                ${
+                  isMgmt
+                    ? `
+                <input type="email" name="email" required placeholder="${isEs ? 'Correo Electrónico' : 'Email Address'}" class="w-full ${inputCls}" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="email" name="email" required placeholder="${isEs ? 'Correo Electrónico' : 'Email Address'}" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
-                  <input type="date" name="preferredDate" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] focus:outline-none focus:border-[#D8A96B]" />
+                  <input type="text" name="vesselMakeModel" placeholder="${isEs ? 'Marca / Modelo de tu embarcación' : 'Vessel Make / Model'}" class="${inputCls}" />
+                  <input type="text" name="vesselLength" placeholder="${isEs ? 'Eslora (ej. 65 pies)' : 'Vessel Length (e.g. 65 FT)'}" class="${inputCls}" />
                 </div>
-                <select name="vesselInterest" class="w-full bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] focus:outline-none focus:border-[#D8A96B]">
+                <input type="text" name="currentMarina" placeholder="${isEs ? 'Marina / muelle actual' : 'Current Marina / Slip'}" class="w-full ${inputCls}" />
+                <select name="servicesInterest" class="w-full ${inputCls}">
+                  <option value="">${isEs ? 'Servicios de interés…' : 'Services interested in…'}</option>
+                  <option value="Silver">${isEs ? 'Silver — Cuidado y concierge' : 'Silver — Care & concierge'}</option>
+                  <option value="Gold">${isEs ? 'Gold — Chárter + mantenimiento' : 'Gold — Charter + maintenance'}</option>
+                  <option value="Platinum">${isEs ? 'Platinum — Gestión total VIP' : 'Platinum — White-glove full turnkey'}</option>
+                  <option value="Not sure yet">${isEs ? 'Aún no estoy seguro' : 'Not sure yet'}</option>
+                </select>
+                <textarea name="notes" rows="3" placeholder="${isEs ? 'Cuéntanos de tu embarcación y qué necesitas...' : 'Tell us about your vessel and what you need...'}" class="w-full ${inputCls}"></textarea>`
+                    : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="email" name="email" required placeholder="${isEs ? 'Correo Electrónico' : 'Email Address'}" class="${inputCls}" />
+                  <input type="date" name="preferredDate" class="${inputCls}" />
+                </div>
+                <select name="vesselInterest" class="w-full ${inputCls}">
+                  ${vesselDefaultNotSure ? `<option value="Not sure yet" selected>${isEs ? 'Aún no estoy seguro' : 'Not sure yet'}</option>` : ''}
                   ${FLEET.map((v) => `<option value="${v.name}">${v.name} (${isEs ? 'Desde' : 'From'} $${v.price.toLocaleString()})</option>`).join('')}
                 </select>
-                <textarea name="notes" rows="3" placeholder="${isEs ? 'Cuéntanos invitados estimados, horario ideal o extras...' : 'Estimated guest count, ideal schedule, catering or extras...'}" class="w-full bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]"></textarea>
+                <textarea name="notes" rows="3" placeholder="${isEs ? 'Cuéntanos invitados estimados, horario ideal o extras...' : 'Estimated guest count, ideal schedule, catering or extras...'}" class="w-full ${inputCls}"></textarea>`
+                }
                 <button type="submit" class="w-full py-3 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-sm transition-colors">
                   ${isEs ? 'Enviar Solicitud a One Marine' : 'Request Availability & Quote'}
                 </button>
@@ -368,23 +394,36 @@ function renderLandingPage() {
       const fd = new FormData(e.target);
       const data = Object.fromEntries(fd.entries());
       await postNetlifyForm('landing-page-inquiry', data);
+      const ownerNotes = isMgmt
+        ? [
+            data.vesselMakeModel && `Vessel: ${data.vesselMakeModel}`,
+            data.vesselLength && `Length: ${data.vesselLength}`,
+            data.currentMarina && `Marina/slip: ${data.currentMarina}`,
+            data.servicesInterest && `Services: ${data.servicesInterest}`,
+            data.notes,
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : data.notes || '';
       await submitCrmLead({
         formName: 'landing-page-inquiry',
         sourcePage: `${page.slug}.html`,
         occasion: copy.navLabel,
-        vessel: data.vesselInterest || '',
+        vessel: isMgmt ? data.vesselMakeModel || '' : data.vesselInterest || '',
         date: data.preferredDate || '',
         name: data.name || '',
         phone: data.phone || '',
         email: data.email || '',
-        notes: data.notes || '',
+        notes: ownerNotes,
         language: lang,
       });
-      const waText = `${copy.whatsappText}\n• Yacht: ${data.vesselInterest}\n• Date: ${data.preferredDate || 'Flexible'}\n• Name: ${data.name} | ${data.phone}\n• Notes: ${data.notes || '-'}`;
+      const waText = isMgmt
+        ? `${copy.whatsappText}\n• Vessel: ${data.vesselMakeModel || '-'} ${data.vesselLength || ''}\n• Marina/slip: ${data.currentMarina || '-'}\n• Services: ${data.servicesInterest || '-'}\n• Name: ${data.name} | ${data.phone}\n• Notes: ${data.notes || '-'}`
+        : `${copy.whatsappText}\n• Yacht: ${data.vesselInterest}\n• Date: ${data.preferredDate || 'Flexible'}\n• Name: ${data.name} | ${data.phone}\n• Notes: ${data.notes || '-'}`;
       const doneBox = document.getElementById('lp-form-done');
       document.getElementById('lp-done-summary').textContent = isEs
-        ? `Gracias, ${data.name}. Recibimos tu solicitud para ${copy.navLabel} (${data.vesselInterest}).`
-        : `Thank you, ${data.name}. Request logged for ${copy.navLabel} (${data.vesselInterest}).`;
+        ? `Gracias, ${data.name}. Recibimos tu solicitud para ${copy.navLabel}${isMgmt ? '' : ` (${data.vesselInterest})`}.`
+        : `Thank you, ${data.name}. Request logged for ${copy.navLabel}${isMgmt ? '' : ` (${data.vesselInterest})`}.`;
       document.getElementById('lp-done-wa').href = `https://wa.me/16454005499?text=${encodeURIComponent(waText)}`;
       e.target.classList.add('hidden');
       doneBox?.classList.remove('hidden');

@@ -713,9 +713,9 @@ export const ADDONS = [
 ];
 
 export const CATERING_SIZES = [
-  { id: 'sm', label: 'Serves 6–10', labelEs: '6–10 Pers.', price: 80 },
-  { id: 'md', label: 'Serves 12–16', labelEs: '12–16 Pers.', price: 105 },
-  { id: 'lg', label: 'Serves 18–25', labelEs: '18–25 Pers.', price: 130 },
+  { id: 'sm', label: 'Sharing · Small', labelEs: 'Para compartir · Pequeña', price: 80 },
+  { id: 'md', label: 'Sharing · Medium', labelEs: 'Para compartir · Mediana', price: 105 },
+  { id: 'lg', label: 'Sharing · Large', labelEs: 'Para compartir · Grande', price: 130 },
 ];
 
 export const CATERING_PLATTERS = [

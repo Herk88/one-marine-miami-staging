@@ -22,7 +22,7 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
             }">${badge}</span>
           </div>
           <p class="text-xs text-[#140F0C]/70 leading-relaxed mb-4">${summary}</p>
-          <ul class="space-y-2.5 text-xs text-white/85">
+          <ul class="mgmt-feature-list space-y-2.5 text-xs">
             ${features
               .map(
                 (f) => `
@@ -71,7 +71,7 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
           <div class="text-xs text-[#140F0C]/55 line-clamp-1">${isEs ? p.subEs : p.sub}</div>
         </div>
       </div>
-      <i data-lucide="chevron-right" class="w-4 h-4 ${active ? 'text-[#9A7434]' : 'text-white/40'} shrink-0"></i>
+      <i data-lucide="chevron-right" class="w-4 h-4 ${active ? 'text-[#9A7434]' : 'text-[#9A7434]/50'} shrink-0"></i>
     `;
     btn.addEventListener('click', () => onSelectPillar(p.id));
     tabs.appendChild(btn);
@@ -85,7 +85,7 @@ export function renderManagementSection({ state, onSelectPillar, onOpenMgmtWithT
   document.getElementById('mgmt-detail-list').innerHTML = currentItems
     .map(
       (item) => `
-      <li class="flex items-start gap-2.5 text-sm text-white/85">
+      <li class="mgmt-feature-list flex items-start gap-2.5 text-sm">
         <i data-lucide="check" class="w-4 h-4 text-[#9A7434] shrink-0 mt-0.5"></i>
         <span>${item}</span>
       </li>

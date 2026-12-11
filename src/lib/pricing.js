@@ -1,6 +1,6 @@
 import { FLEET, ADDONS, CATERING_PLATTERS, CATERING_SIZES } from '../data/catalog.js';
 
-export function filterFleet(fleet, { marina = 'all', price = 'all', length = 'all', sort = 'price-asc' } = {}) {
+export function filterFleet(fleet, { marina = 'all', price = 'all', length = 'all', sort = 'featured' } = {}) {
   const list = fleet.filter((v) => {
     if (marina !== 'all' && v.marina !== marina) return false;
     if (price === 'under2000' && v.price >= 2000) return false;
@@ -13,6 +13,8 @@ export function filterFleet(fleet, { marina = 'all', price = 'all', length = 'al
   });
 
   const sorted = [...list];
+  // 'featured' keeps catalog order (flagship pinned first by the fleet
+  // section); price sorts are strictly honest — no pinning.
   if (sort === 'price-asc') sorted.sort((a, b) => a.price - b.price);
   else if (sort === 'price-desc') sorted.sort((a, b) => b.price - a.price);
   else if (sort === 'length-desc') sorted.sort((a, b) => b.length - a.length || b.price - a.price);
@@ -191,8 +193,21 @@ export function calculateCharterQuote(cart, now = new Date()) {
     violations.push({ type: 'multiday_invalid_dates' });
   }
 
-  const subtotal = Math.max(0, baseCost - weekdayDiscount - smallGroupDiscount + addonsTotal + cateringTotal);
-  const firstCharterDiscount = cart.firstCharterDiscount ? Math.round(subtotal * 0.1) : 0;
+  // Placeholder discount policy (client to confirm — audit 2026-12-11):
+  // the two 10% offers never stack. Small-group is 10% of base; first-
+  // charter is 10% of the subtotal after weekday + add-ons + catering.
+  // Apply only the better single % discount; weekday −$100 still applies.
+  const grossSubtotal = Math.max(0, baseCost - weekdayDiscount + addonsTotal + cateringTotal);
+  const firstCharterCandidate = cart.firstCharterDiscount
+    ? Math.round((grossSubtotal - smallGroupDiscount) * 0.1)
+    : 0;
+  let appliedSmallGroup = smallGroupDiscount;
+  let firstCharterDiscount = 0;
+  if (firstCharterCandidate > smallGroupDiscount) {
+    firstCharterDiscount = Math.round(grossSubtotal * 0.1);
+    appliedSmallGroup = 0;
+  }
+  const subtotal = Math.max(0, grossSubtotal - appliedSmallGroup);
   const finalTotal = Math.max(0, subtotal - firstCharterDiscount);
 
   return {
@@ -202,7 +217,7 @@ export function calculateCharterQuote(cart, now = new Date()) {
     guests,
     baseCost,
     weekdayDiscount,
-    smallGroupDiscount,
+    smallGroupDiscount: appliedSmallGroup,
     addonsTotal,
     cateringTotal,
     totalPlatters,

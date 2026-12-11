@@ -77,7 +77,7 @@ export function renderReviewsSection({ state, refreshIcons }) {
         </div>
         <div class="flex flex-wrap gap-2.5 pt-2">
           <a href="${GOOGLE_REVIEW_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] text-xs font-semibold transition-colors">
-            <span>${isEs ? 'Ver las 24 Reseñas en Google' : 'Read All 24 Reviews on Google'}</span>
+            <span>${isEs ? 'Ver One Marine Miami en Google' : 'See One Marine Miami on Google'}</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
           <a href="./review.html?lang=${state.lang}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#D8A96B]/40 text-[#140F0C] hover:border-[#F3D9AD] hover:text-[#9A7434] text-xs font-medium transition-colors">

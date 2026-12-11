@@ -110,6 +110,7 @@ export function initThemeSwitcher() {
       <button type="button" data-theme-toggle aria-expanded="false" aria-haspopup="true"
         aria-label="Colors / Colores" title="Colors / Colores"
         class="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors">
+        <span class="text-xs font-semibold">Colors</span>
         <span class="flex -space-x-1.5" aria-hidden="true">
           <span class="w-3.5 h-3.5 rounded-full border border-white/50" style="background:#0A1F33"></span>
           <span class="w-3.5 h-3.5 rounded-full border border-white/50" style="background:#C9A227"></span>

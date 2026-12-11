@@ -361,6 +361,14 @@ html[data-theme="light"] .glass-gold .text-gold { color: #BFD9E8 !important; }
    anchor, clock, cake, sparkles, sun, briefcase) are all in src/lib/icons.js.
    Champagne Gold stays primary-buttons-only in Brand; rating stars are the
    existing gold exception. */
+/* Management tier/detail checkmark lists sit on cream/white cards in
+   every theme — dedicated class so theme overrides can never turn
+   the text white-on-cream again (audit 2026-12-11). */
+.mgmt-feature-list { color: #3A2E22; }
+html[data-theme="navy"] .mgmt-feature-list { color: #22384C; }
+html[data-theme="light"] .mgmt-feature-list { color: #274b5e; }
+html[data-theme="brand"] .mgmt-feature-list { color: #3A2E22; }
+
 .trust-icon-badge, .author-monogram {
   background-color: #0A1F33; color: #FFFFFF;
   border: 1px solid rgba(10,31,51,0.25);
