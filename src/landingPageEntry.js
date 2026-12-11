@@ -75,7 +75,7 @@ function renderLandingPage() {
       <main class="pt-[72px] sm:pt-[80px]">
         <!-- HERO -->
         <section class="relative min-h-[72svh] flex items-end bg-[#140F0C] overflow-hidden border-b border-[#D8A96B]/20">
-          <img src="${page.heroImg}" alt="${copy.navLabel}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-80" />
+          <img src="${page.heroImg}" alt="${copy.navLabel}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-80 paint-fix" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/45 to-[#140F0C]/20"></div>
 
           <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
@@ -166,7 +166,7 @@ function renderLandingPage() {
                   <div class="bg-[#241B15] border border-[#D8A96B]/25 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#D8A96B]/60 transition-colors">
                     <div>
                       <div class="relative h-56 overflow-hidden">
-                        <img src="${v.img}" alt="${v.name}" class="w-full h-full object-cover" />
+                        <img src="${v.img}" alt="${v.name}" class="w-full h-full object-cover paint-fix" />
                         <div class="absolute inset-0 bg-gradient-to-t from-[#241B15] via-transparent to-transparent"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#140F0C]/80 border border-[#D8A96B]/30 text-[10px] uppercase tracking-wider text-[#F3D9AD]">${v.marina}</span>
                       </div>
@@ -236,7 +236,7 @@ function renderLandingPage() {
                       (a) => `
                       <div class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div class="relative h-44 overflow-hidden">
-                          <img src="${a.img}" alt="${isEs ? a.nameEs || a.name : a.name}" class="w-full h-full object-cover" />
+                          <img src="${a.img}" alt="${isEs ? a.nameEs || a.name : a.name}" class="w-full h-full object-cover paint-fix" />
                           <div class="absolute inset-0 bg-gradient-to-t from-[#1C1510] via-transparent to-transparent"></div>
                           <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#140F0C]/85 border border-[#D8A96B]/30 text-[11px] font-semibold text-[#F3D9AD]">${a.price != null ? `$${Number(a.price).toLocaleString()}` : isEs ? 'Cotización' : 'Custom Quote'}</span>
                         </div>
@@ -384,6 +384,9 @@ function renderLandingPage() {
       doneBox?.classList.remove('hidden');
     });
 
+    // WKWebView paint kick (round 3, see main.css .paint-fix): force a style
+    // recalc after the page HTML is inserted so promoted images rasterize.
+    void app.offsetHeight;
     createIcons({ icons });
   };
 

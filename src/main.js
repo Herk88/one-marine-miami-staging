@@ -114,6 +114,15 @@ window.addEventListener('DOMContentLoaded', () => {
     showToast(state.lang === 'es' ? `${name} en portada` : `Loaded ${name} in Hero Showcase`);
   };
 
+  // WKWebView paint kick (round 3) — see main.css .paint-fix. After the
+  // sections render, force a style recalc on their images so the compositor
+  // rasterizes the promoted layers on first paint in the iOS in-app browser.
+  const kickPaint = () => {
+    document
+      .querySelectorAll('#fleet-grid img, #addons-grid img, #experiences-showcase img')
+      .forEach((img) => void img.offsetWidth);
+  };
+
   const rerenderFleet = () =>
     renderFleetSection({
       state,
@@ -668,6 +677,8 @@ window.addEventListener('DOMContentLoaded', () => {
   rerenderMarinasFaq();
   rerenderCart();
   hero.init();
+  kickPaint();
+  window.addEventListener('load', kickPaint);
   installGlobalClickTracking('home');
   if (urlParams.get('lang') === 'es') {
     applyLanguage('es');

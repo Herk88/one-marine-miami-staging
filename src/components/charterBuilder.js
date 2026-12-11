@@ -327,7 +327,12 @@ export function setCheckoutStep(step = 1) {
 
 export function openCartDrawer() {
   document.getElementById('cart-backdrop').classList.remove('hidden');
-  document.getElementById('cart-drawer').classList.remove('translate-x-full');
+  const drawer = document.getElementById('cart-drawer');
+  drawer.classList.remove('translate-x-full');
+  // WKWebView paint kick (round 3): a fixed panel that slides in via a
+  // transform transition sometimes never paints on first open in the iOS
+  // in-app browser — force a style recalc so the compositor commits it.
+  void drawer.offsetWidth;
 }
 
 export function closeCartDrawer() {
