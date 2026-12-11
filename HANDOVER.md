@@ -98,3 +98,12 @@ end-to-end test passes AND check the code, not just the UI.
 3. After each session, update this file (date, what changed, what is
    verified, what is next) and push it with your other changes.
 4. Only claim DONE when verified live. Say what is still unverified.
+
+## Session log
+
+- 2026-12-10 (Muse): Created this file. Gemini committed it as `5e23064`,
+  in the same commit that wired the reviews section to real photos with
+  graceful fallback. Hernan granted the Muse GitHub App access to all
+  repositories, so Muse can push here directly now.
+- NEXT: verify landing pages + reviews section live on staging. Gemini's
+  CRM endpoint bake-in (`DEFAULT_CRM_ENDPOINT`) still pending.
