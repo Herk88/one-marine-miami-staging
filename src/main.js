@@ -6,6 +6,7 @@ import { I18N } from './data/i18n.js';
 import { calculateCharterQuote, getDefaultMultiDayEnd } from './lib/pricing.js';
 import { installGlobalClickTracking, trackCrmEvent, submitCrmLead } from './lib/crmClient.js';
 import { gateImages } from './lib/lazyImages.js';
+import { initLuxuryScroll } from './lib/luxuryScroll.js';
 import { createHeroShowcase } from './components/heroShowcase.js';
 import { createGalleryModal } from './components/galleryModal.js';
 import { renderFleetSection, updateFleetFilterPills } from './components/fleetSection.js';
@@ -723,6 +724,7 @@ window.addEventListener('DOMContentLoaded', () => {
   rerenderCart();
   hero.init();
   gateImages(document);
+  initLuxuryScroll();
   installGlobalClickTracking('home');
   if (urlParams.get('lang') === 'es') {
     applyLanguage('es');

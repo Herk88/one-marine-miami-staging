@@ -247,3 +247,19 @@ end-to-end test passes AND check the code, not just the UI.
   - **Colors switcher verified still labeled** ("Colors" text + Colors/Colores menu heading, Brand default).
   - **Verify:** tests 15/15; build VITE_BASE='/one-marine-miami-staging/', dist/.nojekyll; deploy commits + live check in session report. **iPhone visual check still Hernan's before 4 PM meeting.** CRM not mentioned in today's meeting.
   - **Client must supply/confirm:** social handles, final privacy/terms approval, cancellation windows, deposit %, real Google profile link, platter prices, discount policy, cabins/amenities.
+
+## 2026-12-11 afternoon — Y.CO-style luxury scrolling
+- Hernan chose https://y.co/ as reference ("i want this"). Adapted style only
+  (no assets/text copied), Brand palette kept.
+- New `src/lib/luxuryScroll.js`: IntersectionObserver fade+rise+scale reveals
+  with stagger (headings, fleet/addon/occasion/trust cards, dynamic re-renders
+  via MutationObserver), rAF parallax on flagship + pre-footer photo breaks
+  (`data-parallax`), stats count-up (9/13/3, exact end values), header
+  transparent→solid navy blur after hero. `prefers-reduced-motion` disables
+  all; content visible if JS fails (hidden state JS-added only + fallback).
+- CSS in `main.css`: huge hero headline clamp(44px,9vw,104px), hero entrance
+  rise, scroll cue, marquee ticker (occasions/marinas, navy/gold), card photo
+  slow zoom on hover, smooth anchors + scroll-margin.
+- `index.html`: marquee after stats, scroll cue, data-parallax x2,
+  data-countup x3. Wired in `main.js` + `landingPageEntry.js`.
+- Tests 15/15. iPhone visual check still Hernan's before 4 PM meeting.

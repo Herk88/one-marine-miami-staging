@@ -6,6 +6,7 @@ import { LANDING_PAGES, LANDING_PAGE_ORDER } from './data/landingPages.js';
 import { postNetlifyForm } from './components/charterBuilder.js';
 import { installGlobalClickTracking, submitCrmLead } from './lib/crmClient.js';
 import { gateImages } from './lib/lazyImages.js';
+import { initLuxuryScroll } from './lib/luxuryScroll.js';
 import { heroSrc } from './lib/heroSrc.js';
 
 
@@ -448,6 +449,7 @@ function renderLandingPage() {
     // Below-fold photos decode only as they near the viewport (iOS image
     // memory budget — see src/lib/lazyImages.js). Hero stays eager.
     gateImages(app);
+    initLuxuryScroll();
     refreshIcons();
     // Palette options live inside the header menu; re-mount after every
     // re-render (language toggle / FAQ wipe the header DOM).
