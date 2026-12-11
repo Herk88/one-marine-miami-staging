@@ -22,10 +22,10 @@ export function renderMarinasAndFaq({ state, onJumpToMarina, refreshIcons }) {
         </div>
         <div class="p-5">
           <h3 class="font-luxury text-2xl sm:text-3xl font-medium text-[#140F0C]">${m.name}</h3>
-          <p class="text-xs text-[#9A7434] mt-1 flex items-center gap-1.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.name + ' ' + m.address)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9A7434] mt-1 flex items-center gap-1.5 hover:underline">
             <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>${m.address}</span>
-          </p>
+            <span>${m.address} · ${isEs ? 'Cómo llegar' : 'Directions'}</span>
+          </a>
           <p class="text-xs text-[#140F0C]/60 mt-3 leading-relaxed">${isEs ? m.descEs : m.desc}</p>
         </div>
       </div>

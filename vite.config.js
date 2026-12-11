@@ -47,6 +47,8 @@ export default defineConfig({
           review: resolve(__dirname, 'review.html'),
           reviewRequest: resolve(__dirname, 'review-request.html'),
           crm: resolve(__dirname, 'crm.html'),
+          privacy: resolve(__dirname, 'privacy.html'),
+          terms: resolve(__dirname, 'terms.html'),
         },
       },
     },

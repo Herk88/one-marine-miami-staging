@@ -304,6 +304,7 @@ function renderLandingPage() {
               <div class="text-[11px] uppercase tracking-[0.24em] text-[#9A7434] font-semibold">${isEs ? 'Cotización Personalizada' : 'Concierge Request'}</div>
               <h3 class="font-luxury text-3xl sm:text-4xl text-[#140F0C] mt-1">${copy.ctaPrimary}</h3>
               <p class="text-xs text-[#140F0C]/60 mt-1.5">${isEs ? 'Confirmación directa en 24 horas por Julio & el equipo One Marine Miami.' : 'Direct confirmation within 24 hours from Julio & the One Marine team.'}</p>
+              <p class="text-[10px] text-[#140F0C]/45 mt-1">${isEs ? 'Usamos tus datos solo para responder a tu solicitud.' : 'We use your details only to reply to your request.'} <a href="./privacy.html?lang=${lang}" class="underline hover:text-[#9A7434]">${isEs ? 'Privacidad' : 'Privacy'}</a> · <a href="./terms.html?lang=${lang}" class="underline hover:text-[#9A7434]">${isEs ? 'Términos' : 'Terms'}</a></p>
               ${page.slug === 'corporate-events' ? `<p class="text-xs font-semibold text-[#9A7434] mt-2">${isEs ? 'Grupos de más de 13: pregunta por chárters multi-yate.' : 'Groups over 13: ask about multi-yacht charters.'}</p>` : ''}
 
               <form id="lp-form" class="mt-5 space-y-3.5">
@@ -379,6 +380,7 @@ function renderLandingPage() {
         <div class="max-w-7xl mx-auto px-4 space-y-2">
           <div class="font-display text-2xl font-semibold tracking-[0.2em] text-[#F3D9AD]">ONE MARINE</div>
           <p>Miami Beach · Regal · Sea Isle Marina · 645-400-5499 · info@onemarinemiami.com</p>
+          <p><a href="./privacy.html?lang=${lang}" class="hover:text-[#F3D9AD] underline">${isEs ? 'Privacidad' : 'Privacy'}</a> · <a href="./terms.html?lang=${lang}" class="hover:text-[#F3D9AD] underline">${isEs ? 'Términos' : 'Terms'}</a></p>
         </div>
       </footer>
     `;
