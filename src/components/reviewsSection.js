@@ -66,7 +66,7 @@ export function renderReviewsSection({ state, refreshIcons }) {
     <div class="bg-white border border-[#D8A96B]/30 rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-4 space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/35 text-[11px] uppercase tracking-[0.2em] text-[#9A7434] font-semibold">
-          ${REVIEW_STATS.source} Verified · ${REVIEW_STATS.count} Reviews
+          ${isEs ? `Verificado en ${REVIEW_STATS.source} · ${REVIEW_STATS.count} Reseñas` : `${REVIEW_STATS.source} Verified · ${REVIEW_STATS.count} Reviews`}
         </div>
         <div class="flex items-baseline gap-3">
           <span class="font-luxury text-6xl sm:text-7xl font-normal text-[#140F0C]">${REVIEW_STATS.rating}</span>

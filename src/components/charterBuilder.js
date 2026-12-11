@@ -1,7 +1,38 @@
 import { ADDONS, DURATION_LABELS, FLEET } from '../data/catalog.js';
 import { calculateCharterQuote, getDefaultMultiDayEnd, getEffectiveAddonPrice } from '../lib/pricing.js';
+import { setPalettePillHidden } from '../lib/themeSwitcher.js';
 
 const QUICK_TOY_IDS = ['seabob', 'floating-pool', 'waterslide', 'trampoline'];
+
+// Fresh visitors start with an EMPTY quote: no pre-loaded yacht, total or
+// badge until they pick a yacht (or add an extra). state.cartTouched is
+// the source of truth; this module flag mirrors it so setCheckoutStep can
+// refuse step 2 before a yacht is chosen.
+let cartStarted = false;
+
+function friendlyDate(dateStr, isEs) {
+  if (!dateStr) return '—';
+  const d = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString(isEs ? 'es-US' : 'en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function friendlyTime(timeStr, isEs) {
+  if (!timeStr) return '';
+  const [h, m] = timeStr.split(':').map(Number);
+  if (Number.isNaN(h)) return timeStr;
+  const d = new Date();
+  d.setHours(h, m || 0, 0, 0);
+  return d.toLocaleTimeString(isEs ? 'es-US' : 'en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
 
 export function renderCharterBuilder({
   state,
@@ -12,28 +43,43 @@ export function renderCharterBuilder({
   refreshIcons,
 }) {
   const isEs = state.lang === 'es';
+  const started = !!state.cartTouched;
+  cartStarted = started;
   const quote = calculateCharterQuote(state.cart);
   const v = quote.vessel;
 
-  document.getElementById('cart-vessel').value = v.id;
+  document.getElementById('cart-vessel').value = started ? v.id : '';
   const imgEl = document.getElementById('cart-vessel-img');
   if (imgEl) {
-    imgEl.src = v.img;
-    imgEl.alt = v.name;
+    imgEl.classList.toggle('hidden', !started);
+    if (started) {
+      imgEl.src = v.img;
+      imgEl.alt = v.name;
+    }
   }
   const titleEl = document.getElementById('cart-vessel-title');
-  if (titleEl) titleEl.textContent = v.name;
-  document.getElementById('cart-vessel-meta').textContent = `${v.marina} · ${v.length} ft · ${
-    isEs ? `Hasta ${v.guests} invitados` : `Up to ${v.guests} guests`
-  }`;
+  if (titleEl) titleEl.textContent = started ? v.name : isEs ? 'Tu Chárter' : 'Your Charter';
+  document.getElementById('cart-vessel-meta').textContent = started
+    ? `${v.marina} · ${v.length} ft · ${isEs ? `Hasta ${v.guests} invitados` : `Up to ${v.guests} guests`}`
+    : isEs
+      ? 'Elige tu yate para empezar la cotización'
+      : 'Choose your yacht to start your quote';
 
   const headerTotalEl = document.getElementById('cart-header-total');
-  if (headerTotalEl) headerTotalEl.textContent = `$${quote.finalTotal.toLocaleString()}`;
+  if (headerTotalEl) headerTotalEl.textContent = started ? `$${quote.finalTotal.toLocaleString()}` : '—';
+  const stickyBarEl = document.getElementById('mobile-sticky-bar');
+  if (stickyBarEl) {
+    // Quote bar only exists once the visitor has started a quote.
+    const showSticky = started && window.scrollY > 360;
+    stickyBarEl.classList.toggle('translate-y-24', !showSticky);
+    stickyBarEl.classList.toggle('opacity-0', !showSticky);
+    stickyBarEl.classList.toggle('pointer-events-none', !showSticky);
+  }
   const stickyNameEl = document.getElementById('sticky-vessel-name');
   if (stickyNameEl) stickyNameEl.textContent = v.name;
   const stickyTotalEl = document.getElementById('sticky-total-price');
   if (stickyTotalEl) {
-    stickyTotalEl.textContent = `${isEs ? 'Est.' : 'Est.'} $${quote.finalTotal.toLocaleString()} · ${v.marina}`;
+    stickyTotalEl.textContent = `Est. $${quote.finalTotal.toLocaleString()} · ${v.marina}`;
   }
 
   const dateInput = document.getElementById('cart-date');
@@ -248,30 +294,59 @@ export function renderCharterBuilder({
     btn.addEventListener('click', onGoToCatering);
   });
 
-  // Summary box
-  document.getElementById('sum-departure-val').textContent = v.marina;
+  // Summary box (step 2) — friendly dates + guest count, never ISO.
+  document.getElementById('sum-departure-val').textContent = started ? v.marina : '—';
   const durLabel = DURATION_LABELS[quote.durationKey]?.[state.lang] || quote.durationKey;
   document.getElementById('sum-schedule-val').textContent =
     quote.durationKey === 'multiDay'
-      ? `${state.cart.date} → ${state.cart.endDate} (${quote.multiDayCount}d)`
-      : `${state.cart.date} · ${state.cart.startTime}`;
+      ? `${friendlyDate(state.cart.date, isEs)} → ${friendlyDate(state.cart.endDate, isEs)} (${quote.multiDayCount} ${isEs ? 'días' : 'days'})`
+      : `${friendlyDate(state.cart.date, isEs)} · ${friendlyTime(state.cart.startTime, isEs)}`;
+  const sumGuestsEl = document.getElementById('sum-guests-val');
+  if (sumGuestsEl) {
+    sumGuestsEl.textContent = `${quote.guests} ${isEs ? (quote.guests > 1 ? 'invitados' : 'invitado') : quote.guests > 1 ? 'guests' : 'guest'}`;
+  }
 
-  document.getElementById('sum-base-label').textContent = `${v.name} (${durLabel})`;
-  document.getElementById('sum-base-val').textContent = `$${quote.baseCost.toLocaleString()}`;
+  document.getElementById('sum-base-label').textContent = started
+    ? `${v.name} (${durLabel})`
+    : isEs
+      ? 'Sin yate seleccionado'
+      : 'No yacht selected yet';
+  document.getElementById('sum-base-val').textContent = started ? `$${quote.baseCost.toLocaleString()}` : '—';
 
-  document.getElementById('sum-weekday-row').classList.toggle('hidden', quote.weekdayDiscount === 0);
+  document.getElementById('sum-weekday-row').classList.toggle('hidden', !started || quote.weekdayDiscount === 0);
   document.getElementById('sum-weekday-val').textContent = `-$${quote.weekdayDiscount.toLocaleString()}`;
 
-  document.getElementById('sum-smallgroup-row').classList.toggle('hidden', quote.smallGroupDiscount === 0);
+  document.getElementById('sum-smallgroup-row').classList.toggle('hidden', !started || quote.smallGroupDiscount === 0);
   document.getElementById('sum-smallgroup-val').textContent = `-$${quote.smallGroupDiscount.toLocaleString()}`;
 
   const combinedAddons = quote.addonsTotal + quote.cateringTotal;
-  document.getElementById('sum-addons-val').textContent = `$${combinedAddons.toLocaleString()}`;
+  document.getElementById('sum-addons-val').textContent = started ? `$${combinedAddons.toLocaleString()}` : '—';
 
-  document.getElementById('sum-discount-row').classList.toggle('hidden', quote.firstCharterDiscount === 0);
+  document.getElementById('sum-discount-row').classList.toggle('hidden', !started || quote.firstCharterDiscount === 0);
   document.getElementById('sum-discount-val').textContent = `-$${quote.firstCharterDiscount.toLocaleString()}`;
 
-  document.getElementById('sum-total-val').textContent = `$${quote.finalTotal.toLocaleString()}`;
+  document.getElementById('sum-total-val').textContent = started ? `$${quote.finalTotal.toLocaleString()}` : '—';
+
+  // Step-1 itemized strip: the weekday perk (and every other line) is
+  // visible BEFORE Continue, so the header total always reconciles with
+  // the yacht's "From" price (e.g. $2,800 − $100 Mon–Wed perk = $2,700).
+  const s1Box = document.getElementById('step1-breakdown');
+  const s1Hint = document.getElementById('step1-empty-hint');
+  if (s1Box) s1Box.classList.toggle('hidden', !started);
+  if (s1Hint) s1Hint.classList.toggle('hidden', started);
+  if (started) {
+    document.getElementById('s1-base-label').textContent = `${v.name} (${durLabel})`;
+    document.getElementById('s1-base-val').textContent = `$${quote.baseCost.toLocaleString()}`;
+    document.getElementById('s1-weekday-row').classList.toggle('hidden', quote.weekdayDiscount === 0);
+    document.getElementById('s1-weekday-val').textContent = `-$${quote.weekdayDiscount.toLocaleString()}`;
+    document.getElementById('s1-smallgroup-row').classList.toggle('hidden', quote.smallGroupDiscount === 0);
+    document.getElementById('s1-smallgroup-val').textContent = `-$${quote.smallGroupDiscount.toLocaleString()}`;
+    document.getElementById('s1-addons-row').classList.toggle('hidden', combinedAddons === 0);
+    document.getElementById('s1-addons-val').textContent = `$${combinedAddons.toLocaleString()}`;
+    document.getElementById('s1-discount-row').classList.toggle('hidden', quote.firstCharterDiscount === 0);
+    document.getElementById('s1-discount-val').textContent = `-$${quote.firstCharterDiscount.toLocaleString()}`;
+    document.getElementById('s1-total-val').textContent = `$${quote.finalTotal.toLocaleString()}`;
+  }
 
   const incEl = document.getElementById('sum-included-note');
   if (quote.includedItems.length > 0) {
@@ -292,17 +367,24 @@ export function renderCharterBuilder({
   }
 
   const submitBtn = document.getElementById('submit-charter-btn');
-  submitBtn.disabled = !quote.canSubmit;
+  submitBtn.disabled = !started || !quote.canSubmit;
   const nextBtn = document.getElementById('checkout-next-btn');
-  if (nextBtn) nextBtn.disabled = !quote.canSubmit;
+  if (nextBtn) nextBtn.disabled = !started || !quote.canSubmit;
 
-  const badgeCount = 1 + state.cart.addonIds.length + quote.totalPlatters;
-  document.getElementById('cart-badge').textContent = badgeCount;
+  // No badge until the visitor actually starts a quote.
+  const badgeEl = document.getElementById('cart-badge');
+  if (badgeEl) {
+    badgeEl.classList.toggle('hidden', !started);
+    badgeEl.classList.toggle('inline-flex', started);
+    badgeEl.textContent = 1 + state.cart.addonIds.length + quote.totalPlatters;
+  }
 
   refreshIcons();
 }
 
 export function setCheckoutStep(step = 1) {
+  // No step 2 (guest details / totals) before a yacht is chosen.
+  if (Number(step) === 2 && !cartStarted) step = 1;
   const s1 = document.getElementById('checkout-step-1');
   const s2 = document.getElementById('checkout-step-2');
   const t1 = document.getElementById('checkout-tab-1');
@@ -326,6 +408,7 @@ export function setCheckoutStep(step = 1) {
 }
 
 export function openCartDrawer() {
+  setPalettePillHidden(true);
   document.getElementById('cart-backdrop').classList.remove('hidden');
   const drawer = document.getElementById('cart-drawer');
   drawer.classList.remove('translate-x-full');
@@ -337,6 +420,7 @@ export function openCartDrawer() {
 }
 
 export function closeCartDrawer() {
+  setPalettePillHidden(false);
   document.getElementById('cart-backdrop').classList.add('hidden');
   document.getElementById('cart-drawer').classList.add('translate-x-full');
 }

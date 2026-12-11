@@ -128,7 +128,7 @@ export function renderAddonsSection({
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 border border-[#D8A96B]/30 text-[#F3D9AD] text-[10px] uppercase tracking-wider font-medium">${catLabel}</span>
           ${
             a.gallery
-              ? `<button type="button" data-addon-gallery="${a.id}" class="addon-gallery-btn absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/55 border border-black/10 text-[10px] text-[#FAF3E8] hover:border-[#D8A96B]">${a.gallery.length} Photos</button>`
+              ? `<button type="button" data-addon-gallery="${a.id}" class="addon-gallery-btn absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/55 border border-black/10 text-[10px] text-[#FAF3E8] hover:border-[#D8A96B]">${a.gallery.length} ${isEs ? 'Fotos' : 'Photos'}</button>`
               : ''
           }
         </div>

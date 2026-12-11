@@ -315,3 +315,11 @@ html[data-theme="brand"] [class*="text-[#9C8772]"] { color: #8FA9BC !important; 
 html[data-theme="brand"] .glass-gold .text-gold { color: #A9BCCB !important; }
 html[data-theme="navy"] .glass-gold .text-gold { color: #7FB8D9 !important; }
 html[data-theme="light"] .glass-gold .text-gold { color: #BFD9E8 !important; }
+
+/* Palette pill must never cover a primary button (2026-12-11 critique):
+   hidden while the booking drawer / a modal is open. */
+html.palette-pill-hidden #theme-switcher {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}

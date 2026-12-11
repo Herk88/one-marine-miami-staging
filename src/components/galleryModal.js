@@ -1,4 +1,5 @@
 import { gateImages } from '../lib/lazyImages.js';
+import { setPalettePillHidden } from '../lib/themeSwitcher.js';
 
 export function createGalleryModal({ refreshIcons }) {
   const modal = document.getElementById('gallery-modal');
@@ -60,12 +61,14 @@ export function createGalleryModal({ refreshIcons }) {
     });
 
     renderFrame();
+    setPalettePillHidden(true);
     modal.classList.remove('hidden');
     gateImages(thumbsEl);
     refreshIcons();
   }
 
   function close() {
+    setPalettePillHidden(false);
     modal.classList.add('hidden');
   }
 

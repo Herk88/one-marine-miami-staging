@@ -51,7 +51,7 @@
         "image": "https://www.onemarinemiami.com/og-image.png",
         "description": "Bespoke crewed yacht charters and full-service vessel management throughout South Florida and beyond.",
         "telephone": "+1-645-400-5499",
-        "email": "Info@onemarinemiami.com",
+        "email": "info@onemarinemiami.com",
         "priceRange": "$$$",
         "address": {
           "@type": "PostalAddress",
@@ -256,7 +256,7 @@
 
         <button id="open-cart-btn" type="button" class="inline-flex items-center gap-2 px-4 sm:px-5 min-h-[44px] rounded-full text-xs sm:text-[13px] font-semibold bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] transition-colors shadow-lg">
           <span data-i18n="nav_book">Book Now</span>
-          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-[#140F0C] text-[#F3D9AD]">1</span>
+          <span id="cart-badge" class="hidden items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-[#140F0C] text-[#F3D9AD]">1</span>
         </button>
 
         <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20" aria-label="Toggle menu">
@@ -299,7 +299,7 @@
   <main id="top">
 
     <!-- FULL-BLEED RESPONSIVE HERO (9:16 VERTICAL VIDEO ON MOBILE / 16:9 SUNSET ON DESKTOP) -->
-    <section id="studio-3d" class="relative min-h-[100svh] h-[100svh] sm:min-h-[680px] sm:max-h-[920px] bg-[#140F0C] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-5 sm:pb-7">
+    <section id="studio-3d" class="relative min-h-[94svh] h-[94svh] sm:h-auto sm:min-h-[680px] sm:max-h-[920px] bg-[#140F0C] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-5 sm:pb-7">
       <!-- Live Looping HD Ocean & Yacht Video (Source Selected Responsive in heroShowcase.js) + Preview Photo Layers -->
       <div class="absolute inset-0 z-0 overflow-hidden bg-[#140F0C]">
         <video
@@ -314,8 +314,11 @@
         ></video>
         <img
           id="hero-img-a"
+          src="media/hero/hero-poster-mobile.jpg?v=1"
+          fetchpriority="high"
+          decoding="async"
           alt="One Marine Miami Yacht Preview"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
         />
         <img
           id="hero-img-b"
@@ -393,16 +396,16 @@
             <div class="sm:border-r sm:border-black/10 sm:pr-4">
               <label for="qf-price" class="block text-[10px] uppercase tracking-[0.22em] text-[#9A7434] mb-1" data-i18n="qf_lbl_budget">Budget</label>
               <select id="qf-price" class="w-full bg-transparent text-sm font-medium text-[#140F0C] focus:outline-none cursor-pointer">
-                <option value="all">All Rates ($1,499+)</option>
-                <option value="under2000">Under $2,000</option>
+                <option value="all" data-i18n="qf_opt_all_rates">All Rates ($1,499+)</option>
+                <option value="under2000" data-i18n="qf_opt_under2000">Under $2,000</option>
                 <option value="2000to3000">$2,000–$3,000</option>
-                <option value="superyacht">Superyacht ($5,000+)</option>
+                <option value="superyacht" data-i18n="qf_opt_superyacht">Superyacht ($5,000+)</option>
               </select>
             </div>
             <div class="sm:border-r sm:border-black/10 sm:pr-4">
               <label for="qf-marina" class="block text-[10px] uppercase tracking-[0.22em] text-[#9A7434] mb-1" data-i18n="qf_lbl_marina">Location</label>
               <select id="qf-marina" class="w-full bg-transparent text-sm font-medium text-[#140F0C] focus:outline-none cursor-pointer">
-                <option value="all">All 3 Miami Marinas</option>
+                <option value="all" data-i18n="qf_opt_all_marinas">All 3 Miami Marinas</option>
                 <option value="Miami Beach Marina">Miami Beach Marina</option>
                 <option value="Regal Marina">Regal Marina</option>
                 <option value="Sea Isle Marina">Sea Isle Marina</option>
@@ -411,9 +414,9 @@
             <div>
               <label for="qf-guests" class="block text-[10px] uppercase tracking-[0.22em] text-[#9A7434] mb-1" data-i18n="qf_lbl_guests">Party Size</label>
               <select id="qf-guests" class="w-full bg-transparent text-sm font-medium text-[#140F0C] focus:outline-none cursor-pointer">
-                <option value="4">1–6 Guests (10% Off 50FT Sea Ray)</option>
-                <option value="8" selected>7–10 Guests</option>
-                <option value="13">11–13 Guests (USCG Max)</option>
+                <option value="6" data-i18n="qf_opt_small_group">Up to 9 Guests (10% Off 50FT Sea Ray)</option>
+                <option value="10" selected data-i18n="qf_opt_10_guests">10 Guests</option>
+                <option value="13" data-i18n="qf_opt_max_guests">11–13 Guests (USCG Max)</option>
               </select>
             </div>
           </div>
@@ -517,9 +520,9 @@
             </h2>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs text-[#9A7434]">
-            <span><span data-i18n="fleet_showing">Showing</span> <strong id="fleet-count" class="text-[#140F0C]">9</strong> <span data-i18n="fleet_of_9">of 9 vessels · USCG Cap: 13 Guests</span></span>
+            <span><span data-i18n="fleet_showing">Showing</span> <strong id="fleet-count" class="text-[#140F0C]">3</strong> <span data-i18n="fleet_of">of</span> <strong id="fleet-total" class="text-[#140F0C]">9</strong> <span data-i18n="fleet_vessels">vessels · USCG Cap: 13 Guests</span></span>
             <button id="fleet-view-toggle" type="button" class="px-3.5 py-1.5 rounded-full border border-[#D8A96B]/40 bg-white text-[#9A7434] hover:bg-[#D8A96B] hover:text-[#140F0C] font-semibold transition-colors" data-i18n="fleet_view_grid">
-              Show All 9
+              Grid View
             </button>
           </div>
         </div>
@@ -761,8 +764,8 @@
             <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
             <i data-lucide="star" class="w-4 h-4 fill-[#D8A96B] text-[#D8A96B]"></i>
           </div>
-          <p class="mt-2 text-sm text-[#FAF3E8] leading-relaxed" data-i18n="cta_review_quote">&ldquo;We chartered a boat with Julio this past weekend and had a fantastic experience from start to finish&hellip;&rdquo;</p>
-          <p class="mt-2 text-[11px] uppercase tracking-[0.18em] text-white/60" data-i18n="cta_review_meta">Natalia Guzman &middot; Verified Google Review &middot; 5.0 &#9733; (24 reviews)</p>
+          <p class="mt-2 text-sm text-[#FAF3E8] leading-relaxed" data-i18n="cta_review_meta">5.0 &#9733; &middot; 24 verified Google reviews</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=One+Marine+Miami+Yacht+Charters" target="_blank" rel="noopener noreferrer" class="mt-1.5 inline-block text-[11px] uppercase tracking-[0.18em] text-[#F3D9AD] hover:underline" data-i18n="cta_review_link">Read them on Google &rarr;</a>
         </div>
         <button id="cta-open-builder" type="button" class="mt-6 inline-flex items-center gap-2 px-7 min-h-[48px] rounded-full bg-[#D8A96B] text-[#140F0C] text-xs sm:text-sm font-semibold hover:bg-[#F3D9AD] transition-colors shadow-xl">
           <span data-i18n="cta_banner_btn">Let's build your charter</span>
@@ -795,7 +798,6 @@
           </div>
           <div class="flex flex-wrap gap-4 pt-2 text-white/55">
             <a href="#fleet" class="hover:text-[#FAF3E8]">Fleet</a>
-            <a href="#charter-builder" class="hover:text-[#FAF3E8]">Builder</a>
             <a href="#addons" class="hover:text-[#FAF3E8]">Add-Ons</a>
             <a href="#management" class="hover:text-[#FAF3E8]">Management</a>
             <a href="#reviews" class="hover:text-[#FAF3E8]">Reviews</a>
@@ -807,19 +809,16 @@
             <a href="./sandbar-trips.html" class="hover:text-[#F3D9AD]">Sandbar</a>
             <a href="./corporate-events.html" class="hover:text-[#F3D9AD]">Corporate</a>
             <a href="./proposals.html" class="hover:text-[#F3D9AD]">Proposals</a>
-            <a href="./yacht-management.html" class="hover:text-[#F3D9AD]">Management</a>
           </div>
           <div class="flex flex-wrap gap-4 pt-1 text-[11px]">
             <a href="./review.html" data-i18n="footer_leave_review" class="text-[#F3D9AD] hover:underline">Leave a Review</a>
-            <a href="./review-request.html" data-i18n="footer_crew_review" class="text-[#BFA992] hover:text-[#FAF3E8]">Crew Review Request Tool</a>
-            <a href="./crm.html" class="text-[#F3D9AD] hover:underline">One Marine CRM</a>
           </div>
         </div>
 
         <div class="md:text-right space-y-2">
           <div class="text-[11px] uppercase tracking-[0.24em] text-[#D8A96B]" data-i18n="footer_touch">GET IN TOUCH</div>
-          <a href="mailto:Info@onemarinemiami.com" class="block font-luxury text-2xl sm:text-3xl font-normal text-[#FAF3E8] hover:text-[#F3D9AD] transition-colors break-all">
-            Info@onemarinemiami.com
+          <a href="mailto:info@onemarinemiami.com" class="block font-luxury text-2xl sm:text-3xl font-normal text-[#FAF3E8] hover:text-[#F3D9AD] transition-colors break-all">
+            info@onemarinemiami.com
           </a>
         </div>
       </div>
@@ -913,11 +912,11 @@
           <div>
             <label for="cart-start-time" class="block text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-1.5" data-i18n="cart_time_label">Start Time</label>
             <select id="cart-start-time" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-2.5 py-2 text-xs text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]">
-              <option value="09:00">09:00 AM (Morning)</option>
-              <option value="10:30" selected>10:30 AM (Midday)</option>
-              <option value="12:00">12:00 PM (Noon)</option>
-              <option value="14:00">02:00 PM (Afternoon)</option>
-              <option value="15:30">03:30 PM (Sunset)</option>
+              <option value="09:00" data-i18n="time_morning">09:00 AM (Morning)</option>
+              <option value="10:30" selected data-i18n="time_midday">10:30 AM (Midday)</option>
+              <option value="12:00" data-i18n="time_noon">12:00 PM (Noon)</option>
+              <option value="14:00" data-i18n="time_afternoon">02:00 PM (Afternoon)</option>
+              <option value="15:30" data-i18n="time_sunset">03:30 PM (Sunset)</option>
             </select>
           </div>
         </div>
@@ -940,7 +939,7 @@
         <!-- Quick-Tap Popular Water Toys -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] uppercase tracking-[0.18em] text-[#BFA992]">Quick-Add Water Toys</span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#BFA992]" data-i18n="cart_quick_toys">Quick-Add Water Toys</span>
             <a href="#addons" id="cart-browse-addons" class="text-xs text-[#F3D9AD] hover:underline" data-i18n="cart_browse_addons">+ All Upgrades</a>
           </div>
           <div id="cart-quick-toys" class="grid grid-cols-2 gap-2"></div>
@@ -960,6 +959,21 @@
           <input id="cart-discount-toggle" type="checkbox" class="w-4 h-4 accent-[#D8A96B]" />
         </label>
 
+        <p id="step1-empty-hint" class="text-xs text-[#BFA992] italic" data-i18n="cart_empty_hint">Choose your yacht above to see your itemized quote — no payment due today.</p>
+
+        <div id="step1-breakdown" class="hidden rounded-2xl bg-[#140F0C] border border-[#D8A96B]/35 p-4 space-y-1.5 text-xs">
+          <div class="flex justify-between text-[#DDD0BE]"><span id="s1-base-label">Base Charter (4h)</span><span id="s1-base-val">$0</span></div>
+          <div id="s1-weekday-row" class="hidden flex justify-between text-emerald-400"><span data-i18n="sum_weekday">Mon–Wed Weekday Perk</span><span id="s1-weekday-val">-$0</span></div>
+          <div id="s1-smallgroup-row" class="hidden flex justify-between text-emerald-400"><span data-i18n="sum_smallgroup">Small Group Discount (&lt;10)</span><span id="s1-smallgroup-val">-$0</span></div>
+          <div id="s1-addons-row" class="hidden flex justify-between text-[#DDD0BE]"><span data-i18n="sum_addons">Priced Add-Ons &amp; Catering</span><span id="s1-addons-val">$0</span></div>
+          <div id="s1-discount-row" class="hidden flex justify-between text-[#F3D9AD]"><span data-i18n="sum_offer">First-Charter Offer (10%)</span><span id="s1-discount-val">-$0</span></div>
+          <div class="pt-2 border-t border-[#D8A96B]/20 flex justify-between items-baseline">
+            <span class="font-semibold text-[#FAF3E8]" data-i18n="sum_total">Estimated Total</span>
+            <span id="s1-total-val" class="font-luxury text-2xl font-medium text-[#F3D9AD]">$0</span>
+          </div>
+          <p class="text-[10px] text-[#9C8772] pt-0.5" data-i18n="cart_terms_note">Booking deposit secures your date (balance due 48h prior) · customary 15–20% crew gratuity not included · $300 refundable deposit on select vessels · $0 charged today.</p>
+        </div>
+
         <button id="checkout-next-btn" type="button" class="w-full py-3.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-sm transition-colors shadow-xl disabled:opacity-45 disabled:cursor-not-allowed" data-i18n="checkout_continue">
           Continue to Guest Details →
         </button>
@@ -975,6 +989,7 @@
         <div class="rounded-2xl bg-[#140F0C] border border-[#D8A96B]/35 p-4 space-y-2 text-xs">
           <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_departure">Departure</span><span id="sum-departure-val" class="text-[#FAF3E8] font-medium">Miami Beach Marina</span></div>
           <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_schedule">Schedule</span><span id="sum-schedule-val" class="text-[#FAF3E8] font-medium">—</span></div>
+          <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_guests">Guests</span><span id="sum-guests-val" class="text-[#FAF3E8] font-medium">—</span></div>
           <div class="flex justify-between text-[#DDD0BE] pt-2 border-t border-white/10"><span id="sum-base-label">Base Charter (4h)</span><span id="sum-base-val">$2,800</span></div>
           <div id="sum-weekday-row" class="hidden flex justify-between text-emerald-400"><span data-i18n="sum_weekday">Mon–Wed Weekday Perk</span><span id="sum-weekday-val">-$100</span></div>
           <div id="sum-smallgroup-row" class="hidden flex justify-between text-emerald-400"><span data-i18n="sum_smallgroup">Small Group Discount (&lt;10)</span><span id="sum-smallgroup-val">-$0</span></div>
@@ -1117,7 +1132,7 @@
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-4 transition-all duration-300">
     <div class="glass-gold px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm text-white">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-goldLight shrink-0"></i>
-      <span id="toast-msg">Updated!</span>
+      <span id="toast-msg"></span>
     </div>
   </div>
 

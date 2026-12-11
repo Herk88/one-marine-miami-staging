@@ -88,7 +88,7 @@ export function renderVesselReveal({
   const insetWrap = document.getElementById('reveal-inset-wrap');
   const openActiveGal = (id) => {
     const v = FLEET.find((f) => f.id === id);
-    if (v) onOpenGallery(v.name, `${v.marina} · ${v.photos.length} Photos`, v.photos);
+    if (v) onOpenGallery(v.name, `${v.marina} · ${v.photos.length} ${isEs ? 'Fotos' : 'Photos'}`, v.photos);
   };
   if (btn3d) btn3d.onclick = () => onInspect3D(btn3d.dataset.vesselId);
   if (btnGal) btnGal.onclick = () => openActiveGal(btnGal.dataset.vesselId);

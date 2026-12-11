@@ -357,7 +357,7 @@ export const LANDING_PAGES = {
       subtitle:
         'Turn ownership from a full-time headache into protected equity & charter cashflow. Silver, Gold, and Platinum turnkey care across Miami Beach Marina, Regal Marina, and Sea Isle.',
       startingTag: 'Silver · Gold · Platinum Management Programs · 24/7 Care',
-      ctaPrimary: 'Explore Charter Fleet',
+      ctaPrimary: 'Request Management Proposal',
       whatsappText: 'Hi One Marine Miami! I own a yacht in South Florida and would like a Vessel Management proposal.',
       pillars: [
         { icon: 'bar-chart-3', title: 'Transparent Financial Reporting', desc: 'Monthly P&L statements, charter revenue payouts, expense tracking, and owner reserve clarity.' },
@@ -386,7 +386,7 @@ export const LANDING_PAGES = {
       subtitle:
         'Convierte tu embarcación en una inversión cuidada al 100% y generadora de ingresos por chárter. Programas Silver, Gold y Platinum en Miami Beach, Regal y Sea Isle.',
       startingTag: 'Programas Silver · Gold · Platinum · Cuidado 24/7',
-      ctaPrimary: 'Ver Flota Administrada',
+      ctaPrimary: 'Solicitar Propuesta de Gestión',
       whatsappText: '¡Hola One Marine Miami! Soy propietario de un yate y quiero información de gestión integral.',
       pillars: [
         { icon: 'bar-chart-3', title: 'Reportes Financieros Claros', desc: 'Estados mensuales transparentes de ingresos por chárter, gastos y balance de propietario.' },

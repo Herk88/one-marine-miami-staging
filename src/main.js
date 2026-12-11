@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { initThemeSwitcher } from './lib/themeSwitcher.js';
+import { initThemeSwitcher, setPalettePillHidden } from './lib/themeSwitcher.js';
 import { refreshIcons } from './lib/icons.js';
 import { FLEET, ADDONS, CATERING_PLATTERS } from './data/catalog.js';
 import { I18N } from './data/i18n.js';
@@ -49,6 +49,7 @@ const state = {
     cateringItems: [],
     firstCharterDiscount: false,
   },
+  cartTouched: false,
   mood: 'noon',
   autoOrbit: true,
   activeHotspot: null,
@@ -94,6 +95,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
   const handleBookVessel = (id) => {
+    state.cartTouched = true;
     state.cart.vesselId = id;
     hero.loadVessel(id);
     const name = FLEET.find((f) => f.id === id)?.name || '';
@@ -174,6 +176,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const isIncluded = vessel?.includedAddonIds?.includes(addonId);
     const name = state.lang === 'es' ? addon.nameEs : addon.name;
 
+    state.cartTouched = true;
     if (idx >= 0) {
       state.cart.addonIds.splice(idx, 1);
       showToast(state.lang === 'es' ? `Eliminado: ${name}` : `Removed ${name}`);
@@ -197,6 +200,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function handleAddCatering(platterId, sizeId) {
     const platter = CATERING_PLATTERS.find((p) => p.id === platterId);
     if (!platter) return;
+    state.cartTouched = true;
     const existing = state.cart.cateringItems.find((c) => c.id === platterId && c.sizeId === sizeId);
     if (existing) {
       existing.qty += 1;
@@ -245,6 +249,8 @@ window.addEventListener('DOMContentLoaded', () => {
       lang === 'en'
         ? 'EN <span class="text-white/40">|</span> <span class="text-white/60">ES</span>'
         : '<span class="text-white/60">EN</span> <span class="text-white/40">|</span> ES';
+    const placeholderOpt = cartSelect?.querySelector('option[value=""]');
+    if (placeholderOpt) placeholderOpt.textContent = dict.cart_choose_yacht;
     hero.renderLanguage();
     rerenderFleet();
     rerenderAddons();
@@ -257,11 +263,14 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Populate Cart vessel dropdown
   const cartSelect = document.getElementById('cart-vessel');
+  cartSelect?.add(new Option(I18N[state.lang].cart_choose_yacht, ''));
   FLEET.forEach((v) => {
     cartSelect?.add(new Option(`${v.name} — From $${v.price.toLocaleString()}`, v.id));
   });
 
   cartSelect?.addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    state.cartTouched = true;
     state.cart.vesselId = e.target.value;
     hero.loadVessel(e.target.value);
     rerenderAddons();
@@ -272,7 +281,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const v80 = FLEET.find((f) => f.id === '80ft-azimut');
     if (v80) {
       trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: v80.name, language: state.lang });
-      gallery.open(v80.name, `${v80.marina} · ${v80.photos.length} Photos`, v80.photos);
+      gallery.open(v80.name, `${v80.marina} · ${v80.photos.length} ${state.lang === 'es' ? 'Fotos' : 'Photos'}`, v80.photos);
     }
   });
 
@@ -291,7 +300,7 @@ window.addEventListener('DOMContentLoaded', () => {
     rerenderFleet();
     syncBuilders();
 
-    const matched = document.getElementById('fleet-count')?.textContent || '0';
+    const matched = document.getElementById('fleet-total')?.textContent || '0';
     trackCrmEvent('quick_finder_search', {
       page: 'home',
       label: `${marina} | ${price} | ${guests}g`,
@@ -401,7 +410,7 @@ window.addEventListener('DOMContentLoaded', () => {
       siteHeader.classList.toggle('shadow-xl', scrolled);
     }
     if (stickyBar) {
-      const showSticky = window.scrollY > 360;
+      const showSticky = state.cartTouched && window.scrollY > 360;
       stickyBar.classList.toggle('translate-y-24', !showSticky);
       stickyBar.classList.toggle('opacity-0', !showSticky);
       stickyBar.classList.toggle('pointer-events-none', !showSticky);
@@ -551,10 +560,14 @@ window.addEventListener('DOMContentLoaded', () => {
     const refEl = document.getElementById('charter-ref-id');
     if (refEl) refEl.textContent = createdLead?.leadId || 'OMM-CONFIRMED';
     document.getElementById('charter-whatsapp-link').href = buildWhatsAppQuoteUrl(state, contact);
+    const friendlyConfirmDate = new Date(`${state.cart.date}T12:00:00`).toLocaleDateString(
+      state.lang === 'es' ? 'es-US' : 'en-US',
+      { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }
+    );
     document.getElementById('charter-confirm-summary').textContent =
       state.lang === 'es'
-        ? `Gracias, ${contact.name}. Solicitud registrada para ${quote.vessel.name} (${quote.vessel.marina}) el ${state.cart.date} a las ${state.cart.startTime}. Total estimado: $${quote.finalTotal.toLocaleString()}.`
-        : `Thank you, ${contact.name}. Request logged for ${quote.vessel.name} (${quote.vessel.marina}) on ${state.cart.date} at ${state.cart.startTime}. Estimated total: $${quote.finalTotal.toLocaleString()}.`;
+        ? `Gracias, ${contact.name}. Solicitud registrada para ${quote.vessel.name} (${quote.vessel.marina}) el ${friendlyConfirmDate} a las ${state.cart.startTime}. Total estimado: $${quote.finalTotal.toLocaleString()}.`
+        : `Thank you, ${contact.name}. Request logged for ${quote.vessel.name} (${quote.vessel.marina}) on ${friendlyConfirmDate} at ${state.cart.startTime}. Estimated total: $${quote.finalTotal.toLocaleString()}.`;
 
     charterForm.classList.add('hidden');
     confirmBox.classList.remove('hidden');
@@ -579,10 +592,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const offerModal = document.getElementById('offer-modal');
   const mgmtModal = document.getElementById('mgmt-modal');
-  const openOffer = () => offerModal.classList.remove('hidden');
-  const closeOffer = () => offerModal.classList.add('hidden');
-  const openMgmt = () => mgmtModal.classList.remove('hidden');
-  const closeMgmt = () => mgmtModal.classList.add('hidden');
+  const openOffer = () => { offerModal.classList.remove('hidden'); setPalettePillHidden(true); };
+  const closeOffer = () => { offerModal.classList.add('hidden'); setPalettePillHidden(false); };
+  const openMgmt = () => { mgmtModal.classList.remove('hidden'); setPalettePillHidden(true); };
+  const closeMgmt = () => { mgmtModal.classList.add('hidden'); setPalettePillHidden(false); };
 
   document.getElementById('open-offer-btn')?.addEventListener('click', openOffer);
   document.getElementById('mobile-offer-btn')?.addEventListener('click', () => {
@@ -608,6 +621,7 @@ window.addEventListener('DOMContentLoaded', () => {
       language: state.lang,
     });
     state.cart.firstCharterDiscount = true;
+    state.cartTouched = true;
     syncBuilders();
     closeOffer();
     e.target.reset();
@@ -663,6 +677,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const deepVessel = urlParams.get('vessel');
   if (deepVessel && FLEET.some((v) => v.id === deepVessel)) {
+    state.cartTouched = true;
     state.cart.vesselId = deepVessel;
     cartSelect.value = deepVessel;
   }

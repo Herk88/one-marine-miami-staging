@@ -93,7 +93,7 @@ function renderLandingPage() {
             </div>
 
             <div class="mt-7 flex flex-wrap items-center gap-3">
-              <a href="./index.html?vessel=${primaryVessel.id}&lang=${lang}#charter-builder" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-xs sm:text-sm transition-colors shadow-xl">
+              <a href="${page.showManagementTiers ? '#lp-inquiry' : `./index.html?vessel=${primaryVessel.id}&lang=${lang}#charter-builder`}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-xs sm:text-sm transition-colors shadow-xl">
                 <span>${copy.ctaPrimary}</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </a>
@@ -215,6 +215,7 @@ function renderLandingPage() {
                       <div class="space-y-3">
                         <span class="inline-block px-3 py-1 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/30 text-[10px] uppercase tracking-[0.2em] text-[#9A7434]">${isEs ? t.badgeEs : t.badge}</span>
                         <h3 class="font-luxury text-3xl text-[#140F0C]">${isEs ? t.nameEs : t.name}</h3>
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-[#9A7434] font-semibold">${isEs ? 'Propuesta a medida según embarcación' : 'Custom proposal by vessel'}</p>
                         <p class="text-xs text-[#140F0C]/65 leading-relaxed">${isEs ? t.summaryEs : t.summary}</p>
                         <ul class="space-y-2 pt-3 border-t border-[#D8A96B]/15 text-xs text-[#140F0C]">
                           ${(isEs ? t.featuresEs : t.features).map((f) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#9A7434] shrink-0 mt-0.5"></i><span>${f}</span></li>`).join('')}
@@ -265,7 +266,7 @@ function renderLandingPage() {
             <div class="lg:col-span-6 space-y-6">
               <div>
                 <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold">${isEs ? 'Preguntas Clave' : 'Concierge FAQ'}</span>
-                <h2 class="font-luxury text-4xl text-[#140F0C] mt-1">${copy.navLabel} <span class="italic text-[#9A7434]">${isEs ? 'Dudas Frecuentes' : 'Details'}</span></h2>
+                <h2 class="font-luxury text-4xl text-[#140F0C] mt-1">${copy.navLabel} <span class="italic text-[#9A7434]">${isEs ? 'Preguntas Frecuentes' : 'Details'}</span></h2>
               </div>
               <div class="border-t border-[#D8A96B]/20">
                 ${copy.faqs
@@ -340,7 +341,7 @@ function renderLandingPage() {
       <footer class="bg-[#140F0C] text-[#FAF3E8] py-10 border-t border-[#D8A96B]/20 text-center text-xs text-[#9C8772]">
         <div class="max-w-7xl mx-auto px-4 space-y-2">
           <div class="font-display text-2xl font-semibold tracking-[0.2em] text-[#F3D9AD]">ONE MARINE</div>
-          <p>Miami Beach · Regal · Sea Isle Marina · 645-400-5499 · Info@onemarinemiami.com</p>
+          <p>Miami Beach · Regal · Sea Isle Marina · 645-400-5499 · info@onemarinemiami.com</p>
         </div>
       </footer>
     `;

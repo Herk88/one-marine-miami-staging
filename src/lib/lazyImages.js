@@ -36,8 +36,9 @@ function getObserver() {
           }
         });
       },
-      // Start loading a little before the image scrolls/swipes into view.
-      { rootMargin: '240px' }
+      // Start loading well before the image scrolls/swipes into view
+      // (600px, 2026-12-11 audit: 240px left black voids on phones).
+      { rootMargin: '600px' }
     );
   }
   return observer;

@@ -1,4 +1,3 @@
-import gsap from 'gsap';
 import { refreshIcons } from '../lib/icons.js';
 import { FLEET } from '../data/catalog.js';
 
@@ -176,17 +175,9 @@ export function createHeroShowcase(_state) {
     updateVideoControls();
   }
 
-  function runEntranceAnimation() {
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    const tl = gsap.timeline({ delay: 0.45 });
-    tl.from('.hero-anim-left', { y: -12, opacity: 0, duration: 0.7, ease: 'power3.out' }).from(
-      '.hero-anim-ctas',
-      { y: 14, opacity: 0, duration: 0.65, ease: 'power3.out' },
-      '-=0.5'
-    );
-  }
+  // No entrance fade: headline + CTAs are static HTML and must be visible
+  // on first paint (2026-12-11 critique: text faded in seconds late on
+  // phones, leaving an empty navy hero with no call to action).
 
   function renderLanguage() {
     updatePreviewName();
@@ -221,7 +212,6 @@ export function createHeroShowcase(_state) {
 
     updatePreviewName(FLEET.find((f) => f.id === activeVesselId));
     updateVideoControls();
-    runEntranceAnimation();
   }
 
   return {

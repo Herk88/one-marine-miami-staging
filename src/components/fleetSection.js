@@ -27,7 +27,6 @@ export function renderFleetSection({
     sort: state.fleetSort,
   });
 
-  countEl.textContent = filtered.length;
   grid.innerHTML = '';
 
   const isCarousel = (state.fleetView || 'carousel') === 'carousel';
@@ -42,10 +41,13 @@ export function renderFleetSection({
   }
   const viewToggle = document.getElementById('fleet-view-toggle');
   if (viewToggle) {
-    viewToggle.textContent = isCarousel ? t.fleet_view_grid || 'Show All 9' : t.fleet_view_carousel || 'Carousel View';
+    viewToggle.textContent = isCarousel ? t.fleet_view_grid || 'Grid View' : t.fleet_view_carousel || 'Carousel View';
   }
 
   if (filtered.length === 0) {
+    countEl.textContent = '0';
+    const totalEl0 = document.getElementById('fleet-total');
+    if (totalEl0) totalEl0.textContent = '0';
     document.getElementById('fleet-show-all-wrap')?.remove();
     const emptyMsg =
       state.lang === 'es'
@@ -63,14 +65,24 @@ export function renderFleetSection({
   const photosLabel = isEs ? 'fotos' : 'photos';
 
   const ordered = [...filtered];
+  const isDefaultView =
+    state.marinaFilter === 'all' &&
+    state.priceFilter === 'all' &&
+    state.lengthFilter === 'all' &&
+    state.fleetSort === 'price-asc';
   const flagshipIdx = ordered.findIndex((v) => v.id === '105ft-dominator-senay');
-  if (flagshipIdx > 0 && ordered.length > 2) {
+  if (isDefaultView && flagshipIdx > 0 && ordered.length > 2) {
     const [flagship] = ordered.splice(flagshipIdx, 1);
     ordered.unshift(flagship);
   }
 
   const expanded = !!state.fleetExpanded;
   const visible = expanded ? ordered : ordered.slice(0, FLEET_INITIAL_COUNT);
+
+  // "Showing X of Y" must match what is actually rendered.
+  countEl.textContent = visible.length;
+  const totalEl = document.getElementById('fleet-total');
+  if (totalEl) totalEl.textContent = filtered.length;
 
   visible.forEach((v) => {
     const card = document.createElement('article');
@@ -84,7 +96,8 @@ export function renderFleetSection({
       <img data-src="${v.img}" loading="lazy" decoding="async" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 cursor-pointer open-gallery-trigger" data-gallery="${v.id}" />
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
 
-      <div class="relative z-10 p-5 flex items-center justify-end">
+      <div class="relative z-10 p-5 flex items-center justify-between">
+        ${v.id === '105ft-dominator-senay' ? `<span class="px-3 py-1.5 rounded-full bg-[#D8A96B] text-[#140F0C] text-[10px] uppercase tracking-[0.14em] font-bold">${isEs ? 'Destacado' : 'Featured'}</span>` : '<span></span>'}
         <button type="button" data-gallery="${v.id}" class="open-gallery-btn px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-md text-[10px] uppercase tracking-[0.14em] text-[#FAF3E8]/90 hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
           <i data-lucide="camera" class="w-3 h-3 text-[#D8A96B]"></i>
           <span>${v.photos.length} ${photosLabel}</span>
@@ -113,7 +126,7 @@ export function renderFleetSection({
   grid.querySelectorAll('.open-gallery-trigger, .open-gallery-btn').forEach((el) => {
     el.addEventListener('click', () => {
       const v = FLEET.find((f) => f.id === el.dataset.gallery);
-      if (v) onOpenGallery(v.name, `${v.marina} · ${v.length} ft · ${v.photos.length} Photos`, v.photos);
+      if (v) onOpenGallery(v.name, `${v.marina} · ${v.length} ft · ${v.photos.length} ${isEs ? 'Fotos' : 'Photos'}`, v.photos);
     });
   });
 
