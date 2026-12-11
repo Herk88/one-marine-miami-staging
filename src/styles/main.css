@@ -475,3 +475,116 @@ main section h2.font-luxury { letter-spacing: -0.015em; }
   .hero-anim-left, .hero-anim-ctas, .lux-scroll-cue, .lux-marquee-track { animation: none !important; }
   html.lux-motion .lux-reveal-init { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ===== FULL Y.CO-style editorial redesign (2026-12-11, Hernan approved;
+   meeting moved to Tue 2026-12-15). Style only — One Marine Brand
+   palette, our media, our booking. Sharp editorial corners, giant
+   type, one idea per screen, navy/pearl rhythm. ===== */
+
+/* Hero: full viewport, giant headline */
+.ed-hero { min-height: 100svh; }
+#studio-3d h1[data-i18n="hero_min_title"] {
+  font-size: clamp(54px, 10.5vw, 132px) !important;
+  line-height: 0.94 !important;
+  letter-spacing: -0.025em !important;
+}
+.ed-hero .hero-anim-left { max-width: 1100px; }
+
+/* Editorial rhythm: near-full-screen sections, huge titles */
+.ed-section { padding-block: clamp(96px, 15vh, 184px) !important; }
+main section h2.font-luxury {
+  font-size: clamp(48px, 7vw, 88px) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 400 !important;
+}
+.ed-label {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 11px; letter-spacing: 0.4em; font-weight: 600;
+  color: #9A7434; margin-bottom: 18px;
+}
+.ed-label::after { content: ""; height: 1px; width: 72px; background: linear-gradient(to right, rgba(201,162,39,0.85), transparent); }
+html[data-theme="brand"] .ed-label, html[data-theme="navy"] .ed-label { color: #14486B; }
+.ed-fleet .ed-label { color: #C9A227; }
+
+/* Stats: huge numerals */
+.ed-stats .font-luxury { font-size: clamp(64px, 9vw, 124px) !important; line-height: 0.95; }
+.ed-stats > div { padding-block: clamp(56px, 9vh, 104px) !important; }
+
+/* Marquee refined */
+.lux-marquee { padding: 22px 0; }
+.lux-marquee-track { font-size: 15px; letter-spacing: 0.42em; animation-duration: 48s; }
+
+/* Finder ribbon: minimal, sharp */
+#quick-finder .rounded-2xl { border-radius: 6px !important; box-shadow: 0 24px 60px -30px rgba(10,31,51,0.35) !important; }
+
+/* Experiences: tall editorial tiles, staggered desktop offsets */
+.ed-exp-tile { border-radius: 6px !important; }
+.ed-exp-tile .font-luxury { font-size: clamp(34px, 3.4vw, 52px) !important; line-height: 0.98 !important; }
+@media (min-width: 1024px) {
+  .ed-exp-grid { gap: 28px !important; }
+  .ed-exp-tile { height: 560px !important; }
+  .ed-exp-tile:nth-child(3n+2) { margin-top: 56px; }
+  .ed-exp-tile:nth-child(3n) { margin-top: 112px; }
+}
+.ed-exp-tile img { transition: transform 1.4s cubic-bezier(0.22,1,0.36,1); }
+@media (hover: hover) { .ed-exp-tile:hover img { transform: scale(1.09); } }
+
+/* Fleet: Midnight Navy editorial section, minimal cards */
+.ed-fleet { background-color: #0A1F33 !important; color: #F7F1E6 !important; }
+html[data-theme="light"] .ed-fleet { background-color: #14486B !important; }
+.ed-fleet h2, .ed-fleet h2 span { color: #F7F1E6 !important; }
+.ed-fleet h2 span { color: #C9A227 !important; font-style: italic; }
+.ed-fleet [data-i18n="fleet_eyebrow"] { color: #A9BCCB !important; }
+.ed-fleet p, .ed-fleet .text-xs { color: rgba(247,241,230,0.72) !important; }
+.ed-fleet strong { color: #F7F1E6 !important; }
+.ed-fleet .marina-filter-btn, .ed-fleet .price-filter-btn { color: rgba(247,241,230,0.6) !important; }
+.ed-fleet .marina-filter-btn.border-b-2, .ed-fleet .price-filter-btn.border-b-2 { border-color: rgba(247,241,230,0.25) !important; }
+.ed-fleet #fleet-sort { color: #F7F1E6 !important; border-color: rgba(247,241,230,0.3) !important; }
+.ed-fleet #fleet-sort option { color: #0A1F33; }
+.ed-fleet .border-y { border-color: rgba(247,241,230,0.16) !important; }
+.ed-fleet a { color: #C9A227 !important; }
+.ed-fleet-card { border-radius: 6px !important; box-shadow: 0 30px 70px -30px rgba(0,0,0,0.65) !important; }
+.ed-fleet-card h3 { font-size: clamp(24px, 2.6vw, 40px) !important; line-height: 0.98 !important; }
+.ed-fleet-card img { transition: transform 1.4s cubic-bezier(0.22,1,0.36,1); }
+@media (hover: hover) { #fleet-grid > *:hover img { transform: scale(1.09); } }
+
+/* Full-bleed breaks with giant overlay words */
+.ed-break { height: 78vh !important; }
+.ed-giant {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Geist','Inter',system-ui,sans-serif; font-weight: 600;
+  font-size: clamp(72px, 17vw, 260px); letter-spacing: 0.08em; line-height: 1;
+  color: rgba(247,241,230,0.16); pointer-events: none; user-select: none; z-index: 1;
+}
+.ed-cta { position: relative; }
+.ed-giant-cta { z-index: 1; color: rgba(247,241,230,0.13); align-items: flex-start; padding-top: 4vh; }
+.ed-cta h2 { font-size: clamp(44px, 6.5vw, 84px) !important; }
+
+/* Add-ons / hub: less boxy, more whitespace */
+#addons-grid > * { border-radius: 6px !important; box-shadow: none !important; }
+#addons-grid .h-52 { height: 16rem !important; }
+#info-hub .rounded-2xl, #info-hub .rounded-3xl { border-radius: 6px !important; }
+#reviews-featured .font-luxury.text-6xl, #reviews-featured span.font-luxury {
+  font-size: clamp(84px, 10vw, 148px) !important; line-height: 0.9 !important;
+}
+#reviews-featured blockquote { font-size: clamp(28px, 3.4vw, 46px) !important; line-height: 1.18 !important; }
+#reviews-grid article { border-radius: 6px !important; }
+#reviews-grid .h-56 { height: 19rem !important; }
+
+/* Footer: giant wordmark */
+.ed-footer .font-display { font-size: clamp(3.4rem, 15.5vw, 15rem) !important; }
+
+/* Landing pages: same editorial treatment */
+.lp-hero h1 { font-size: clamp(50px, 9vw, 116px) !important; line-height: 0.96 !important; letter-spacing: -0.02em !important; }
+.lp-hero { min-height: 92svh; }
+main section h2.font-luxury { font-weight: 400; }
+
+/* Motion stronger (still transform/opacity, IO-based) */
+html.lux-motion .lux-reveal-init {
+  transform: translateY(52px) scale(0.98);
+  transition-duration: 1.15s, 1.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-exp-tile img, .ed-fleet-card img { transition: none !important; }
+}

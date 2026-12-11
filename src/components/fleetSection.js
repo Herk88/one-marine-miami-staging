@@ -92,7 +92,7 @@ export function renderFleetSection({
     const card = document.createElement('article');
     card.className = `${
       isCarousel ? 'w-[calc((100%-0.75rem)/2)] sm:w-[320px] lg:w-[calc((100%-3.75rem)/4)] shrink-0 snap-start' : ''
-    } min-h-[320px] sm:min-h-[400px] relative rounded-3xl overflow-hidden shadow-xl shadow-black/10 group bg-[#140F0C] flex flex-col justify-between`;
+    } ed-fleet-card min-h-[340px] sm:min-h-[440px] relative rounded-3xl overflow-hidden shadow-xl shadow-black/10 group bg-[#140F0C] flex flex-col justify-between`;
 
     const hi = isEs ? v.highlightEs : v.highlight;
 

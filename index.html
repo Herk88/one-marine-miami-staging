@@ -299,7 +299,7 @@
   <main id="top">
 
     <!-- FULL-BLEED RESPONSIVE HERO (9:16 VERTICAL VIDEO ON MOBILE / 16:9 SUNSET ON DESKTOP) -->
-    <section id="studio-3d" class="relative min-h-[94svh] h-[94svh] sm:h-auto sm:min-h-[680px] sm:max-h-[920px] bg-[#140F0C] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-5 sm:pb-7">
+    <section id="studio-3d" class="ed-hero relative min-h-[100svh] h-[94svh] sm:h-auto sm:min-h-[680px] sm:max-h-[920px] bg-[#140F0C] overflow-hidden flex flex-col justify-between pt-20 sm:pt-24 pb-5 sm:pb-7">
       <!-- Live Looping HD Ocean & Yacht Video (Source Selected Responsive in heroShowcase.js) + Preview Photo Layers -->
       <div class="absolute inset-0 z-0 overflow-hidden bg-[#140F0C]">
         <video
@@ -391,7 +391,7 @@
     </section>
 
     <!-- STATS BAND -->
-    <section class="bg-[#FAF6EE] border-y border-black/10">
+    <section class="ed-stats bg-[#FAF6EE] border-y border-black/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
         <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]" data-countup="9">9</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_yachts">Private Yachts</div></div>
         <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">50–105<span class="text-2xl sm:text-3xl align-top"> FT</span></div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_range">Fleet Range</div></div>
@@ -403,7 +403,7 @@
     
     <div class="lux-marquee" aria-hidden="true"><div class="lux-marquee-track"><span>Birthdays <b>·</b> Bachelorettes <b>·</b> Sandbar Trips <b>·</b> Corporate Events <b>·</b> Proposals <b>·</b> Yacht Management <b>·</b> Miami Beach <b>·</b> Regal Marina <b>·</b> Sea Isle <b>·</b> </span><span>Birthdays <b>·</b> Bachelorettes <b>·</b> Sandbar Trips <b>·</b> Corporate Events <b>·</b> Proposals <b>·</b> Yacht Management <b>·</b> Miami Beach <b>·</b> Regal Marina <b>·</b> Sea Isle <b>·</b> </span></div></div>
     <!-- COMPACT 3-PILL SEARCH + 6 PHOTOGRAPHIC LANDING PAGE CARDS (#140F0C) -->
-    <section id="quick-finder" class="bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24">
+    <section id="quick-finder" class="ed-section bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <!-- Simplified 3-Choice Concierge Ribbon + Compact Trust Strip -->
         <div class="rounded-2xl bg-white border border-[#D8A96B]/25 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
@@ -450,6 +450,7 @@
         <div id="experiences-showcase" class="space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
+              <div class="ed-label" aria-hidden="true">01</div>
               <div class="text-[10px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold" data-i18n="exp_bar_label">Curated Miami Experiences</div>
               <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#140F0C] mt-1" data-i18n="qf_title">
                 Curate Your <span class="italic text-[#9A7434]">Miami Voyage</span>
@@ -458,8 +459,8 @@
           </div>
 
           <!-- Occasion tile photos served from jsDelivr mirror of main (binaries not on gh-pages yet; see src/lib/heroSrc.js) -->
-          <div class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
-            <a href="./birthdays.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+          <div class="ed-exp-grid luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
+            <a href="./birthdays.html" class="ed-exp-tile group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/birthdays.jpg" loading="lazy" decoding="async" alt="Miami Birthday Yacht Charters" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
@@ -468,7 +469,7 @@
               </div>
             </a>
 
-            <a href="./bachelorettes.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./bachelorettes.html" class="ed-exp-tile group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/bachelorettes.jpg" loading="lazy" decoding="async" alt="Miami Bachelorette Yachts" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
@@ -477,7 +478,7 @@
               </div>
             </a>
 
-            <a href="./sandbar-trips.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./sandbar-trips.html" class="ed-exp-tile group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/sandbar-trips.jpg" loading="lazy" decoding="async" alt="Miami Sandbar Yacht Trips" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
@@ -486,7 +487,7 @@
               </div>
             </a>
 
-            <a href="./corporate-events.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./corporate-events.html" class="ed-exp-tile group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/corporate-events.jpg" loading="lazy" decoding="async" alt="Miami Corporate Yacht Events" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
@@ -495,7 +496,7 @@
               </div>
             </a>
 
-            <a href="./proposals.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./proposals.html" class="ed-exp-tile group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/proposals.jpg" loading="lazy" decoding="async" alt="Miami Yacht Proposals" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
@@ -504,7 +505,7 @@
               </div>
             </a>
 
-            <a href="./yacht-management.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./yacht-management.html" class="ed-exp-tile group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/yacht-management.jpg" loading="lazy" decoding="async" alt="Miami Yacht Management" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
@@ -520,10 +521,11 @@
 
 
     <!-- HORIZONTAL GLIDE LUXURY FLEET SHOWCASE (#140F0C) -->
-    <section id="fleet" class="bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24 relative overflow-hidden">
+    <section id="fleet" class="ed-section ed-fleet bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24 relative overflow-hidden">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 relative z-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
+            <div class="ed-label" aria-hidden="true">02</div>
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#9A7434] font-semibold" data-i18n="fleet_eyebrow">The Private Collection</span>
             <h2 class="font-luxury text-5xl sm:text-6xl font-normal text-[#140F0C] mt-1 leading-[1.04]" data-i18n="fleet_title">
               The Miami <span class="italic text-[#9A7434]">Charter Fleet</span>
@@ -584,9 +586,10 @@
 
 
     <!-- FULL-BLEED PHOTO BREAK -->
-    <section class="relative h-[52vh] sm:h-[68vh] overflow-hidden bg-[#140F0C]">
+    <section class="ed-break relative h-[52vh] sm:h-[68vh] overflow-hidden bg-[#140F0C]">
       <img data-src="/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg" loading="lazy" decoding="async" alt="105FT Dominator Senay — One Marine Miami flagship" data-parallax class="absolute inset-0 w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+      <div class="ed-giant" aria-hidden="true">MIAMI</div>
       <div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 flex items-end justify-between gap-4">
         <div class="font-luxury text-3xl sm:text-5xl text-[#FAF3E8] leading-none">105FT Dominator <span class="italic text-[#F3D9AD]">Senay</span></div>
         <div class="hidden sm:block text-[10px] uppercase tracking-[0.24em] text-[#FAF3E8]/80">Miami Beach · Regal · Sea Isle</div>
@@ -594,10 +597,11 @@
     </section>
 
     <!-- HORIZONTAL CURATED UPGRADES & 24-PLATTER CATERING RAIL (#1C1510) -->
-    <section id="addons" class="bg-[#FFFDF8] text-[#140F0C] py-16 sm:py-24">
+    <section id="addons" class="ed-section bg-[#FFFDF8] text-[#140F0C] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
+            <div class="ed-label" aria-hidden="true">03</div>
             <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold" data-i18n="addons_eyebrow">Onboard Provisioning</span>
             <h2 class="font-luxury text-5xl sm:text-6xl font-normal text-[#140F0C] mt-1 leading-[1.06]" data-i18n="addons_title">
               Curated <span class="italic text-[#9A7434]">Add-Ons &amp; Toys</span>
@@ -631,7 +635,7 @@
     </section>
 
     <!-- UNIFIED 4-TAB CONCIERGE HUB: REVIEWS · 3 MARINAS · YACHT MANAGEMENT · FAQ (#140F0C) -->
-    <section id="info-hub" class="bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24">
+    <section id="info-hub" class="ed-section bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <!-- Centered 4-Tab Pill Bar -->
         <div class="flex justify-center">
@@ -647,6 +651,7 @@
         <div id="reviews" data-hub-panel="reviews" class="space-y-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
+              <div class="ed-label" aria-hidden="true">04</div>
               <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold" data-i18n="reviews_eyebrow">Verified Client Trust</span>
               <h2 class="font-luxury text-5xl sm:text-6xl font-normal text-[#140F0C] mt-1" data-i18n="reviews_title">
                 5.0 ★ Miami <span class="italic text-[#9A7434]">Charter Reviews</span>
@@ -779,7 +784,8 @@
     </section>
 
     <!-- COMPACT FULL-BLEED SUNSET PRE-FOOTER CTA BANNER -->
-    <section class="relative overflow-hidden bg-[#140F0C]">
+    <section class="ed-cta relative overflow-hidden bg-[#140F0C]">
+      <div class="ed-giant ed-giant-cta" aria-hidden="true">SUNSET</div>
       <img data-src="/media/hero/hero-poster.jpg?v=2" loading="lazy" decoding="async" alt="One Marine Miami Golden Sunset Skyline" data-parallax class="w-full h-[440px] sm:h-[560px] object-cover opacity-70" />
       <div class="absolute inset-0 bg-gradient-to-b from-[#140F0C] via-black/40 to-[#140F0C]"></div>
       <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center -mt-[380px] sm:-mt-[480px] pb-16 sm:pb-20 z-10">
@@ -810,7 +816,7 @@
   </main>
 
   <!-- MONACO ARCHITECTURAL FOOTER WITH CHAMPAGNE-FADED WORDMARK (#140F0C) -->
-  <footer class="bg-[#140F0C] text-[#FAF3E8] pt-14 pb-24 lg:pb-8 border-t border-[#D8A96B]/15 overflow-hidden">
+  <footer class="ed-footer bg-[#140F0C] text-[#FAF3E8] pt-14 pb-24 lg:pb-8 border-t border-[#D8A96B]/15 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Top 3-Column Contact Row -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 border-b border-[#D8A96B]/15">

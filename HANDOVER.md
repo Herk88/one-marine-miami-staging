@@ -263,3 +263,30 @@ end-to-end test passes AND check the code, not just the UI.
 - `index.html`: marquee after stats, scroll cue, data-parallax x2,
   data-countup x3. Wired in `main.js` + `landingPageEntry.js`.
 - Tests 15/15. iPhone visual check still Hernan's before 4 PM meeting.
+
+## 2026-12-11 afternoon — FULL Y.CO-style editorial redesign
+- Meeting with Julio/Kevin RESCHEDULED to Tuesday 2026-12-15. Hernan approved
+  full Y.CO-template redesign (style only, no assets/text/branding copied),
+  One Marine Brand colors + all existing media kept.
+- Homepage: 100svh hero, headline clamp(54px,10.5vw,132px); numbered
+  section labels 01 Experiences / 02 Fleet / 03 Add-Ons / 04 Reviews with
+  gold rules; section titles clamp(48px,7vw,88px); near-full-screen section
+  padding; stats numerals clamp(64px,9vw,124px) count-up; marquee refined
+  (15px, 0.42em tracking, 48s).
+- Experiences: tall editorial tiles (560px desktop, staggered offsets
+  0/56/112px), sharp 6px corners, slow image zoom. Fleet: Midnight Navy
+  editorial section (marine in Light theme), minimal sharp cards, larger
+  names; 2-across mobile + filters/sort/show-all/drawer unchanged.
+- Full-bleed parallax breaks with giant overlay words MIAMI / SUNSET
+  (our photos). Add-ons/reviews/hub less boxy (6px corners, taller photos,
+  giant 5.0 clamp(84px,10vw,148px), large serif quote). Footer wordmark
+  up to 15rem. Finder ribbon minimal sharp.
+- Landing pages: 92svh hero, h1 clamp(50px,9vw,116px), same section-title
+  scale + reveals. Motion stronger (rise 52px/1.15s, parallax cap 48px),
+  still IO + transform/opacity, reduced-motion respected, JS-fail visible.
+- Kept: Brand/Navy/Light, booking math/discount policy, forms/WhatsApp,
+  EN/ES, prices, Privacy/Terms, lazy images. Tests 15/15, build
+  VITE_BASE='/one-marine-miami-staging/', gh-pages `e7ea454`.
+- Phase 2 candidates: per-yacht detail pages, crew profiles, Hernan's
+  extra videos (Drive), smaller image binaries (Gemini), occasion JPGs
+  to gh-pages (kill jsDelivr). iPhone/desktop visual check Hernan's.

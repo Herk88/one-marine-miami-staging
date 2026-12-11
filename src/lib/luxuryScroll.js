@@ -88,7 +88,7 @@ export function initLuxuryScroll() {
         const r = el.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) continue;
         const progress = (r.top + r.height / 2 - vh / 2) / vh; // -1..1
-        el.style.transform = `translateY(${(-progress * 36).toFixed(1)}px) scale(1.12)`;
+        el.style.transform = `translateY(${(-progress * 48).toFixed(1)}px) scale(1.14)`;
       }
       if (header) header.classList.toggle('lux-header-solid', window.scrollY > vh * 0.72);
     });
