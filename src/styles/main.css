@@ -492,7 +492,12 @@ main section h2.font-luxury { letter-spacing: -0.015em; }
 
 /* Editorial rhythm: near-full-screen sections, huge titles */
 .ed-section { padding-block: clamp(96px, 15vh, 184px) !important; }
-main section h2.font-luxury {
+/* Giant scale ONLY for real section titles (text-5xl / sm:text-6xl).
+   Card h2s (text-2xl, e.g. landing feature cards) must NOT inherit it —
+   that overflowed/overlapped neighboring cards (Hernan screenshot
+   2026-12-11, Sandbar Trips). */
+main section h2.font-luxury.text-5xl,
+main section h2.font-luxury.sm\:text-6xl {
   font-size: clamp(48px, 7vw, 88px) !important;
   line-height: 0.98 !important;
   letter-spacing: -0.02em !important;
@@ -587,4 +592,14 @@ html.lux-motion .lux-reveal-init {
 }
 @media (prefers-reduced-motion: reduce) {
   .ed-exp-tile img, .ed-fleet-card img { transition: none !important; }
+}
+
+/* Card headings: never overflow their card (2026-12-11 fix) */
+main section h2.font-luxury.text-2xl {
+  font-size: clamp(22px, 2vw, 28px) !important;
+  line-height: 1.12 !important;
+  overflow-wrap: break-word;
+}
+main h3.font-luxury, .ed-exp-tile .font-luxury, .ed-fleet-card h3 {
+  overflow-wrap: break-word;
 }

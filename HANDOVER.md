@@ -295,3 +295,12 @@ end-to-end test passes AND check the code, not just the UI.
   autoplay+muted+loop+playsinline, preload=auto, no controls/play button.
   Mobile poster-only gate REMOVED. Poster fallback only loading /
   reduced-motion / data-saver. Overrides static-photo hero.
+- **Card-title overflow fix (2026-12-11 ~4:25 PM EST, Hernan screenshot):**
+  landing feature cards (Sandbar Trips etc.) had giant overlapping titles —
+  `main section h2.font-luxury` clamp(48px,7vw,88px) also hit card h2s
+  (text-2xl). Giant scale now scoped to real section titles only
+  (h2.font-luxury.text-5xl / .sm:text-6xl); card h2 capped
+  clamp(22px,2vw,28px) + overflow-wrap:break-word on card h2/h3, exp tiles,
+  fleet cards. Homepage audited: no other card h2/h3 inherited the scale
+  (CTA h2 keeps .ed-cta rule, CRM h2 excluded). Hero video loop untouched.
+  Tests 15/15. Deploy commits in session report / git log.
