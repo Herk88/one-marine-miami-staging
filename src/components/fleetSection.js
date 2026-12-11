@@ -1,6 +1,13 @@
 import { FLEET } from '../data/catalog.js';
 import { I18N } from '../data/i18n.js';
 import { filterFleet } from '../lib/pricing.js';
+import { gateImages } from '../lib/lazyImages.js';
+
+// Only the first few yacht cards render (and decode photos) up front; the
+// rest render on tap. Decoding all 9 full-size fleet photos at load — on top
+// of tiles, add-ons, reviews, marinas and the hero video — blows the iOS
+// decoded-image memory budget and paints black voids on iPhone.
+const FLEET_INITIAL_COUNT = 3;
 
 export function renderFleetSection({
   state,
@@ -39,6 +46,7 @@ export function renderFleetSection({
   }
 
   if (filtered.length === 0) {
+    document.getElementById('fleet-show-all-wrap')?.remove();
     const emptyMsg =
       state.lang === 'es'
         ? 'Ningún yate coincide con esta combinación. Prueba restablecer los filtros.'
@@ -61,7 +69,10 @@ export function renderFleetSection({
     ordered.unshift(flagship);
   }
 
-  ordered.forEach((v) => {
+  const expanded = !!state.fleetExpanded;
+  const visible = expanded ? ordered : ordered.slice(0, FLEET_INITIAL_COUNT);
+
+  visible.forEach((v) => {
     const card = document.createElement('article');
     card.className = `${
       isCarousel ? 'w-[84vw] sm:w-[390px] lg:w-[410px] shrink-0 snap-start' : ''
@@ -70,7 +81,7 @@ export function renderFleetSection({
     const hi = isEs ? v.highlightEs : v.highlight;
 
     card.innerHTML = `
-      <img src="${v.img}" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 paint-fix cursor-pointer open-gallery-trigger" data-gallery="${v.id}" />
+      <img data-src="${v.img}" loading="lazy" decoding="async" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 cursor-pointer open-gallery-trigger" data-gallery="${v.id}" />
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/55 to-black/25"></div>
 
       <!-- Top Meta Bar -->
@@ -142,6 +153,29 @@ export function renderFleetSection({
     btn.addEventListener('click', () => onBookVessel(btn.dataset.book));
   });
 
+  // Show all / show fewer — renders the remaining yacht cards on tap so
+  // their photos only decode when the visitor asks for them.
+  document.getElementById('fleet-show-all-wrap')?.remove();
+  if (ordered.length > FLEET_INITIAL_COUNT) {
+    const wrap = document.createElement('div');
+    wrap.id = 'fleet-show-all-wrap';
+    wrap.className = 'mt-2 flex justify-center';
+    const label = expanded
+      ? isEs
+        ? 'Ver menos yates'
+        : 'Show fewer yachts'
+      : isEs
+        ? `Ver los ${ordered.length} yates`
+        : `Show all ${ordered.length} yachts`;
+    wrap.innerHTML = `
+      <button type="button" class="fleet-show-all-btn px-6 py-3 rounded-full border border-[#D8A96B]/45 bg-[#1C1510] text-[#F3D9AD] hover:bg-[#D8A96B] hover:text-[#140F0C] font-semibold text-xs uppercase tracking-[0.16em] transition-colors inline-flex items-center gap-2">
+        <span>${label}</span>
+        <i data-lucide="${expanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+      </button>`;
+    grid.after(wrap);
+  }
+
+  gateImages(grid);
   refreshIcons();
 }
 

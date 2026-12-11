@@ -1,4 +1,5 @@
 import { FLEET, MARINAS, FAQS } from '../data/catalog.js';
+import { gateImages } from '../lib/lazyImages.js';
 
 export function renderMarinasAndFaq({ state, onJumpToMarina, refreshIcons }) {
   const isEs = state.lang === 'es';
@@ -12,7 +13,7 @@ export function renderMarinasAndFaq({ state, onJumpToMarina, refreshIcons }) {
     card.innerHTML = `
       <div>
         <div class="relative h-48 overflow-hidden">
-          <img src="${m.img}" alt="${m.name}" class="w-full h-full object-cover" />
+          <img data-src="${m.img}" loading="lazy" decoding="async" alt="${m.name}" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-black/25 to-transparent"></div>
           <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D8A96B] text-[#140F0C] text-[11px] font-semibold">
             ${count} ${isEs ? (count > 1 ? 'Yates' : 'Yate') : count > 1 ? 'Yachts' : 'Yacht'}
@@ -58,5 +59,6 @@ export function renderMarinasAndFaq({ state, onJumpToMarina, refreshIcons }) {
     ).join('');
   }
 
+  gateImages(wrap);
   refreshIcons();
 }

@@ -1,3 +1,5 @@
+import { gateImages } from '../lib/lazyImages.js';
+
 export function createGalleryModal({ refreshIcons }) {
   const modal = document.getElementById('gallery-modal');
   const titleEl = document.getElementById('gallery-title');
@@ -44,7 +46,7 @@ export function createGalleryModal({ refreshIcons }) {
       .map(
         (p, idx) => `
           <button type="button" data-idx="${idx}" aria-label="View photo ${idx + 1}">
-            <img src="${p}" alt="${title} thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+            <img data-src="${p}" loading="lazy" decoding="async" alt="${title} thumbnail ${idx + 1}" class="w-full h-full object-cover" />
           </button>
         `
       )
@@ -59,6 +61,7 @@ export function createGalleryModal({ refreshIcons }) {
 
     renderFrame();
     modal.classList.remove('hidden');
+    gateImages(thumbsEl);
     refreshIcons();
   }
 

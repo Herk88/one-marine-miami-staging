@@ -163,23 +163,7 @@ select option {
   border-radius: 9999px;
 }
 
-/* WKWebView (iOS in-app browser) paint fix — round 3.
-   The in-app WKWebView fails to rasterize images that live in the main
-   scrolling layer: they paint as solid black voids while the SAME files render
-   inside composited layers (the fixed checkout-drawer thumbnails, and the hero
-   image that JS fades in with a forced reflow + ken-burns animation).
-   Removing loading="lazy" changed nothing (0 lazy attrs remain), the files are
-   present and decode fine, and desktop renders everything — this is a
-   compositor rasterization failure, not loading or missing files. Promoting
-   these images to their own layers makes the compositor rasterize them.
-   Paired with a forced style recalc after render (kickPaint in main.js /
-   landingPageEntry.js, and in openCartDrawer). */
-.paint-fix {
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-#cart-drawer {
-  will-change: transform;
-}
+/* Round 4 (iOS image memory): no forced layer promotion. The round-3
+   translateZ/will-change paint-fix did not fix the black photos and each
+   promoted image held a persistent GPU layer. The fix is decoding far
+   fewer photos up front — see src/lib/lazyImages.js. */

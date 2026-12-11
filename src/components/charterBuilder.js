@@ -329,9 +329,10 @@ export function openCartDrawer() {
   document.getElementById('cart-backdrop').classList.remove('hidden');
   const drawer = document.getElementById('cart-drawer');
   drawer.classList.remove('translate-x-full');
-  // WKWebView paint kick (round 3): a fixed panel that slides in via a
-  // transform transition sometimes never paints on first open in the iOS
-  // in-app browser — force a style recalc so the compositor commits it.
+  // Force a style recalc so the compositor commits the open state. The
+  // panel's ancestors are clean (direct child of body, no transform/filter),
+  // so position:fixed is sound; its failure to paint on iPhone tracked the
+  // page-wide image-memory overload fixed by deferred image loading.
   void drawer.offsetWidth;
 }
 

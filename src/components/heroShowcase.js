@@ -12,6 +12,15 @@ export function createHeroShowcase(_state) {
   let previewingStaticBg = false;
   let isVideoPaused = false;
   let activeSourceUrl = '';
+  // The hero video file is only fetched when this is true. On phones it
+  // stays false until the visitor taps play: decoding a looping video on
+  // top of the page's photos blows the iOS decoded-image memory budget and
+  // the photos paint black. Phones get the poster photo instead.
+  let videoLoaded = false;
+  let userRequestedVideo = false;
+
+  const isMobileViewport = () =>
+    !!(window.matchMedia && window.matchMedia('(max-width: 639px)').matches);
 
   const updatePreviewName = (vessel) => {
     const v = vessel || FLEET.find((f) => f.id === activeVesselId) || FLEET[0];
@@ -39,34 +48,21 @@ export function createHeroShowcase(_state) {
     }
   };
 
-  function syncVideoSource({ autoplay = true } = {}) {
+  function showPoster() {
     const videoEl = document.getElementById('hero-video');
-    if (!videoEl) return;
-
-    const isMobile = window.matchMedia && window.matchMedia('(max-width: 639px)').matches;
-    const targetSrc = isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO;
-    const targetPoster = isMobile ? MOBILE_POSTER : DESKTOP_POSTER;
-
-    videoEl.muted = true;
-    videoEl.defaultMuted = true;
-    videoEl.playsInline = true;
-    videoEl.setAttribute('playsinline', '');
-    videoEl.setAttribute('webkit-playsinline', '');
-
-    if (activeSourceUrl !== targetSrc) {
-      activeSourceUrl = targetSrc;
-      videoEl.poster = targetPoster;
-      videoEl.src = targetSrc;
-      videoEl.load();
+    const imgA = document.getElementById('hero-img-a');
+    if (videoEl) {
+      videoEl.classList.remove('opacity-100');
+      videoEl.classList.add('opacity-0');
     }
-
-    if (autoplay && !isVideoPaused && !previewingStaticBg) {
-      videoEl.play().catch(() => {});
+    if (imgA) {
+      imgA.src = isMobileViewport() ? MOBILE_POSTER : DESKTOP_POSTER;
+      imgA.classList.remove('hero-ken-burns', 'opacity-0');
+      imgA.classList.add('opacity-100');
     }
   }
 
-  function returnToLiveVideo() {
-    previewingStaticBg = false;
+  function showVideo() {
     const videoEl = document.getElementById('hero-video');
     const imgA = document.getElementById('hero-img-a');
     if (imgA) {
@@ -76,7 +72,56 @@ export function createHeroShowcase(_state) {
     if (videoEl) {
       videoEl.classList.remove('opacity-0');
       videoEl.classList.add('opacity-100');
-      if (!isVideoPaused) videoEl.play().catch(() => {});
+    }
+  }
+
+  function syncVideoSource({ autoplay = true } = {}) {
+    const videoEl = document.getElementById('hero-video');
+    if (!videoEl) return;
+
+    const isMobile = isMobileViewport();
+    const targetSrc = isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO;
+    const targetPoster = isMobile ? MOBILE_POSTER : DESKTOP_POSTER;
+
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', '');
+
+    // Phones: poster photo only, no video download/decode until tapped.
+    if (isMobile && !userRequestedVideo) {
+      videoEl.pause();
+      if (!previewingStaticBg) showPoster();
+      isVideoPaused = true;
+      updateVideoControls();
+      return;
+    }
+
+    if (activeSourceUrl !== targetSrc) {
+      activeSourceUrl = targetSrc;
+      videoLoaded = true;
+      videoEl.poster = targetPoster;
+      videoEl.src = targetSrc;
+      videoEl.load();
+    }
+
+    if (!previewingStaticBg) showVideo();
+    if (autoplay && !isVideoPaused && !previewingStaticBg) {
+      videoEl.play().catch(() => {});
+    }
+  }
+
+  function returnToLiveVideo() {
+    previewingStaticBg = false;
+    const videoEl = document.getElementById('hero-video');
+    if (!videoLoaded) {
+      // Video was never fetched (phone poster state) — back to the poster.
+      showPoster();
+      isVideoPaused = true;
+    } else {
+      showVideo();
+      if (videoEl && !isVideoPaused) videoEl.play().catch(() => {});
     }
     updateVideoControls();
   }
@@ -113,6 +158,14 @@ export function createHeroShowcase(_state) {
       returnToLiveVideo();
       return;
     }
+    if (!videoLoaded) {
+      // Phone poster state: explicit tap loads and plays the video.
+      userRequestedVideo = true;
+      isVideoPaused = false;
+      syncVideoSource({ autoplay: true });
+      updateVideoControls();
+      return;
+    }
     if (videoEl.paused) {
       isVideoPaused = false;
       videoEl.play().catch(() => {});
@@ -145,9 +198,9 @@ export function createHeroShowcase(_state) {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (videoEl) {
       if (reduced) {
+        // Reduced motion: poster photo only, no video download.
         isVideoPaused = true;
-        syncVideoSource({ autoplay: false });
-        videoEl.pause();
+        showPoster();
       } else {
         syncVideoSource({ autoplay: true });
       }

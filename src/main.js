@@ -4,6 +4,7 @@ import { FLEET, ADDONS, CATERING_PLATTERS } from './data/catalog.js';
 import { I18N } from './data/i18n.js';
 import { calculateCharterQuote, getDefaultMultiDayEnd } from './lib/pricing.js';
 import { installGlobalClickTracking, trackCrmEvent, submitCrmLead } from './lib/crmClient.js';
+import { gateImages } from './lib/lazyImages.js';
 import { createHeroShowcase } from './components/heroShowcase.js';
 import { createGalleryModal } from './components/galleryModal.js';
 import { renderFleetSection, updateFleetFilterPills } from './components/fleetSection.js';
@@ -32,6 +33,7 @@ const state = {
   lengthFilter: 'all',
   fleetSort: 'price-asc',
   fleetView: 'carousel',
+  fleetExpanded: false,
   addonCategory: 'all',
   activeMgmtId: 'financial',
   activeHubTab: 'reviews',
@@ -112,15 +114,6 @@ window.addEventListener('DOMContentLoaded', () => {
     const name = FLEET.find((f) => f.id === id)?.name || '';
     trackCrmEvent('vessel_preview', { page: 'home', vessel: name, language: state.lang });
     showToast(state.lang === 'es' ? `${name} en portada` : `Loaded ${name} in Hero Showcase`);
-  };
-
-  // WKWebView paint kick (round 3) — see main.css .paint-fix. After the
-  // sections render, force a style recalc on their images so the compositor
-  // rasterizes the promoted layers on first paint in the iOS in-app browser.
-  const kickPaint = () => {
-    document
-      .querySelectorAll('#fleet-grid img, #addons-grid img, #experiences-showcase img')
-      .forEach((img) => void img.offsetWidth);
   };
 
   const rerenderFleet = () =>
@@ -293,6 +286,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     state.marinaFilter = marina;
     state.priceFilter = price;
+    state.fleetExpanded = false;
     state.cart.guests = guests;
 
     updateFleetFilterPills(state);
@@ -372,6 +366,8 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('fleet-view-toggle')?.addEventListener('click', () => {
     state.fleetView = state.fleetView === 'carousel' ? 'grid' : 'carousel';
+    // "Show All 9" grid means all of them; carousel keeps its expand state.
+    if (state.fleetView === 'grid') state.fleetExpanded = true;
     rerenderFleet();
   });
 
@@ -420,6 +416,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.marina-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.marinaFilter = btn.dataset.marina;
+      state.fleetExpanded = false;
       updateFleetFilterPills(state);
       rerenderFleet();
     });
@@ -427,6 +424,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.price-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.priceFilter = btn.dataset.price;
+      state.fleetExpanded = false;
       updateFleetFilterPills(state);
       rerenderFleet();
     });
@@ -434,12 +432,14 @@ window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.length-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.lengthFilter = btn.dataset.length;
+      state.fleetExpanded = false;
       updateFleetFilterPills(state);
       rerenderFleet();
     });
   });
   document.getElementById('fleet-sort')?.addEventListener('change', (e) => {
     state.fleetSort = e.target.value;
+    state.fleetExpanded = false;
     rerenderFleet();
   });
 
@@ -677,8 +677,7 @@ window.addEventListener('DOMContentLoaded', () => {
   rerenderMarinasFaq();
   rerenderCart();
   hero.init();
-  kickPaint();
-  window.addEventListener('load', kickPaint);
+  gateImages(document);
   installGlobalClickTracking('home');
   if (urlParams.get('lang') === 'es') {
     applyLanguage('es');
@@ -692,6 +691,10 @@ window.addEventListener('DOMContentLoaded', () => {
     if (e.target?.closest?.('#open-cart-btn, #sticky-checkout-btn, #hero-schedule-btn, #cta-open-builder, .book-vessel-btn')) {
       setCheckoutStep(1);
       openCartDrawer();
+    }
+    if (e.target?.closest?.('.fleet-show-all-btn')) {
+      state.fleetExpanded = !state.fleetExpanded;
+      rerenderFleet();
     }
   });
 
