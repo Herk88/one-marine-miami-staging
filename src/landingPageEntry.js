@@ -392,3 +392,9 @@ function renderLandingPage() {
 }
 
 window.addEventListener('DOMContentLoaded', renderLandingPage);
+
+// bfcache restore can serve a stale build (frozen JS/DOM from before a deploy).
+// Force a fresh load so the page always runs the current code.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) window.location.reload();
+});

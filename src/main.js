@@ -684,11 +684,13 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // bfcache restore: re-sync the drawer to a known (closed) state.
+  // bfcache restore: the restored page runs the JS bundle it was frozen with,
+  // which can be a stale build after a deploy (stale images/code — this is
+  // what made a stale check look like the current build). Force a fresh load
+  // so the visitor always sees the current build.
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
-      closeCartDrawer();
-      setCheckoutStep(1);
+      window.location.reload();
     }
   });
 

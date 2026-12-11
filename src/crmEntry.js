@@ -504,17 +504,40 @@ function initCrmDashboard() {
 
   // Auto-sync with the live Sheet on load so the dashboard shows remote
   // leads/events (not just the 3 local test scenarios) without a manual Sync.
-  if (getCrmEndpoint()) {
-    fetchRemoteCrmData(getCrmEndpoint())
+  // The Apps Script GET takes ~3-5s (redirect chain), so show a visible
+  // "Syncing..." state immediately, time out slow attempts, and retry once —
+  // otherwise a quick look at the dashboard shows only local data with no
+  // sign a sync is in flight.
+  const autoSync = (attempt = 1) => {
+    const ep = getCrmEndpoint();
+    if (!ep) return;
+    syncNotice = 'Syncing with Google Sheet…';
+    render();
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('timed out after 15s')), 15000)
+    );
+    Promise.race([fetchRemoteCrmData(ep), timeout])
       .then((d) => {
         remoteState = d;
+        syncNotice = `Synced ${d.leads?.length || 0} leads & ${d.events?.length || 0} funnel events from Google Sheets.`;
         render();
       })
       .catch((err) => {
-        syncNotice = `Live sync unavailable: ${err.message} (showing local data).`;
-        render();
+        if (attempt < 2) {
+          setTimeout(() => autoSync(attempt + 1), 2000);
+        } else {
+          syncNotice = `Live sync unavailable: ${err.message} (showing local data — tap Sync Sheet to retry).`;
+          render();
+        }
       });
-  }
+  };
+  autoSync();
 }
 
 window.addEventListener('DOMContentLoaded', initCrmDashboard);
+
+// bfcache restore can serve a stale build (frozen JS/DOM from before a deploy).
+// Force a fresh load so the dashboard always runs the current code.
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) window.location.reload();
+});
