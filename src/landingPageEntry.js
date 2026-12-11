@@ -394,10 +394,12 @@ function renderLandingPage() {
     // memory budget — see src/lib/lazyImages.js). Hero stays eager.
     gateImages(app);
     refreshIcons();
+    // Palette options live inside the header menu; re-mount after every
+    // re-render (language toggle / FAQ wipe the header DOM).
+    initThemeSwitcher();
   };
 
   render();
-  initThemeSwitcher();
   installGlobalClickTracking(slug);
 }
 

@@ -56,8 +56,10 @@ export function createHeroShowcase(_state) {
     }
     if (imgA) {
       imgA.src = isMobileViewport() ? MOBILE_POSTER : DESKTOP_POSTER;
-      imgA.classList.remove('hero-ken-burns', 'opacity-0');
-      imgA.classList.add('opacity-100');
+      imgA.classList.remove('opacity-0');
+      // Slow zoom + drift on the hero photo (mobile poster especially):
+      // visible movement, transform-only (2026-12-11 Hernan request).
+      imgA.classList.add('opacity-100', 'hero-ken-burns');
     }
   }
 
@@ -107,7 +109,13 @@ export function createHeroShowcase(_state) {
 
     if (!previewingStaticBg) showVideo();
     if (autoplay && !isVideoPaused && !previewingStaticBg) {
-      videoEl.play().catch(() => {});
+      // If autoplay is blocked, fall back to the poster photo (with slow
+      // zoom) instead of a paused video showing a play button.
+      videoEl.play().catch(() => {
+        isVideoPaused = true;
+        showPoster();
+        updateVideoControls();
+      });
     }
   }
 

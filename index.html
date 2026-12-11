@@ -309,8 +309,10 @@
           loop
           playsinline
           webkit-playsinline
-          preload="metadata"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
+          preload="none"
+          poster="media/hero/hero-poster-mobile.jpg?v=1"
+          disablepictureinpicture
+          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
         ></video>
         <img
           id="hero-img-a"
@@ -318,7 +320,7 @@
           fetchpriority="high"
           decoding="async"
           alt="One Marine Miami Yacht Preview"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
+          class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
         />
         <img
           id="hero-img-b"
@@ -373,7 +375,7 @@
 
             <span class="w-px h-5 bg-[#D8A96B]/25 mx-0.5" aria-hidden="true"></span>
 
-            <button id="hero-video-toggle" type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#FAF3E8]/85 hover:text-[#F3D9AD] hover:bg-white/10 flex items-center justify-center transition-colors shrink-0" aria-label="Pause or play live video">
+            <button id="hero-video-toggle" type="button" class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#FAF3E8]/85 hover:text-[#F3D9AD] hover:bg-white/10 flex items-center justify-center transition-colors shrink-0" aria-label="Pause or play live video">
               <span id="hero-video-toggle-icon" class="inline-flex"><i data-lucide="pause" class="w-3.5 h-3.5"></i></span>
             </button>
           </div>

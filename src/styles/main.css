@@ -125,50 +125,59 @@ select option {
   -webkit-text-fill-color: transparent;
 }
 
+/* Homepage hero photo (mobile poster / preview still): unmistakable
+   slow zoom + drift, transform-only. No prefers-reduced-motion gate —
+   Hernan explicitly wants visible movement for the client demo
+   (2026-12-11, saw no motion on his iPhone). */
+/* Hero video: autoplay muted/loop/playsinline, NO native controls and
+   no iOS start-playback button overlay (Hernan saw a play button on his
+   iPhone 2026-12-11). Poster photo shows until the video actually plays. */
+#hero-video::-webkit-media-controls-start-playback-button,
+#hero-video::-webkit-media-controls-panel,
+#hero-video::-webkit-media-controls-play-button,
+#hero-video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @keyframes heroKenBurns {
   from {
-    transform: scale(1);
+    transform: scale(1.02) translate(0, 0);
   }
   to {
-    transform: scale(1.065);
+    transform: scale(1.18) translate(-2%, -1.2%);
   }
 }
 
 .hero-ken-burns {
-  animation: heroKenBurns 16s ease-out forwards;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-ken-burns {
-    animation: none;
-  }
-}
-
-/* Landing page hero: clearly visible premium Ken Burns (transform-only,
-   mobile-cheap). 1 → 1.10 zoom + slight pan over 14s, alternating.
-   (Was 1 → 1.08 over 22s — live but imperceptible; Hernan saw no motion
-   2026-12-11.) Hero section is overflow-hidden, so the zoom/pan never
-   spills or shifts layout; overlay + text sit above, untouched. */
-@keyframes lpHeroKenBurns {
-  from {
-    transform: scale(1) translate(0, 0);
-  }
-  to {
-    transform: scale(1.1) translate(-1.5%, -1%);
-  }
-}
-
-.lp-hero-ken-burns {
-  animation: lpHeroKenBurns 14s ease-in-out infinite alternate;
+  animation: heroKenBurns 11s ease-in-out infinite alternate;
   transform-origin: center;
   will-change: transform;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lp-hero-ken-burns {
-    animation: none;
+/* Landing page hero: unmistakable Ken Burns (transform-only,
+   mobile-cheap). 1.02 → 1.18 zoom + drift over 11s, alternating.
+   (Was 1 → 1.08/22s, then 1 → 1.10/14s — Hernan still saw no motion
+   on his iPhone 2026-12-11, so stronger/faster and NO
+   prefers-reduced-motion gate: he explicitly wants visible movement
+   for today's client demo.) Hero section is overflow-hidden, so the
+   zoom/pan never spills or shifts layout; overlay + text untouched. */
+@keyframes lpHeroKenBurns {
+  from {
+    transform: scale(1.02) translate(0, 0);
   }
+  to {
+    transform: scale(1.18) translate(-2%, -1.2%);
+  }
+}
+
+.lp-hero-ken-burns {
+  animation: lpHeroKenBurns 11s ease-in-out infinite alternate;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .luxury-rail {
@@ -342,10 +351,3 @@ html[data-theme="brand"] .glass-gold .text-gold { color: #A9BCCB !important; }
 html[data-theme="navy"] .glass-gold .text-gold { color: #7FB8D9 !important; }
 html[data-theme="light"] .glass-gold .text-gold { color: #BFD9E8 !important; }
 
-/* Palette pill must never cover a primary button (2026-12-11 critique):
-   hidden while the booking drawer / a modal is open. */
-html.palette-pill-hidden #theme-switcher {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-}
