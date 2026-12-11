@@ -117,14 +117,14 @@
   }
   </script>
 <script>try{var t=localStorage.getItem('omm-theme');document.documentElement.dataset.theme=(!t||t==='warm')?'brand':t}catch(e){document.documentElement.dataset.theme='brand'}</script>
-  <script type="module" crossorigin src="/one-marine-miami-staging/assets/main-BuBagB31.js"></script>
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/icons-CEl32ZAy.js">
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/heroSrc-B-p1FmYB.js">
+  <script type="module" crossorigin src="/one-marine-miami-staging/assets/main-CY9oNcM0.js"></script>
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/icons-Cy_oORKX.js">
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/heroSrc-4oHCG3EU.js">
   <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/catalog-DuwwUmC2.js">
-  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/charterBuilder-BAhrlyMI.js">
+  <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/charterBuilder-YPOcwDHS.js">
   <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/crmClient-DOJG2150.js">
   <link rel="modulepreload" crossorigin href="/one-marine-miami-staging/assets/reviews-DL6Aq_iq.js">
-  <link rel="stylesheet" crossorigin href="/one-marine-miami-staging/assets/icons-BmeXu9FQ.css">
+  <link rel="stylesheet" crossorigin href="/one-marine-miami-staging/assets/icons-BvH4MXoe.css">
 </head>
 <body class="bg-[#140F0C] text-[#FAF3E8] antialiased selection:bg-[#D8A96B] selection:text-[#140F0C]">
 
@@ -321,7 +321,7 @@
           preload="none"
           poster="media/hero/hero-poster-mobile.jpg?v=1"
           disablepictureinpicture
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-0"
         ></video>
         <img
           id="hero-img-a"
@@ -329,12 +329,12 @@
           fetchpriority="high"
           decoding="async"
           alt="One Marine Miami Yacht Preview"
-          class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-100"
+          class="hero-ken-burns absolute inset-0 w-full h-full object-cover object-center opacity-100"
         />
         <img
           id="hero-img-b"
           alt="Miami Yacht Charter"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          class="hidden absolute inset-0 w-full h-full object-cover object-center opacity-0"
         />
       </div>
 
@@ -398,12 +398,22 @@
       </div>
     </section>
 
+    <!-- STATS BAND -->
+    <section class="bg-[#FAF6EE] border-y border-black/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">9</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_yachts">Private Yachts</div></div>
+        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">50–105<span class="text-2xl sm:text-3xl align-top"> FT</span></div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_range">Fleet Range</div></div>
+        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">13</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_guests">Guests Max · USCG</div></div>
+        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">3</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_marinas">Miami Marinas</div></div>
+      </div>
+    </section>
+
     <!-- COMPACT 3-PILL SEARCH + 6 PHOTOGRAPHIC LANDING PAGE CARDS (#140F0C) -->
     <section id="quick-finder" class="bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <!-- Simplified 3-Choice Concierge Ribbon + Compact Trust Strip -->
         <div class="rounded-2xl bg-white border border-[#D8A96B]/25 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
             <div class="sm:border-r sm:border-black/10 sm:pr-4">
               <label for="qf-price" class="block text-[10px] uppercase tracking-[0.22em] text-[#9A7434] mb-1" data-i18n="qf_lbl_budget">Budget</label>
               <select id="qf-price" class="w-full bg-transparent text-sm font-medium text-[#140F0C] focus:outline-none cursor-pointer">
@@ -421,6 +431,10 @@
                 <option value="Regal Marina">Regal Marina</option>
                 <option value="Sea Isle Marina">Sea Isle Marina</option>
               </select>
+            </div>
+            <div class="sm:border-r sm:border-black/10 sm:pr-4">
+              <label for="qf-date" class="block text-[10px] uppercase tracking-[0.22em] text-[#9A7434] mb-1" data-i18n="qf_lbl_date">Charter Date</label>
+              <input id="qf-date" type="date" class="w-full bg-transparent text-sm font-medium text-[#140F0C] focus:outline-none cursor-pointer" />
             </div>
             <div>
               <label for="qf-guests" class="block text-[10px] uppercase tracking-[0.22em] text-[#9A7434] mb-1" data-i18n="qf_lbl_guests">Party Size</label>
@@ -450,58 +464,58 @@
           </div>
 
           <!-- Occasion tile photos served from jsDelivr mirror of main (binaries not on gh-pages yet; see src/lib/heroSrc.js) -->
-          <div class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 lg:grid lg:grid-cols-6 lg:overflow-visible">
-            <a href="./birthdays.html" class="group relative w-[72vw] sm:w-[260px] lg:w-auto h-60 sm:h-72 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+          <div class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
+            <a href="./birthdays.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/birthdays.jpg" loading="lazy" decoding="async" alt="Miami Birthday Yacht Charters" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">From $1,499</div>
-                <div data-i18n="exp_birthdays" class="font-luxury text-2xl text-[#FAF3E8] leading-tight">Birthdays</div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="exp_tag_birthdays">From $1,499</div>
+                <div data-i18n="exp_birthdays" class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] leading-tight">Birthdays</div>
               </div>
             </a>
 
-            <a href="./bachelorettes.html" class="group relative w-[72vw] sm:w-[260px] lg:w-auto h-60 sm:h-72 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./bachelorettes.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/bachelorettes.jpg" loading="lazy" decoding="async" alt="Miami Bachelorette Yachts" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">Bride Squad</div>
-                <div data-i18n="exp_bachelorettes" class="font-luxury text-2xl text-[#FAF3E8] leading-tight">Bachelorettes</div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="exp_tag_bachelorettes">Bride Squad</div>
+                <div data-i18n="exp_bachelorettes" class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] leading-tight">Bachelorettes</div>
               </div>
             </a>
 
-            <a href="./sandbar-trips.html" class="group relative w-[72vw] sm:w-[260px] lg:w-auto h-60 sm:h-72 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./sandbar-trips.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/sandbar-trips.jpg" loading="lazy" decoding="async" alt="Miami Sandbar Yacht Trips" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">Haulover · Nixon</div>
-                <div data-i18n="exp_sandbar" class="font-luxury text-2xl text-[#FAF3E8] leading-tight">Sandbar Trips</div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="exp_tag_sandbar">Haulover · Nixon</div>
+                <div data-i18n="exp_sandbar" class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] leading-tight">Sandbar Trips</div>
               </div>
             </a>
 
-            <a href="./corporate-events.html" class="group relative w-[72vw] sm:w-[260px] lg:w-auto h-60 sm:h-72 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./corporate-events.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/corporate-events.jpg" loading="lazy" decoding="async" alt="Miami Corporate Yacht Events" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">105FT Flagship</div>
-                <div data-i18n="exp_corporate" class="font-luxury text-2xl text-[#FAF3E8] leading-tight">Corporate Events</div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="exp_tag_corporate">105FT Flagship</div>
+                <div data-i18n="exp_corporate" class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] leading-tight">Corporate Events</div>
               </div>
             </a>
 
-            <a href="./proposals.html" class="group relative w-[72vw] sm:w-[260px] lg:w-auto h-60 sm:h-72 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./proposals.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/proposals.jpg" loading="lazy" decoding="async" alt="Miami Yacht Proposals" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">Sunset · Live Sax</div>
-                <div data-i18n="exp_proposals" class="font-luxury text-2xl text-[#FAF3E8] leading-tight">Proposals</div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="exp_tag_proposals">Sunset · Live Sax</div>
+                <div data-i18n="exp_proposals" class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] leading-tight">Proposals</div>
               </div>
             </a>
 
-            <a href="./yacht-management.html" class="group relative w-[72vw] sm:w-[260px] lg:w-auto h-60 sm:h-72 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
+            <a href="./yacht-management.html" class="group relative w-[86vw] sm:w-[340px] lg:w-auto h-80 sm:h-96 shrink-0 snap-start rounded-3xl overflow-hidden shadow-lg shadow-black/10">
               <img data-src="https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public/media/hero/yacht-management.jpg" loading="lazy" decoding="async" alt="Miami Yacht Management" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="tile-photo-overlay"></div>
               <div class="tile-photo-label relative z-10 h-full p-3.5 flex flex-col justify-end">
-                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">For Owners</div>
-                <div data-i18n="exp_management" class="font-luxury text-2xl text-[#FAF3E8] leading-tight">Yacht Management</div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="exp_tag_management">For Owners</div>
+                <div data-i18n="exp_management" class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] leading-tight">Yacht Management</div>
               </div>
             </a>
           </div>
@@ -510,15 +524,6 @@
     </section>
 
 
-    <!-- STATS BAND -->
-    <section class="bg-[#FAF6EE] border-y border-black/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">9</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_yachts">Private Yachts</div></div>
-        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">50–105<span class="text-2xl sm:text-3xl align-top"> FT</span></div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_range">Fleet Range</div></div>
-        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">13</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_guests">Guests Max · USCG</div></div>
-        <div><div class="font-luxury text-5xl sm:text-6xl text-[#140F0C]">3</div><div class="text-[10px] uppercase tracking-[0.24em] text-[#140F0C]/55 mt-2" data-i18n="stats_marinas">Miami Marinas</div></div>
-      </div>
-    </section>
 
     <!-- HORIZONTAL GLIDE LUXURY FLEET SHOWCASE (#140F0C) -->
     <section id="fleet" class="bg-[#FAF6EE] text-[#140F0C] py-16 sm:py-24 relative overflow-hidden">
@@ -572,10 +577,12 @@
           </div>
         </div>
 
-        <p class="text-xs text-[#9A7434] font-medium -mt-6 mb-6" data-i18n="fleet_weekday_note">Weekday charters (Mon–Wed) −$100 · Prices shown are 4-hour rates</p>
+        <p class="text-xs text-[#9A7434] font-medium -mt-6 mb-2" data-i18n="fleet_weekday_note">Weekday charters (Mon–Wed) −$100 · Prices shown are 4-hour rates</p>
+        <p class="text-xs text-[#140F0C]/65 mb-1.5" data-i18n="fleet_included_note">Every charter includes licensed captain &amp; crew, fuel, ice, water and Bluetooth sound system.</p>
+        <p class="text-xs text-[#140F0C]/65 mb-6"><span data-i18n="fleet_cancel_note">Free reschedule for unsafe weather · cancellation windows from 3 business days.</span> <a href="#faq" class="text-[#9A7434] font-semibold hover:underline" data-i18n="fleet_cancel_link">See cancellation &amp; policies</a></p>
 
         <!-- Horizontal Snap-Scroll Yacht Rail (or 3-Col Expanded Grid) -->
-        <div id="fleet-grid" class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4"></div>
+        <div id="fleet-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
       </div>
     </section>
 
@@ -656,7 +663,7 @@
 
           <div id="reviews-credentials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
           <div id="reviews-featured"></div>
-          <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+          <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
         </div>
 
         <!-- TAB 2: THREE PRIME MIAMI MARINAS -->
@@ -811,18 +818,18 @@
             <a href="https://wa.me/16454005499" target="_blank" rel="noopener noreferrer" class="text-[#F3D9AD] hover:underline font-medium">WhatsApp</a>
           </div>
           <div class="flex flex-wrap gap-4 pt-2 text-white/55">
-            <a href="#fleet" class="hover:text-[#FAF3E8]">Fleet</a>
-            <a href="#addons" class="hover:text-[#FAF3E8]">Add-Ons</a>
-            <a href="#management" class="hover:text-[#FAF3E8]">Management</a>
-            <a href="#reviews" class="hover:text-[#FAF3E8]">Reviews</a>
-            <a href="#faq" class="hover:text-[#FAF3E8]">FAQ</a>
+            <a href="#fleet" data-i18n="footer_fleet" class="hover:text-[#FAF3E8]">Fleet</a>
+            <a href="#addons" data-i18n="footer_addons" class="hover:text-[#FAF3E8]">Add-Ons</a>
+            <a href="#management" data-i18n="footer_management" class="hover:text-[#FAF3E8]">Management</a>
+            <a href="#reviews" data-i18n="footer_reviews" class="hover:text-[#FAF3E8]">Reviews</a>
+            <a href="#faq" data-i18n="footer_faq" class="hover:text-[#FAF3E8]">FAQ</a>
           </div>
           <div class="flex flex-wrap gap-3 pt-1 text-[11px] text-[#BFA992]">
-            <a href="./birthdays.html" class="hover:text-[#F3D9AD]">Birthdays</a>
-            <a href="./bachelorettes.html" class="hover:text-[#F3D9AD]">Bachelorettes</a>
-            <a href="./sandbar-trips.html" class="hover:text-[#F3D9AD]">Sandbar</a>
-            <a href="./corporate-events.html" class="hover:text-[#F3D9AD]">Corporate</a>
-            <a href="./proposals.html" class="hover:text-[#F3D9AD]">Proposals</a>
+            <a href="./birthdays.html" data-i18n="footer_birthdays" class="hover:text-[#F3D9AD]">Birthdays</a>
+            <a href="./bachelorettes.html" data-i18n="footer_bachelorettes" class="hover:text-[#F3D9AD]">Bachelorettes</a>
+            <a href="./sandbar-trips.html" data-i18n="footer_sandbar" class="hover:text-[#F3D9AD]">Sandbar</a>
+            <a href="./corporate-events.html" data-i18n="footer_corporate" class="hover:text-[#F3D9AD]">Corporate</a>
+            <a href="./proposals.html" data-i18n="footer_proposals" class="hover:text-[#F3D9AD]">Proposals</a>
           </div>
           <div class="flex flex-wrap gap-4 pt-1 text-[11px]">
             <a href="./review.html" data-i18n="footer_leave_review" class="text-[#F3D9AD] hover:underline">Leave a Review</a>
@@ -846,10 +853,11 @@
 
       <!-- Bottom Copyright Bar -->
       <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#9C8772]">
-        <span>© 2026 One Marine Miami · One Marine Group LLC. All rights reserved.</span>
+        <span data-i18n="footer_rights">© 2026 One Marine Miami · One Marine Group LLC. All rights reserved.</span>
         <div class="flex items-center gap-4 uppercase tracking-wider">
-          <a href="#faq" class="hover:text-white">USCG Charter Policy</a>
-          <a href="#marinas" class="hover:text-white">Miami Marinas</a>
+          <a href="#faq" data-i18n="footer_uscg" class="hover:text-white">USCG Charter Policy</a>
+          <a href="#faq" data-i18n="footer_cancel" class="hover:text-white">Cancellation &amp; Policies</a>
+          <a href="#marinas" data-i18n="footer_marinas_link" class="hover:text-white">Miami Marinas</a>
         </div>
       </div>
     </div>
@@ -985,6 +993,9 @@
             <span class="font-semibold text-[#FAF3E8]" data-i18n="sum_total">Estimated Total</span>
             <span id="s1-total-val" class="font-luxury text-2xl font-medium text-[#F3D9AD]">$0</span>
           </div>
+          <p id="s1-multiday-note" class="hidden text-[11px] text-[#DDD0BE]"></p>
+          <p class="text-[11px] text-emerald-400" data-i18n="drawer_included">Included: licensed captain &amp; crew, fuel, ice, water, Bluetooth sound.</p>
+          <div class="flex justify-between text-[#DDD0BE]"><span data-i18n="gratuity_row">Crew gratuity (customary, not included)</span><span>15–20%</span></div>
           <p class="text-[10px] text-[#9C8772] pt-0.5" data-i18n="cart_terms_note">Booking deposit secures your date (balance due 48h prior) · customary 15–20% crew gratuity not included · $300 refundable deposit on select vessels · $0 charged today.</p>
         </div>
 
@@ -1013,6 +1024,9 @@
             <span class="font-semibold text-[#FAF3E8] text-sm" data-i18n="sum_total">Estimated Total</span>
             <span id="sum-total-val" class="font-luxury text-3xl font-medium text-[#F3D9AD]">$2,800</span>
           </div>
+          <p id="sum-multiday-note" class="hidden text-[11px] text-[#DDD0BE]"></p>
+          <p class="text-[11px] text-emerald-400" data-i18n="drawer_included">Included: licensed captain &amp; crew, fuel, ice, water, Bluetooth sound.</p>
+          <div class="flex justify-between text-[#DDD0BE]"><span data-i18n="gratuity_row">Crew gratuity (customary, not included)</span><span>15–20%</span></div>
           <div id="sum-included-note" class="hidden text-[11px] text-emerald-400 pt-0.5"></div>
           <div id="sum-quote-note" class="hidden text-[11px] text-[#F3D9AD] pt-0.5"></div>
           <div id="sum-deposit-note" class="text-[10px] text-[#9C8772] pt-1" data-i18n="sum_footer">
@@ -1081,6 +1095,8 @@
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
       </div>
+      <div id="gallery-specs" class="hidden mt-3 text-xs text-[#DDD0BE]"></div>
+      <button id="gallery-book-btn" type="button" class="hidden mt-3 w-full min-h-[48px] rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-sm transition-colors">Book / Customize This Yacht</button>
       <div id="gallery-thumbs" class="mt-3 flex items-center gap-2 overflow-x-auto custom-scroll pb-1"></div>
     </div>
   </div>
