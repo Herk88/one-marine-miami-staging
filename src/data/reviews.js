@@ -10,21 +10,25 @@ export const REVIEW_STATS = {
 export const CREDENTIALS = [
   {
     icon: 'star',
+    image: '/media/reviews/cred-google-rating.jpg',
     en: { title: '5.0 ★ Google Rating', sub: '24 Verified Client Reviews' },
     es: { title: '5.0 ★ en Google', sub: '24 Reseñas Verificadas' },
   },
   {
     icon: 'shield-check',
+    image: '/media/reviews/cred-uscg-captain.jpg',
     en: { title: 'USCG Licensed Captains', sub: 'Commercially Insured 13-Guest Fleet' },
     es: { title: 'Capitanes Licencia USCG', sub: 'Flota Comercial Asegurada · Máx. 13 Invitados' },
   },
   {
     icon: 'anchor',
+    image: '/media/reviews/cred-3-marinas.jpg',
     en: { title: '3 Prime Miami Marinas', sub: 'Miami Beach · Regal · Sea Isle' },
     es: { title: '3 Marinas en Miami', sub: 'Miami Beach · Regal · Sea Isle' },
   },
   {
     icon: 'clock',
+    image: '/media/reviews/cred-247-concierge.jpg',
     en: { title: '24/7 Bilingual Concierge', sub: 'Direct WhatsApp & Crew Coordination' },
     es: { title: 'Concierge Bilingüe 24/7', sub: 'Coordinación Directa por WhatsApp' },
   },
@@ -34,6 +38,7 @@ export const REVIEWS = [
   {
     id: 'rev-natalia',
     author: 'Natalia Guzman',
+    image: '/media/reviews/author-natalia.jpg',
     verifiedGoogle: true,
     featured: true,
     rating: 5,
@@ -54,6 +59,7 @@ export const REVIEWS = [
   {
     id: 'rev-birthday',
     author: 'Daniela & Sofía M.',
+    image: '/media/reviews/author-daniela-sofia.jpg',
     verifiedGoogle: false,
     featured: false,
     rating: 5,
@@ -74,6 +80,7 @@ export const REVIEWS = [
   {
     id: 'rev-bachelorette',
     author: 'Camila R.',
+    image: '/media/reviews/author-camila.jpg',
     verifiedGoogle: false,
     featured: false,
     rating: 5,
@@ -94,6 +101,7 @@ export const REVIEWS = [
   {
     id: 'rev-sandbar',
     author: 'Marcus & Elena T.',
+    image: '/media/reviews/author-marcus-elena.jpg',
     verifiedGoogle: false,
     featured: false,
     rating: 5,
@@ -114,6 +122,7 @@ export const REVIEWS = [
   {
     id: 'rev-corporate',
     author: 'Alejandro V.',
+    image: '/media/reviews/author-alejandro.jpg',
     verifiedGoogle: false,
     featured: false,
     rating: 5,

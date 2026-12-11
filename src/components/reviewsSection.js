@@ -6,6 +6,43 @@ function renderStars(count = 5) {
     .join('');
 }
 
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Author avatar: real photo with icon/text fallback if image fails to load
+function renderAuthorAvatar(r) {
+  const initials = r.author
+    .split(' ')
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+  return `
+    <div class="relative w-12 h-12 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/30 shrink-0 overflow-hidden flex items-center justify-center flex-shrink-0">
+      <img src="${r.image}" alt="${escapeHtml(r.author)}" class="w-full h-full object-cover"
+           onerror="this.style.display='none'; this.parentElement.querySelector('.avatar-fallback').style.display='flex';" />
+      <span class="avatar-fallback text-xs font-semibold text-[#F3D9AD]">${escapeHtml(initials)}</span>
+    </div>
+  `;
+}
+
+// Credential badge: real photo with Lucide icon fallback if image fails to load
+function renderCredentialBadge(c) {
+  return `
+    <div class="relative w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 shrink-0 overflow-hidden flex items-center justify-center">
+      <img src="${c.image}" alt="${escapeHtml(c.icon)}" class="w-full h-full object-cover"
+           onerror="this.style.display='none'; this.parentElement.querySelector('[data-lucide]').style.display='flex';" />
+      <i data-lucide="${c.icon}" class="w-4 h-4 text-[#D8A96B]"></i>
+    </div>
+  `;
+}
+
 export function renderReviewsSection({ state, refreshIcons }) {
   const isEs = state.lang === 'es';
   const credEl = document.getElementById('reviews-credentials');
@@ -17,9 +54,7 @@ export function renderReviewsSection({ state, refreshIcons }) {
     const copy = isEs ? c.es : c.en;
     return `
       <div class="bg-[#241B15] border border-[#D8A96B]/20 rounded-2xl p-5 flex items-start gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 text-[#D8A96B] flex items-center justify-center shrink-0">
-          <i data-lucide="${c.icon}" class="w-4 h-4"></i>
-        </div>
+        ${renderCredentialBadge(c)}
         <div>
           <div class="text-sm font-semibold text-[#FAF3E8]">${copy.title}</div>
           <div class="text-xs text-[#BFA992] mt-0.5 leading-snug">${copy.sub}</div>
@@ -64,8 +99,12 @@ export function renderReviewsSection({ state, refreshIcons }) {
         <blockquote class="font-luxury text-2xl sm:text-3xl text-[#FAF3E8] italic leading-relaxed">
           “${fCopy.quote}”
         </blockquote>
-        <div class="text-sm text-[#DDD0BE]">
-          — <strong class="text-[#FAF3E8]">${featured.author}</strong> · <span class="text-[#BFA992]">${isEs ? 'Cliente Verificada de Google' : 'Verified Google Client'}</span>
+        <div class="flex items-center gap-3 text-sm text-[#DDD0BE]">
+          ${renderAuthorAvatar(featured)}
+          <div>
+            — <strong class="text-[#FAF3E8] font-medium">${escapeHtml(featured.author)}</strong>
+            <span class="text-[#BFA992]">${isEs ? 'Cliente Verificada de Google' : 'Verified Google Client'}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -86,7 +125,10 @@ export function renderReviewsSection({ state, refreshIcons }) {
             <p class="text-sm text-[#DDD0BE] leading-relaxed">“${copy.quote}”</p>
           </div>
           <div class="pt-3 border-t border-[#D8A96B]/15 flex items-center justify-between text-xs text-[#BFA992]">
-            <strong class="text-[#FAF3E8] font-medium">${r.author}</strong>
+            <div class="flex items-center gap-2">
+              ${renderAuthorAvatar(r)}
+              <strong class="text-[#FAF3E8] font-medium">${escapeHtml(r.author)}</strong>
+            </div>
             <span>${copy.date}</span>
           </div>
         </article>
