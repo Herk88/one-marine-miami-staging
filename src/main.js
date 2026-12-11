@@ -33,7 +33,7 @@ const state = {
   priceFilter: 'all',
   lengthFilter: 'all',
   fleetSort: 'featured',
-  fleetView: 'carousel',
+  fleetView: 'grid',
   fleetExpanded: false,
   addonCategory: 'all',
   activeMgmtId: 'financial',
@@ -68,7 +68,11 @@ function showToast(msg) {
 
 window.addEventListener('DOMContentLoaded', () => {
   initThemeSwitcher();
-  const gallery = createGalleryModal({ refreshIcons });
+  const gallery = createGalleryModal({
+    refreshIcons,
+    onBookVessel: (id) => handleBookVessel(id),
+    getLang: () => state.lang,
+  });
 
   const syncBuilders = () => {
     rerenderCart();
@@ -121,9 +125,9 @@ window.addEventListener('DOMContentLoaded', () => {
       state,
       onInspect3D: handleInspect3D,
       onBookVessel: handleBookVessel,
-      onOpenGallery: (title, subtitle, photos) => {
+      onOpenGallery: (title, subtitle, photos, vessel) => {
         trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: title, language: state.lang });
-        gallery.open(title, subtitle, photos);
+        gallery.open(title, subtitle, photos, 0, vessel || null);
       },
       refreshIcons,
     });
@@ -168,9 +172,19 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshIcons,
     });
 
+  function promptPickYachtFirst() {
+    showToast(
+      state.lang === 'es'
+        ? 'Primero elige tu yate y luego agrega extras.'
+        : 'Pick your yacht first, then add extras.'
+    );
+    document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   function handleToggleAddon(addonId) {
     const addon = ADDONS.find((a) => a.id === addonId);
     if (!addon) return;
+    if (!state.cartTouched) return promptPickYachtFirst();
     const idx = state.cart.addonIds.indexOf(addonId);
     const vessel = FLEET.find((f) => f.id === state.cart.vesselId);
     const isIncluded = vessel?.includedAddonIds?.includes(addonId);
@@ -200,6 +214,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function handleAddCatering(platterId, sizeId) {
     const platter = CATERING_PLATTERS.find((p) => p.id === platterId);
     if (!platter) return;
+    if (!state.cartTouched) return promptPickYachtFirst();
     state.cartTouched = true;
     const existing = state.cart.cateringItems.find((c) => c.id === platterId && c.sizeId === sizeId);
     if (existing) {
@@ -239,6 +254,9 @@ window.addEventListener('DOMContentLoaded', () => {
   function applyLanguage(lang) {
     state.lang = lang;
     document.documentElement.lang = lang;
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState(null, '', url);
     const dict = I18N[lang];
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
@@ -290,6 +308,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const marina = document.getElementById('qf-marina')?.value || 'all';
     const guests = Number(document.getElementById('qf-guests')?.value || 8);
     const price = document.getElementById('qf-price')?.value || 'all';
+    const finderDate = document.getElementById('qf-date')?.value || '';
+    if (finderDate) {
+      state.cart.date = finderDate;
+      if (state.cart.duration === 'multiDay' && (!state.cart.endDate || state.cart.endDate <= state.cart.date)) {
+        state.cart.endDate = getDefaultMultiDayEnd(state.cart.date);
+      }
+    }
 
     state.marinaFilter = marina;
     state.priceFilter = price;
@@ -323,6 +348,9 @@ window.addEventListener('DOMContentLoaded', () => {
   const expMenu = document.getElementById('nav-exp-menu');
   const setExpMenuOpen = (open) => {
     if (!expTrigger || !expMenu) return;
+    if (open) {
+      document.querySelectorAll('[data-theme-panel]').forEach((p) => p.classList.add('hidden'));
+    }
     expMenu.classList.toggle('hidden', !open);
     expTrigger.setAttribute('aria-expanded', String(open));
   };
@@ -713,7 +741,7 @@ window.addEventListener('DOMContentLoaded', () => {
       state.fleetExpanded = !state.fleetExpanded;
       // "Show all" reveals every yacht in a grid — never a sideways
       // carousel claiming "9 of 9" (audit 2026-12-11).
-      state.fleetView = state.fleetExpanded ? 'grid' : 'carousel';
+      state.fleetView = 'grid';
       rerenderFleet();
     }
     if (e.target?.closest?.('.fleet-reset-filters-btn')) {
@@ -722,7 +750,7 @@ window.addEventListener('DOMContentLoaded', () => {
       state.lengthFilter = 'all';
       state.fleetSort = 'featured';
       state.fleetExpanded = false;
-      state.fleetView = 'carousel';
+      state.fleetView = 'grid';
       const sortSel = document.getElementById('fleet-sort');
       if (sortSel) sortSel.value = 'featured';
       updateFleetFilterPills(state);

@@ -7,7 +7,7 @@ import { gateImages } from '../lib/lazyImages.js';
 // rest render on tap. Decoding all 9 full-size fleet photos at load — on top
 // of tiles, add-ons, reviews, marinas and the hero video — blows the iOS
 // decoded-image memory budget and paints black voids on iPhone.
-const FLEET_INITIAL_COUNT = 3;
+const FLEET_INITIAL_COUNT = 4;
 
 export function renderFleetSection({
   state,
@@ -31,8 +31,8 @@ export function renderFleetSection({
 
   const isCarousel = (state.fleetView || 'carousel') === 'carousel';
   grid.className = isCarousel
-    ? 'luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4'
-    : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+    ? 'luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-5 pb-4'
+    : 'grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5';
 
   const arrowsEl = document.getElementById('fleet-arrows');
   if (arrowsEl) {
@@ -91,8 +91,8 @@ export function renderFleetSection({
   visible.forEach((v) => {
     const card = document.createElement('article');
     card.className = `${
-      isCarousel ? 'w-[86vw] sm:w-[400px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start' : ''
-    } min-h-[440px] sm:min-h-[480px] relative rounded-[1.75rem] overflow-hidden shadow-xl shadow-black/10 group bg-[#140F0C] flex flex-col justify-between`;
+      isCarousel ? 'w-[calc((100%-0.75rem)/2)] sm:w-[320px] lg:w-[calc((100%-3.75rem)/4)] shrink-0 snap-start' : ''
+    } min-h-[320px] sm:min-h-[400px] relative rounded-3xl overflow-hidden shadow-xl shadow-black/10 group bg-[#140F0C] flex flex-col justify-between`;
 
     const hi = isEs ? v.highlightEs : v.highlight;
 
@@ -100,23 +100,23 @@ export function renderFleetSection({
       <img data-src="${v.img}" loading="lazy" decoding="async" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 cursor-pointer open-gallery-trigger" data-gallery="${v.id}" />
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
 
-      <div class="relative z-10 p-5 flex items-center justify-between">
+      <div class="relative z-10 p-3 sm:p-5 flex items-center justify-between gap-2">
         ${v.id === '105ft-dominator-senay' ? `<span class="px-3 py-1.5 rounded-full bg-[#D8A96B] text-[#140F0C] text-[10px] uppercase tracking-[0.14em] font-bold">${isEs ? 'Destacado' : 'Featured'}</span>` : '<span></span>'}
-        <button type="button" data-gallery="${v.id}" class="open-gallery-btn px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-md text-[10px] uppercase tracking-[0.14em] text-[#FAF3E8]/90 hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
+        <button type="button" data-gallery="${v.id}" class="open-gallery-btn px-2.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-[#FAF3E8]/90 hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5 shrink-0">
           <i data-lucide="camera" class="w-3 h-3 text-[#D8A96B]"></i>
           <span>${v.photos.length} ${photosLabel}</span>
         </button>
       </div>
 
-      <div class="relative z-10 p-6 sm:p-7 mt-auto">
-        <h3 class="font-luxury text-4xl sm:text-[2.75rem] font-normal text-[#FAF3E8] leading-none">${v.name}</h3>
-        <p class="text-[11px] uppercase tracking-[0.18em] text-white/75 mt-2.5">${v.length} FT · ${guestsVal} · ${v.marina}</p>
-        <div class="flex items-end justify-between gap-3 mt-6">
+      <div class="relative z-10 p-3.5 sm:p-6 mt-auto">
+        <h3 class="font-luxury text-[22px] sm:text-4xl font-normal text-[#FAF3E8] leading-[1.05]">${v.name}</h3>
+        <p class="text-[9px] sm:text-[11px] uppercase tracking-[0.14em] text-white/75 mt-2">${v.length} FT · ${guestsVal} · ${v.marina}</p>
+        <div class="flex items-end justify-between gap-2 mt-4">
           <div>
             <div class="text-[9px] uppercase tracking-[0.2em] text-white/55">${fromLabel}</div>
-            <div class="font-luxury text-3xl font-medium text-[#F3D9AD] leading-tight">$${v.price.toLocaleString()}</div>
+            <div class="font-luxury text-xl sm:text-3xl font-medium text-[#F3D9AD] leading-tight">$${v.price.toLocaleString()}</div>
           </div>
-          <button type="button" data-book="${v.id}" class="book-vessel-btn min-h-[44px] px-5 rounded-full text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-1.5 shadow-lg">
+          <button type="button" data-book="${v.id}" class="book-vessel-btn min-h-[44px] px-3 sm:px-5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.1em] font-semibold bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-1.5 shadow-lg shrink-0">
             <span>${t.btn_customize}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
@@ -130,7 +130,7 @@ export function renderFleetSection({
   grid.querySelectorAll('.open-gallery-trigger, .open-gallery-btn').forEach((el) => {
     el.addEventListener('click', () => {
       const v = FLEET.find((f) => f.id === el.dataset.gallery);
-      if (v) onOpenGallery(v.name, `${v.marina} · ${v.length} ft · ${v.photos.length} ${isEs ? 'Fotos' : 'Photos'}`, v.photos);
+      if (v) onOpenGallery(v.name, `${v.marina} · ${v.length} ft · ${v.photos.length} ${isEs ? 'Fotos' : 'Photos'}`, v.photos, v);
     });
   });
 

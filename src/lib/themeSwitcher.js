@@ -133,6 +133,10 @@ export function initThemeSwitcher() {
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
       const open = panel.classList.toggle('hidden') === false;
+      if (open) {
+        document.getElementById('nav-exp-menu')?.classList.add('hidden');
+        document.getElementById('lp-mob-menu')?.classList.add('hidden');
+      }
       toggle.setAttribute('aria-expanded', String(open));
     });
     panel.addEventListener('click', (e) => e.stopPropagation());

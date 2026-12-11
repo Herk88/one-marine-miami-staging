@@ -1,7 +1,7 @@
 import { gateImages } from '../lib/lazyImages.js';
 import { setPalettePillHidden } from '../lib/themeSwitcher.js';
 
-export function createGalleryModal({ refreshIcons }) {
+export function createGalleryModal({ refreshIcons, onBookVessel, getLang }) {
   const modal = document.getElementById('gallery-modal');
   const titleEl = document.getElementById('gallery-title');
   const subEl = document.getElementById('gallery-subtitle');
@@ -15,6 +15,7 @@ export function createGalleryModal({ refreshIcons }) {
   let currentPhotos = [];
   let currentTitle = '';
   let currentIndex = 0;
+  let currentVessel = null;
 
   function renderFrame() {
     if (!currentPhotos.length) return;
@@ -34,7 +35,7 @@ export function createGalleryModal({ refreshIcons }) {
     });
   }
 
-  function open(title, subtitle, photos, startIndex = 0) {
+  function open(title, subtitle, photos, startIndex = 0, vessel = null) {
     if (!photos || !photos.length) return;
     currentTitle = title;
     currentPhotos = photos;
@@ -42,6 +43,20 @@ export function createGalleryModal({ refreshIcons }) {
 
     titleEl.textContent = title;
     subEl.textContent = subtitle || 'Photo Gallery';
+    currentVessel = vessel;
+    const isEs = getLang && getLang() === 'es';
+    const specsEl = document.getElementById('gallery-specs');
+    const bookBtn = document.getElementById('gallery-book-btn');
+    if (specsEl) {
+      specsEl.classList.toggle('hidden', !vessel);
+      if (vessel) {
+        specsEl.textContent = `${vessel.length} FT · ${isEs ? `Hasta ${vessel.guests} invitados` : `Up to ${vessel.guests} guests`} · ${vessel.marina} · ${isEs ? 'Desde' : 'From'} $${vessel.price.toLocaleString()} (4h)`;
+      }
+    }
+    if (bookBtn) {
+      bookBtn.classList.toggle('hidden', !vessel);
+      bookBtn.textContent = isEs ? 'Reservar / Personalizar Este Yate' : 'Book / Customize This Yacht';
+    }
 
     thumbsEl.innerHTML = currentPhotos
       .map(
@@ -84,6 +99,12 @@ export function createGalleryModal({ refreshIcons }) {
     renderFrame();
   }
 
+  document.getElementById('gallery-book-btn')?.addEventListener('click', () => {
+    if (!currentVessel || !onBookVessel) return;
+    const id = currentVessel.id;
+    close();
+    onBookVessel(id);
+  });
   closeBtn.addEventListener('click', close);
   nextBtn.addEventListener('click', next);
   prevBtn.addEventListener('click', prev);

@@ -189,7 +189,7 @@ export function renderCharterBuilder({
     } else if (a.effectivePrice !== null) {
       statusLine = `<span class="text-[#DDD0BE]">$${a.effectivePrice.toLocaleString()}</span>`;
     } else {
-      statusLine = `<span class="text-[#F3D9AD]">${isEs ? 'Cotización personalizada' : 'Custom Quote'}</span>`;
+      statusLine = `<span class="text-[#F3D9AD]">${isEs ? 'Precio a consultar — confirmado antes de reservar' : 'Price on request — confirmed before booking'}</span>`;
     }
 
     rows.push(`
@@ -355,6 +355,19 @@ export function renderCharterBuilder({
   } else {
     incEl.classList.add('hidden');
   }
+
+  // Multi-Day per-day breakdown (base = fullDay rate × days).
+  const multiNote = started && quote.durationKey === 'multiDay'
+    ? (isEs
+        ? `${quote.multiDayCount} días × $${v.rates.fullDay.toLocaleString()}/día = $${quote.baseCost.toLocaleString()}`
+        : `${quote.multiDayCount} days × $${v.rates.fullDay.toLocaleString()}/day = $${quote.baseCost.toLocaleString()}`)
+    : '';
+  ['s1-multiday-note', 'sum-multiday-note'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = multiNote;
+    el.classList.toggle('hidden', !multiNote);
+  });
 
   const quoteEl = document.getElementById('sum-quote-note');
   if (quote.quoteItems.length > 0) {

@@ -58,6 +58,12 @@ function renderLandingPage() {
           </nav>
 
           <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap">
+            <a href="tel:6454005499" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-[#FAF3E8] hover:text-[#F3D9AD] transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-[#D8A96B]"></i>645-400-5499
+            </a>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#D8A96B]/30 bg-[#241B15]/80 text-emerald-400 hover:border-emerald-400 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
             <button id="lp-lang-toggle" type="button" class="px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[#D8A96B]/30 bg-[#241B15]/80 hover:bg-[#2C211A] text-[#FAF3E8] transition-colors">
               ${isEs ? '<span class="text-[#BFA992]">EN</span> <span class="text-white/30">|</span> ES' : 'EN <span class="text-white/30">|</span> <span class="text-[#BFA992]">ES</span>'}
             </button>
@@ -80,6 +86,10 @@ function renderLandingPage() {
             const lbl = isEs ? p.es.navLabel : p.en.navLabel;
             return `<a href="${p.href}?lang=${lang}" class="block px-3 py-2 rounded-lg ${key === page.slug ? 'bg-[#241B15] text-[#F3D9AD] font-semibold' : 'text-[#FAF3E8] hover:bg-[#241B15]'}">${lbl}</a>`;
           }).join('')}
+          <div class="flex items-center gap-4 px-3 py-2.5 border-t border-white/10 text-sm">
+            <a href="tel:6454005499" class="text-white font-semibold">645-400-5499</a>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-semibold">WhatsApp</a>
+          </div>
         </div>
       </header>
 
@@ -294,6 +304,7 @@ function renderLandingPage() {
               <div class="text-[11px] uppercase tracking-[0.24em] text-[#9A7434] font-semibold">${isEs ? 'Cotización Personalizada' : 'Concierge Request'}</div>
               <h3 class="font-luxury text-3xl sm:text-4xl text-[#140F0C] mt-1">${copy.ctaPrimary}</h3>
               <p class="text-xs text-[#140F0C]/60 mt-1.5">${isEs ? 'Confirmación directa en 24 horas por Julio & el equipo One Marine Miami.' : 'Direct confirmation within 24 hours from Julio & the One Marine team.'}</p>
+              ${page.slug === 'corporate-events' ? `<p class="text-xs font-semibold text-[#9A7434] mt-2">${isEs ? 'Grupos de más de 13: pregunta por chárters multi-yate.' : 'Groups over 13: ask about multi-yacht charters.'}</p>` : ''}
 
               <form id="lp-form" class="mt-5 space-y-3.5">
                 <input type="hidden" name="occasion" value="${copy.navLabel}" />
@@ -322,7 +333,7 @@ function renderLandingPage() {
                     : `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input type="email" name="email" required placeholder="${isEs ? 'Correo Electrónico' : 'Email Address'}" class="${inputCls}" />
-                  <input type="date" name="preferredDate" class="${inputCls}" />
+                  <input type="date" name="preferredDate" required aria-label="${isEs ? 'Fecha preferida' : 'Preferred date'}" class="${inputCls}" />
                 </div>
                 <select name="vesselInterest" class="w-full ${inputCls}">
                   ${vesselDefaultNotSure ? `<option value="Not sure yet" selected>${isEs ? 'Aún no estoy seguro' : 'Not sure yet'}</option>` : ''}
@@ -374,6 +385,9 @@ function renderLandingPage() {
 
     document.getElementById('lp-lang-toggle')?.addEventListener('click', () => {
       lang = lang === 'en' ? 'es' : 'en';
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState(null, '', url);
       render();
     });
 

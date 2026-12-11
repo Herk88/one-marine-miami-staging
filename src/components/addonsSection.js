@@ -107,8 +107,8 @@ export function renderAddonsSection({
         ? 'Música & Concierge'
         : 'Concierge';
 
-    let priceLine = `<span class="font-luxury text-lg font-medium text-[#9A7434]">${isEs ? 'Cotizar' : 'Custom Quote'}</span>`;
-    if (eff.included) {
+    let priceLine = `<span class="font-luxury text-lg font-medium text-[#9A7434]">${isEs ? 'Precio a consultar' : 'Price on request'}</span><span class="block text-[11px] text-[#140F0C]/55">${isEs ? 'Confirmado antes de reservar' : 'Confirmed before booking'}</span>`;
+    if (eff.included && state.cartTouched) {
       priceLine = `<span class="text-xs font-semibold text-emerald-400">${
         isEs ? `Incluido en ${vessel.name}` : `Included on ${vessel.name}`
       }</span>`;

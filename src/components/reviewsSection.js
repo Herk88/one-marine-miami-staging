@@ -111,7 +111,7 @@ export function renderReviewsSection({ state, refreshIcons }) {
     return `
       <article class="group bg-white border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D8A96B]/50 transition-colors">
         <div>
-          <div class="relative h-32 sm:h-36 overflow-hidden bg-[#FAF6EE]">
+          <div class="relative h-56 sm:h-64 overflow-hidden bg-[#FAF6EE]">
             <img data-src="${escapeHtml(heroSrc(h.img || '/media/hero/hero-poster.jpg'))}" loading="lazy" decoding="async" alt="${escapeHtml(copy.occasion)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div class="occasion-photo-fade"></div>
             <span class="occasion-icon-chip absolute top-3 left-3 w-9 h-9 rounded-lg flex items-center justify-center">

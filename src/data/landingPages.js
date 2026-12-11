@@ -281,7 +281,7 @@ export const LANDING_PAGES = {
     href: './proposals.html',
     heroImg: '/media/hero/proposals.jpg',
     fleetIds: ['50ft-sea-ray', '65ft-azimut-lchaim', '80ft-azimut'],
-    addonIds: ['decor', 'photo-video', 'sax', 'floating-pool'],
+    addonIds: ['decor', 'photo-video', 'sax', 'transport'],
     showManagementTiers: false,
     en: {
       navLabel: 'Proposals',
