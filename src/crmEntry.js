@@ -212,7 +212,7 @@ function initCrmDashboard() {
               <div class="flex flex-wrap items-center gap-2">
                 <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F0EEE9] border border-[#E5E0D8] text-xs text-[#1C1917] cursor-pointer">
                   <input id="crm-toggle-test" type="checkbox" ${includeTest ? 'checked' : ''} class="accent-[#B5894C]" />
-                  <span>Show [TEST] Scenarios (3)</span>
+                  <span>Show [TEST] Scenarios (${data.leads.filter((l) => l.isTest).length})</span>
                 </label>
 
                 <select id="crm-status-filter" class="bg-[#F0EEE9] border border-[#E5E0D8] rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1C1917]">
@@ -251,7 +251,7 @@ function initCrmDashboard() {
                                     ${l.isTest ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold">TEST</span>' : ''}
                                     <span>${escapeHtml(l.name || 'Unnamed Lead')}</span>
                                   </div>
-                                  <div class="text-[11px] text-[#6E6259] mt-0.5">${escapeHtml(l.phone || '-')} · ${escapeHtml(l.email || '-')}</div>
+                                  <div class="text-[11px] text-[#6E6259] mt-0.5">${escapeHtml(l.phone && l.phone !== '#ERROR!' ? l.phone : '-')} · ${escapeHtml(l.email || '-')}</div>
                                   ${l.notes ? `<div class="text-[11px] text-[#8C6239] mt-1 max-w-[260px]">${escapeHtml(l.notes)}</div>` : ''}
                                 </td>
                                 <td class="py-4 pr-4 align-top">

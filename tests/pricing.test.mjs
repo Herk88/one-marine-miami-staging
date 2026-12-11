@@ -10,6 +10,7 @@ import {
   REVIEW_STATS,
   CREDENTIALS,
   REVIEWS,
+  OCCASION_HIGHLIGHTS,
   buildGuestReviewUrl,
   buildReviewRequestMessage,
 } from '../src/data/reviews.js';
@@ -17,6 +18,7 @@ import {
   PIPELINE_STATUSES,
   DEFAULT_TEST_SCENARIOS,
   normalizeCrmEndpoint,
+  sanitizeForSheetCell,
   buildLeadPayload,
   buildEventPayload,
   buildFeedbackPayload,
@@ -281,8 +283,14 @@ test('10. All 6 occasion landing pages have bilingual EN/ES copy, valid fleet/ad
 test('11. Reviews section data, post-charter link builder & HTML tools are valid', () => {
   assert.equal(REVIEW_STATS.rating, '5.0');
   assert.equal(CREDENTIALS.length, 4);
+  assert.ok(REVIEWS.length >= 1);
+  assert.ok(REVIEWS.every((r) => r.verifiedGoogle === true), 'Only verified Google reviews allowed');
   const featured = REVIEWS.find((r) => r.featured);
   assert.ok(featured && featured.author === 'Natalia Guzman', 'Featured Natalia Guzman review missing');
+  assert.equal(OCCASION_HIGHLIGHTS.length, 4);
+  for (const h of OCCASION_HIGHLIGHTS) {
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, h.href)), `Missing highlight target: ${h.href}`);
+  }
 
   const url = buildGuestReviewUrl({
     origin: 'https://herk88.github.io',
@@ -315,6 +323,9 @@ test('12. CRM client helpers, 3 [TEST] scenarios & Apps Script files are valid',
 
   assert.equal(normalizeCrmEndpoint(' https://script.google.com/macros/s/ABC/exec '), 'https://script.google.com/macros/s/ABC/exec');
   assert.equal(normalizeCrmEndpoint('http://insecure.example.com'), '');
+  assert.equal(sanitizeForSheetCell('+1 305 555 0199'), "'+1 305 555 0199");
+  assert.equal(sanitizeForSheetCell('=SUM(A1)'), "'=SUM(A1)");
+  assert.equal(sanitizeForSheetCell('305-555-0199'), '305-555-0199');
 
   const lead = buildLeadPayload({
     formName: 'charter-request',

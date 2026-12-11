@@ -171,7 +171,7 @@ function renderLandingPage() {
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#140F0C]/80 border border-[#D8A96B]/30 text-[10px] uppercase tracking-wider text-[#F3D9AD]">${v.marina}</span>
                       </div>
                       <div class="p-6 space-y-2">
-                        <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] font-semibold">${v.length}FT · ${v.capacity} ${isEs ? 'Invitados USCG' : 'USCG Guests'}</div>
+                        <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] font-semibold">${v.length}FT · ${v.guests || 13} ${isEs ? 'Invitados USCG' : 'USCG Guests'}</div>
                         <h3 class="font-luxury text-3xl text-[#FAF3E8]">${v.name}</h3>
                         <p class="text-xs text-[#DDD0BE] leading-relaxed">${isEs ? v.highlightEs || v.highlight : v.highlight}</p>
                         <div class="pt-3 grid grid-cols-3 gap-2 border-t border-[#D8A96B]/15 text-xs">
@@ -236,14 +236,14 @@ function renderLandingPage() {
                       (a) => `
                       <div class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div class="relative h-44 overflow-hidden">
-                          <img src="${a.img}" alt="${a.name}" class="w-full h-full object-cover" loading="lazy" />
+                          <img src="${a.img}" alt="${isEs ? a.nameEs || a.name : a.name}" class="w-full h-full object-cover" loading="lazy" />
                           <div class="absolute inset-0 bg-gradient-to-t from-[#1C1510] via-transparent to-transparent"></div>
-                          <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#140F0C]/85 border border-[#D8A96B]/30 text-[11px] font-semibold text-[#F3D9AD]">$${a.price}</span>
+                          <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#140F0C]/85 border border-[#D8A96B]/30 text-[11px] font-semibold text-[#F3D9AD]">${a.price != null ? `$${Number(a.price).toLocaleString()}` : isEs ? 'Cotización' : 'Custom Quote'}</span>
                         </div>
                         <div class="p-4 space-y-1.5">
                           <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B]">${a.category}</div>
-                          <h3 class="text-sm font-semibold text-[#FAF3E8]">${a.name}</h3>
-                          <p class="text-xs text-[#BFA992] leading-snug">${a.desc || ''}</p>
+                          <h3 class="text-sm font-semibold text-[#FAF3E8]">${isEs ? a.nameEs || a.name : a.name}</h3>
+                          <p class="text-xs text-[#BFA992] leading-snug">${isEs ? a.descEs || a.desc || '' : a.desc || ''}</p>
                         </div>
                       </div>`
                     )

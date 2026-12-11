@@ -10,25 +10,21 @@ export const REVIEW_STATS = {
 export const CREDENTIALS = [
   {
     icon: 'star',
-    image: '/media/reviews/cred-google-rating.jpg',
     en: { title: '5.0 ★ Google Rating', sub: '24 Verified Client Reviews' },
     es: { title: '5.0 ★ en Google', sub: '24 Reseñas Verificadas' },
   },
   {
     icon: 'shield-check',
-    image: '/media/reviews/cred-uscg-captain.jpg',
     en: { title: 'USCG Licensed Captains', sub: 'Commercially Insured 13-Guest Fleet' },
     es: { title: 'Capitanes Licencia USCG', sub: 'Flota Comercial Asegurada · Máx. 13 Invitados' },
   },
   {
     icon: 'anchor',
-    image: '/media/reviews/cred-3-marinas.jpg',
     en: { title: '3 Prime Miami Marinas', sub: 'Miami Beach · Regal · Sea Isle' },
     es: { title: '3 Marinas en Miami', sub: 'Miami Beach · Regal · Sea Isle' },
   },
   {
     icon: 'clock',
-    image: '/media/reviews/cred-247-concierge.jpg',
     en: { title: '24/7 Bilingual Concierge', sub: 'Direct WhatsApp & Crew Coordination' },
     es: { title: 'Concierge Bilingüe 24/7', sub: 'Coordinación Directa por WhatsApp' },
   },
@@ -38,7 +34,6 @@ export const REVIEWS = [
   {
     id: 'rev-natalia',
     author: 'Natalia Guzman',
-    image: '/media/reviews/author-natalia.jpg',
     verifiedGoogle: true,
     featured: true,
     rating: 5,
@@ -56,88 +51,87 @@ export const REVIEWS = [
         'Alquilamos un barco con Julio este pasado fin de semana y tuvimos una experiencia fantástica de principio a fin. Su comunicación fue excelente durante todo el proceso, el yate estaba impecable y la tripulación nos hizo sentir como en casa en Biscayne Bay.',
     },
   },
+];
+
+export const OCCASION_HIGHLIGHTS = [
   {
-    id: 'rev-birthday',
-    author: 'Daniela & Sofía M.',
-    image: '/media/reviews/author-daniela-sofia.jpg',
-    verifiedGoogle: false,
-    featured: false,
-    rating: 5,
+    id: 'occ-birthdays',
+    icon: 'cake',
+    href: 'birthdays.html',
     vessel: '65FT Azimut Lchaim',
     en: {
-      occasion: 'Milestone Birthday Charter',
-      date: 'Miami Beach Marina · 6h Sunset Cruise',
-      quote:
-        'Booked the 65FT Azimut Lchaim for a 30th birthday with 12 guests and the floating pool. Boarding at Miami Beach Marina took 5 minutes and cruising past Star Island at sunset felt unforgettable.',
+      occasion: 'Birthday Charters',
+      meta: 'Miami Beach Marina · 4h–8h',
+      summary:
+        'Milestone celebrations with USCG licensed crew, bluetooth sound, coolers with ice, and optional floating pool or DJ upgrades.',
+      cta: 'Explore Package',
     },
     es: {
-      occasion: 'Chárter de Cumpleaños',
-      date: 'Miami Beach Marina · Crucero 6h al Atardecer',
-      quote:
-        'Reservamos el 65FT Azimut Lchaim para un cumpleaños de 30 años con 12 invitados y la piscina flotante. Embarcamos en 5 minutos en Miami Beach Marina y ver el atardecer frente a Star Island fue inolvidable.',
+      occasion: 'Chárters de Cumpleaños',
+      meta: 'Miami Beach Marina · 4h–8h',
+      summary:
+        'Celebraciones privadas con tripulación USCG, sonido Bluetooth, hieleras con hielo y opción de piscina flotante o DJ.',
+      cta: 'Ver Paquete',
     },
   },
   {
-    id: 'rev-bachelorette',
-    author: 'Camila R.',
-    image: '/media/reviews/author-camila.jpg',
-    verifiedGoogle: false,
-    featured: false,
-    rating: 5,
+    id: 'occ-bachelorettes',
+    icon: 'sparkles',
+    href: 'bachelorettes.html',
     vessel: '60FT Azimut Freedom',
     en: {
-      occasion: 'Bachelorette Celebration',
-      date: 'Regal Marina · Nixon Sandbar & Bay',
-      quote:
-        'Our bride squad brought custom decor and Seabobs onto the 60FT Freedom. The captain kept our champagne glasses full, guided us to the clearest sandbar spot, and helped us capture every group reel.',
+      occasion: 'Bachelorette Celebrations',
+      meta: 'Regal Marina · Up to 13 Guests',
+      summary:
+        'Custom yacht days to Biscayne Bay sandbars with Seabobs, paddleboards, gourmet platters, and photo-ready flybridge lounges.',
+      cta: 'Explore Package',
     },
     es: {
-      occasion: 'Despedida de Soltera',
-      date: 'Regal Marina · Nixon Sandbar',
-      quote:
-        'Llevamos decoración personalizada y Seabobs en el 60FT Freedom. El capitán cuidó cada detalle, nos llevó al mejor banco de arena cristalina y ayudó a capturar todos los videos del grupo.',
+      occasion: 'Despedidas de Soltera',
+      meta: 'Regal Marina · Hasta 13 Invitados',
+      summary:
+        'Días en yate por los bancos de arena de Biscayne Bay con Seabobs, paddleboards, bandejas gourmet y flybridge panorámico.',
+      cta: 'Ver Paquete',
     },
   },
   {
-    id: 'rev-sandbar',
-    author: 'Marcus & Elena T.',
-    image: '/media/reviews/author-marcus-elena.jpg',
-    verifiedGoogle: false,
-    featured: false,
-    rating: 5,
+    id: 'occ-sandbar',
+    icon: 'sun',
+    href: 'sandbar-trips.html',
     vessel: '53FT Azimut El Faraon',
     en: {
-      occasion: 'Sunday Sandbar Escape',
-      date: 'Miami Beach Marina · 4h Haulover Trip',
-      quote:
-        'Super clean Azimut, punctual captain, and effortless WhatsApp updates before arrival. Having cold coolers, paddleboards, and crystal-clear water within 20 minutes of leaving the dock made the entire Sunday seamless.',
+      occasion: 'Sandbar Trips',
+      meta: 'Miami Beach Marina · Haulover & Nixon',
+      summary:
+        'Direct cruising to Miami’s clearest turquoise anchorages within 20 minutes of the dock, with floating island and water toy packages.',
+      cta: 'Explore Package',
     },
     es: {
-      occasion: 'Escapada al Sandbar',
-      date: 'Miami Beach Marina · Travesía 4h',
-      quote:
-        'El Azimut impecable, capitán puntual y comunicación al instante por WhatsApp antes de llegar. Tener hieleras listas, paddleboards y agua turquesa a 20 minutos del muelle fue perfecto.',
+      occasion: 'Excursiones al Sandbar',
+      meta: 'Miami Beach Marina · Haulover y Nixon',
+      summary:
+        'Navegación directa a las aguas turquesa de Miami a 20 minutos del muelle, con isla flotante y juguetes acuáticos.',
+      cta: 'Ver Paquete',
     },
   },
   {
-    id: 'rev-corporate',
-    author: 'Alejandro V.',
-    image: '/media/reviews/author-alejandro.jpg',
-    verifiedGoogle: false,
-    featured: false,
-    rating: 5,
+    id: 'occ-corporate',
+    icon: 'briefcase',
+    href: 'corporate-events.html',
     vessel: '105FT Dominator Senay',
     en: {
-      occasion: 'Executive Client Charter',
-      date: 'Miami Beach Marina · 8h Corporate Day',
-      quote:
-        'We hosted international partners aboard the 105FT Dominator Senay with catering platters and Sprinter port transfers. The crew handled hospitality like a five-star private club from dockside greeting to final drop-off.',
+      occasion: 'Corporate & VIP Charters',
+      meta: 'Miami Beach Marina · Flagship 105FT',
+      summary:
+        'Private executive hospitality aboard our 105FT flagship with complimentary Floating Pool, catering platters, and Sprinter transfers.',
+      cta: 'Explore Package',
     },
     es: {
-      occasion: 'Evento Corporativo VIP',
-      date: 'Miami Beach Marina · Jornada 8h',
-      quote:
-        'Recibimos a socios internacionales en el 105FT Dominator Senay con bandejas gourmet y traslado privado en Sprinter. La tripulación brindó un servicio de hotel cinco estrellas de principio a fin.',
+      occasion: 'Eventos Corporativos VIP',
+      meta: 'Miami Beach Marina · Insignia 105FT',
+      summary:
+        'Hospitalidad ejecutiva a bordo de nuestro yate insignia de 105 pies con Piscina Flotante incluida, catering y traslado privado.',
+      cta: 'Ver Paquete',
     },
   },
 ];

@@ -1,4 +1,4 @@
-import { CREDENTIALS, REVIEWS, REVIEW_STATS, GOOGLE_REVIEW_URL } from '../data/reviews.js';
+import { CREDENTIALS, REVIEWS, OCCASION_HIGHLIGHTS, REVIEW_STATS, GOOGLE_REVIEW_URL } from '../data/reviews.js';
 
 function renderStars(count = 5) {
   return Array.from({ length: count })
@@ -14,9 +14,8 @@ function escapeHtml(val) {
     .replace(/"/g, '&quot;');
 }
 
-// Author avatar: real photo with icon/text fallback if image fails to load
-function renderAuthorAvatar(r) {
-  const initials = r.author
+function renderAuthorMonogram(author) {
+  const initials = String(author || 'OM')
     .split(' ')
     .map((w) => w[0])
     .filter(Boolean)
@@ -24,21 +23,16 @@ function renderAuthorAvatar(r) {
     .join('')
     .toUpperCase();
   return `
-    <div class="relative w-12 h-12 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/30 shrink-0 overflow-hidden flex items-center justify-center flex-shrink-0">
-      <img src="${r.image}" alt="${escapeHtml(r.author)}" class="w-full h-full object-cover"
-           onerror="this.style.display='none'; this.parentElement.querySelector('.avatar-fallback').style.display='flex';" />
-      <span class="avatar-fallback text-xs font-semibold text-[#F3D9AD]">${escapeHtml(initials)}</span>
+    <div class="w-11 h-11 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/35 shrink-0 flex items-center justify-center">
+      <span class="text-xs font-semibold text-[#F3D9AD]">${escapeHtml(initials)}</span>
     </div>
   `;
 }
 
-// Credential badge: real photo with Lucide icon fallback if image fails to load
-function renderCredentialBadge(c) {
+function renderCredentialBadge(icon) {
   return `
-    <div class="relative w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 shrink-0 overflow-hidden flex items-center justify-center">
-      <img src="${c.image}" alt="${escapeHtml(c.icon)}" class="w-full h-full object-cover"
-           onerror="this.style.display='none'; this.parentElement.querySelector('[data-lucide]').style.display='flex';" />
-      <i data-lucide="${c.icon}" class="w-4 h-4 text-[#D8A96B]"></i>
+    <div class="w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 shrink-0 flex items-center justify-center">
+      <i data-lucide="${escapeHtml(icon)}" class="w-4 h-4 text-[#D8A96B]"></i>
     </div>
   `;
 }
@@ -54,7 +48,7 @@ export function renderReviewsSection({ state, refreshIcons }) {
     const copy = isEs ? c.es : c.en;
     return `
       <div class="bg-[#241B15] border border-[#D8A96B]/20 rounded-2xl p-5 flex items-start gap-3.5">
-        ${renderCredentialBadge(c)}
+        ${renderCredentialBadge(c.icon)}
         <div>
           <div class="text-sm font-semibold text-[#FAF3E8]">${copy.title}</div>
           <div class="text-xs text-[#BFA992] mt-0.5 leading-snug">${copy.sub}</div>
@@ -100,9 +94,9 @@ export function renderReviewsSection({ state, refreshIcons }) {
           “${fCopy.quote}”
         </blockquote>
         <div class="flex items-center gap-3 text-sm text-[#DDD0BE]">
-          ${renderAuthorAvatar(featured)}
+          ${renderAuthorMonogram(featured.author)}
           <div>
-            — <strong class="text-[#FAF3E8] font-medium">${escapeHtml(featured.author)}</strong>
+            — <strong class="text-[#FAF3E8] font-medium">${escapeHtml(featured.author)}</strong> ·
             <span class="text-[#BFA992]">${isEs ? 'Cliente Verificada de Google' : 'Verified Google Client'}</span>
           </div>
         </div>
@@ -110,31 +104,30 @@ export function renderReviewsSection({ state, refreshIcons }) {
     </div>
   `;
 
-  const others = REVIEWS.filter((r) => !r.featured);
-  gridEl.innerHTML = others
-    .map((r) => {
-      const copy = isEs ? r.es : r.en;
-      return `
-        <article class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-[#D8A96B]/45 transition-colors">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1">${renderStars(r.rating)}</div>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#241B15] border border-[#D8A96B]/25 text-[#F3D9AD]">${r.vessel}</span>
-            </div>
-            <div class="text-[11px] uppercase tracking-[0.2em] text-[#D8A96B] font-semibold">${copy.occasion}</div>
-            <p class="text-sm text-[#DDD0BE] leading-relaxed">“${copy.quote}”</p>
+  gridEl.innerHTML = OCCASION_HIGHLIGHTS.map((h) => {
+    const copy = isEs ? h.es : h.en;
+    return `
+      <article class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-[#D8A96B]/45 transition-colors">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="w-8 h-8 rounded-lg bg-[#D8A96B]/15 border border-[#D8A96B]/30 flex items-center justify-center">
+              <i data-lucide="${escapeHtml(h.icon)}" class="w-4 h-4 text-[#D8A96B]"></i>
+            </span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#241B15] border border-[#D8A96B]/25 text-[#F3D9AD]">${escapeHtml(h.vessel)}</span>
           </div>
-          <div class="pt-3 border-t border-[#D8A96B]/15 flex items-center justify-between text-xs text-[#BFA992]">
-            <div class="flex items-center gap-2">
-              ${renderAuthorAvatar(r)}
-              <strong class="text-[#FAF3E8] font-medium">${escapeHtml(r.author)}</strong>
-            </div>
-            <span>${copy.date}</span>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+          <div class="text-[11px] uppercase tracking-[0.2em] text-[#D8A96B] font-semibold">${copy.occasion}</div>
+          <p class="text-sm text-[#DDD0BE] leading-relaxed">${copy.summary}</p>
+        </div>
+        <div class="pt-3 border-t border-[#D8A96B]/15 flex items-center justify-between gap-2 text-xs text-[#BFA992]">
+          <span>${copy.meta}</span>
+          <a href="./${escapeHtml(h.href)}?lang=${state.lang}" class="inline-flex items-center gap-1 text-[#F3D9AD] hover:text-white font-semibold transition-colors whitespace-nowrap">
+            <span>${copy.cta}</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
 
   refreshIcons();
 }

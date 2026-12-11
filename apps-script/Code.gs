@@ -64,6 +64,11 @@ function formatHeaderRow_(sheet, headers) {
   sheet.setFrozenRows(1);
 }
 
+function safeSheetText_(val) {
+  var s = String(val || '');
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
 function doPost(e) {
   try {
     var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -87,12 +92,12 @@ function doPost(e) {
         data.timestamp || new Date().toISOString(),
         Number(data.rating) || 0,
         data.status || 'Open',
-        data.guest || '',
+        safeSheetText_(data.guest),
         data.yacht || '',
         data.occasion || '',
         data.email || '',
-        data.phone || '',
-        data.message || '',
+        safeSheetText_(data.phone),
+        safeSheetText_(data.message),
         data.language || 'en'
       ]);
       if (Number(data.rating) <= 3 && ALERT_EMAIL) {
@@ -120,8 +125,8 @@ function doPost(e) {
         data.status || 'New Lead',
         data.sourcePage || '',
         data.occasion || '',
-        data.name || '',
-        data.phone || '',
+        safeSheetText_(data.name),
+        safeSheetText_(data.phone),
         data.email || '',
         data.vessel || '',
         data.marina || '',
@@ -132,7 +137,7 @@ function doPost(e) {
         data.addons || '',
         data.catering || '',
         Number(data.estimatedTotal) || 0,
-        data.notes || '',
+        safeSheetText_(data.notes),
         data.language || 'en'
       ]);
       if (ALERT_EMAIL) {

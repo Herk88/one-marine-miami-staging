@@ -106,6 +106,11 @@ export function normalizeCrmEndpoint(raw) {
   return '';
 }
 
+export function sanitizeForSheetCell(val) {
+  const str = String(val ?? '');
+  return /^[=+\-@]/.test(str) ? `'${str}` : str;
+}
+
 function parseAmount(raw) {
   if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
   const num = Number(String(raw ?? '').replace(/[^\d.-]/g, ''));
@@ -306,7 +311,18 @@ export function saveCrmEndpoint(url) {
 export async function sendToAppsScript(payload, { useBeacon = false } = {}) {
   const endpoint = getCrmEndpoint();
   if (!endpoint || typeof window === 'undefined') return false;
-  const serialized = JSON.stringify(payload);
+  const wirePayload =
+    payload && typeof payload === 'object'
+      ? {
+          ...payload,
+          ...(payload.phone !== undefined ? { phone: sanitizeForSheetCell(payload.phone) } : {}),
+          ...(payload.name !== undefined ? { name: sanitizeForSheetCell(payload.name) } : {}),
+          ...(payload.notes !== undefined ? { notes: sanitizeForSheetCell(payload.notes) } : {}),
+          ...(payload.message !== undefined ? { message: sanitizeForSheetCell(payload.message) } : {}),
+          ...(payload.guest !== undefined ? { guest: sanitizeForSheetCell(payload.guest) } : {}),
+        }
+      : payload;
+  const serialized = JSON.stringify(wirePayload);
   try {
     if (useBeacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
       const blob = new Blob([serialized], { type: 'text/plain;charset=utf-8' });
