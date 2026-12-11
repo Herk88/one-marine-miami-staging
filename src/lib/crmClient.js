@@ -1,4 +1,5 @@
-export const DEFAULT_CRM_ENDPOINT = '';
+export const DEFAULT_CRM_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbwgtQJP6qHy_kkJpXGqZCUs0fqSgF4kWj0hmrB8OyL5y1BItuYdBazZBUCPzuwEcgPZ/exec';
 
 export const PIPELINE_STATUSES = [
   'New Lead',

@@ -19,6 +19,28 @@ function escapeHtml(val) {
     .replace(/"/g, '&quot;');
 }
 
+function formatSheetDate(raw) {
+  const val = String(raw || '').trim();
+  if (!val) return 'Flexible';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return val;
+  const d = new Date(val);
+  if (!Number.isNaN(d.getTime()) && val.includes('T')) {
+    return d.toISOString().slice(0, 10);
+  }
+  return val;
+}
+
+function formatSheetTime(raw) {
+  const val = String(raw || '').trim();
+  if (!val) return '';
+  if (/^\d{1,2}:\d{2}(\s?[AP]M)?$/i.test(val)) return val;
+  const d = new Date(val);
+  if (!Number.isNaN(d.getTime()) && val.includes('T')) {
+    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  return val;
+}
+
 function initCrmDashboard() {
   const app = document.getElementById('crm-app');
   if (!app) return;
@@ -235,7 +257,7 @@ function initCrmDashboard() {
                                 <td class="py-4 pr-4 align-top">
                                   <div class="font-medium text-[#1C1917]">${escapeHtml(l.vessel || 'TBD')}</div>
                                   <div class="text-[11px] text-[#6E6259]">${escapeHtml(l.marina || 'Miami')} · ${escapeHtml(l.duration || '-')} · ${l.guests || '-'} guests</div>
-                                  <div class="text-[11px] text-[#6E6259]">${escapeHtml(l.date || 'Flexible')} ${escapeHtml(l.startTime || '')}</div>
+                                  <div class="text-[11px] text-[#6E6259]">${escapeHtml(formatSheetDate(l.date))}${l.startTime ? ` · ${escapeHtml(formatSheetTime(l.startTime))}` : ''}</div>
                                 </td>
                                 <td class="py-4 pr-4 align-top">
                                   <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F0EEE9] border border-[#E5E0D8] text-[11px] text-[#1C1917]">${escapeHtml(l.occasion || l.formName || 'Charter')}</span>
