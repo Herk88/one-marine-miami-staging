@@ -230,7 +230,7 @@ window.addEventListener('DOMContentLoaded', () => {
       b.className =
         b.dataset.addonCat === state.addonCategory
           ? 'addon-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#D8A96B] text-[#140F0C]'
-          : 'addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white';
+          : 'addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-black/10 text-[#140F0C]/70 hover:border-[#D8A96B]/60 hover:text-[#140F0C]';
     });
   }
 
@@ -332,7 +332,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const active = btn.dataset.hubTab === tabId;
       btn.className = active
         ? 'hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#D8A96B] text-[#140F0C] transition-colors'
-        : 'hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap text-[#DDD0BE] hover:text-white transition-colors';
+        : 'hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap text-[#140F0C]/65 hover:text-[#140F0C] transition-colors';
     });
     document.querySelectorAll('[data-hub-panel]').forEach((panel) => {
       panel.classList.toggle('hidden', panel.dataset.hubPanel !== tabId);

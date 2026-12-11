@@ -6,6 +6,19 @@ import { postNetlifyForm } from './components/charterBuilder.js';
 import { installGlobalClickTracking, submitCrmLead } from './lib/crmClient.js';
 import { gateImages } from './lib/lazyImages.js';
 
+// The 6 occasion hero JPGs are committed to main (9b3cd71) but cannot be
+// pushed to gh-pages through Muse's UTF-8-only connector, so serve them from
+// the jsDelivr CDN mirror of that commit until Gemini deploys the binaries
+// to gh-pages — then delete this rewrite and the relative paths just work.
+const HERO_CDN =
+  'https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@9b3cd717b876cb6c4ed9f59b6795ad734e21303d/public';
+function heroSrc(path) {
+  return /^\/media\/hero\/(birthdays|bachelorettes|sandbar-trips|corporate-events|proposals|yacht-management)\.jpg$/.test(path)
+    ? HERO_CDN + path
+    : path;
+}
+
+
 function getInitialLang() {
   const q = new URLSearchParams(window.location.search).get('lang');
   return q === 'es' ? 'es' : 'en';
@@ -76,7 +89,7 @@ function renderLandingPage() {
       <main class="pt-[72px] sm:pt-[80px]">
         <!-- HERO -->
         <section class="relative min-h-[72svh] flex items-end bg-[#140F0C] overflow-hidden border-b border-[#D8A96B]/20">
-          <img src="${page.heroImg}" alt="${copy.navLabel}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-80" />
+          <img src="${heroSrc(page.heroImg)}" alt="${copy.navLabel}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-80" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/45 to-[#140F0C]/20"></div>
 
           <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
@@ -105,18 +118,18 @@ function renderLandingPage() {
         </section>
 
         <!-- 4 PILLARS -->
-        <section class="bg-[#1C1510] py-16 sm:py-20 border-b border-[#D8A96B]/20">
+        <section class="bg-white py-20 sm:py-28">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               ${copy.pillars
                 .map(
                   (p) => `
-                  <div class="bg-[#241B15] border border-[#D8A96B]/20 rounded-2xl p-6 space-y-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 text-[#D8A96B] flex items-center justify-center">
+                  <div class="bg-white border border-[#D8A96B]/20 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 text-[#9A7434] flex items-center justify-center">
                       <i data-lucide="${p.icon}" class="w-4 h-4"></i>
                     </div>
-                    <h2 class="font-luxury text-2xl text-[#FAF3E8]">${p.title}</h2>
-                    <p class="text-xs sm:text-sm text-[#DDD0BE] leading-relaxed">${p.desc}</p>
+                    <h2 class="font-luxury text-2xl text-[#140F0C]">${p.title}</h2>
+                    <p class="text-xs sm:text-sm text-[#140F0C]/65 leading-relaxed">${p.desc}</p>
                   </div>`
                 )
                 .join('')}
@@ -125,23 +138,23 @@ function renderLandingPage() {
         </section>
 
         <!-- CURATED ITINERARY -->
-        <section class="bg-[#140F0C] py-16 sm:py-24 border-b border-[#D8A96B]/20">
+        <section class="bg-[#FAF6EE] py-20 sm:py-28">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold">${isEs ? 'Experiencia Paso a Paso' : 'Step-by-Step Experience'}</span>
-              <h2 class="font-luxury text-4xl sm:text-5xl text-[#FAF3E8] mt-2">${copy.itineraryTitle}</h2>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold">${isEs ? 'Experiencia Paso a Paso' : 'Step-by-Step Experience'}</span>
+              <h2 class="font-luxury text-5xl sm:text-6xl text-[#140F0C] mt-2">${copy.itineraryTitle}</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               ${copy.itinerary
                 .map(
                   (step, idx) => `
-                  <div class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl p-6 relative">
-                    <div class="flex items-center justify-between text-xs text-[#D8A96B] font-semibold uppercase tracking-[0.2em] mb-3">
+                  <div class="bg-white border border-[#D8A96B]/20 rounded-2xl p-6 relative">
+                    <div class="flex items-center justify-between text-xs text-[#9A7434] font-semibold uppercase tracking-[0.2em] mb-3">
                       <span>${step.time}</span>
-                      <span class="text-[#9C8772]">0${idx + 1}</span>
+                      <span class="text-[#140F0C]/50">0${idx + 1}</span>
                     </div>
-                    <h3 class="font-luxury text-2xl text-[#FAF3E8] mb-2">${step.title}</h3>
-                    <p class="text-xs sm:text-sm text-[#DDD0BE] leading-relaxed">${step.desc}</p>
+                    <h3 class="font-luxury text-2xl text-[#140F0C] mb-2">${step.title}</h3>
+                    <p class="text-xs sm:text-sm text-[#140F0C]/65 leading-relaxed">${step.desc}</p>
                   </div>`
                 )
                 .join('')}
@@ -150,35 +163,35 @@ function renderLandingPage() {
         </section>
 
         <!-- RECOMMENDED FLEET -->
-        <section class="bg-[#1C1510] py-16 sm:py-24 border-b border-[#D8A96B]/20">
+        <section class="bg-white py-20 sm:py-28">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
-                <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold">${isEs ? 'Embarcaciones Recomendadas' : 'Recommended Yachts'}</span>
-                <h2 class="font-luxury text-4xl sm:text-5xl text-[#FAF3E8] mt-2">${isEs ? 'Flota Ideal Para' : 'Best Fleet Picks for'} <span class="italic text-[#F3D9AD]">${copy.navLabel}</span></h2>
+                <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold">${isEs ? 'Embarcaciones Recomendadas' : 'Recommended Yachts'}</span>
+                <h2 class="font-luxury text-5xl sm:text-6xl text-[#140F0C] mt-2">${isEs ? 'Flota Ideal Para' : 'Best Fleet Picks for'} <span class="italic text-[#9A7434]">${copy.navLabel}</span></h2>
               </div>
-              <a href="./index.html?lang=${lang}#fleet" class="text-xs font-semibold text-[#D8A96B] hover:text-[#F3D9AD] uppercase tracking-[0.2em]">${isEs ? 'Ver los 9 Yates →' : 'View Full 9-Yacht Fleet →'}</a>
+              <a href="./index.html?lang=${lang}#fleet" class="text-xs font-semibold text-[#9A7434] hover:text-[#9A7434] uppercase tracking-[0.2em]">${isEs ? 'Ver los 9 Yates →' : 'View Full 9-Yacht Fleet →'}</a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
               ${vessels
                 .map(
                   (v) => `
-                  <div class="bg-[#241B15] border border-[#D8A96B]/25 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#D8A96B]/60 transition-colors">
+                  <div class="bg-white border border-[#D8A96B]/25 rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#D8A96B]/60 transition-colors">
                     <div>
                       <div class="relative h-56 overflow-hidden">
                         <img data-src="${v.img}" loading="lazy" decoding="async" alt="${v.name}" class="w-full h-full object-cover" />
                         <div class="absolute inset-0 bg-gradient-to-t from-[#241B15] via-transparent to-transparent"></div>
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#140F0C]/80 border border-[#D8A96B]/30 text-[10px] uppercase tracking-wider text-[#F3D9AD]">${v.marina}</span>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 border border-[#D8A96B]/30 text-[10px] uppercase tracking-wider text-[#F3D9AD]">${v.marina}</span>
                       </div>
                       <div class="p-6 space-y-2">
-                        <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] font-semibold">${v.length}FT · ${v.guests || 13} ${isEs ? 'Invitados USCG' : 'USCG Guests'}</div>
-                        <h3 class="font-luxury text-3xl text-[#FAF3E8]">${v.name}</h3>
-                        <p class="text-xs text-[#DDD0BE] leading-relaxed">${isEs ? v.highlightEs || v.highlight : v.highlight}</p>
+                        <div class="text-[10px] uppercase tracking-[0.22em] text-[#9A7434] font-semibold">${v.length}FT · ${v.guests || 13} ${isEs ? 'Invitados USCG' : 'USCG Guests'}</div>
+                        <h3 class="font-luxury text-3xl text-[#140F0C]">${v.name}</h3>
+                        <p class="text-xs text-[#140F0C]/65 leading-relaxed">${isEs ? v.highlightEs || v.highlight : v.highlight}</p>
                         <div class="pt-3 grid grid-cols-3 gap-2 border-t border-[#D8A96B]/15 text-xs">
-                          <div><span class="block text-[10px] text-[#BFA992]">4h</span><strong class="text-[#FAF3E8]">$${v.price.toLocaleString()}</strong></div>
-                          <div><span class="block text-[10px] text-[#BFA992]">6h</span><strong class="text-[#FAF3E8]">$${v.rates['6h'].toLocaleString()}</strong></div>
-                          <div><span class="block text-[10px] text-[#BFA992]">8h</span><strong class="text-[#FAF3E8]">$${v.rates['8h'].toLocaleString()}</strong></div>
+                          <div><span class="block text-[10px] text-[#140F0C]/60">4h</span><strong class="text-[#140F0C]">$${v.price.toLocaleString()}</strong></div>
+                          <div><span class="block text-[10px] text-[#140F0C]/60">6h</span><strong class="text-[#140F0C]">$${v.rates['6h'].toLocaleString()}</strong></div>
+                          <div><span class="block text-[10px] text-[#140F0C]/60">8h</span><strong class="text-[#140F0C]">$${v.rates['8h'].toLocaleString()}</strong></div>
                         </div>
                       </div>
                     </div>
@@ -195,28 +208,28 @@ function renderLandingPage() {
         </section>
 
         <!-- MANAGEMENT TIERS OR CURATED ADD-ONS -->
-        <section class="bg-[#140F0C] py-16 sm:py-24 border-b border-[#D8A96B]/20">
+        <section class="bg-[#FAF6EE] py-20 sm:py-28">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             ${
               page.showManagementTiers
                 ? `
                 <div class="text-center max-w-2xl mx-auto mb-12">
-                  <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold">${isEs ? 'Niveles de Gestión' : 'Owner Stewardship Tiers'}</span>
-                  <h2 class="font-luxury text-4xl sm:text-5xl text-[#FAF3E8] mt-2">${isEs ? 'Silver, Gold y' : 'Silver, Gold &'} <span class="italic text-[#F3D9AD]">Platinum</span></h2>
+                  <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold">${isEs ? 'Niveles de Gestión' : 'Owner Stewardship Tiers'}</span>
+                  <h2 class="font-luxury text-5xl sm:text-6xl text-[#140F0C] mt-2">${isEs ? 'Silver, Gold y' : 'Silver, Gold &'} <span class="italic text-[#9A7434]">Platinum</span></h2>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                   ${MANAGEMENT_TIERS.map(
                     (t) => `
-                    <div class="${t.featured ? 'bg-[#241B15] border-[#D8A96B]' : 'bg-[#1C1510] border-[#D8A96B]/20'} border rounded-3xl p-7 flex flex-col justify-between gap-5">
+                    <div class="${t.featured ? 'bg-white border-[#D8A96B]' : 'bg-white border-[#D8A96B]/20'} border rounded-3xl p-7 flex flex-col justify-between gap-5">
                       <div class="space-y-3">
-                        <span class="inline-block px-3 py-1 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/30 text-[10px] uppercase tracking-[0.2em] text-[#F3D9AD]">${isEs ? t.badgeEs : t.badge}</span>
-                        <h3 class="font-luxury text-3xl text-[#FAF3E8]">${isEs ? t.nameEs : t.name}</h3>
-                        <p class="text-xs text-[#DDD0BE] leading-relaxed">${isEs ? t.summaryEs : t.summary}</p>
-                        <ul class="space-y-2 pt-3 border-t border-[#D8A96B]/15 text-xs text-[#FAF3E8]">
-                          ${(isEs ? t.featuresEs : t.features).map((f) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#D8A96B] shrink-0 mt-0.5"></i><span>${f}</span></li>`).join('')}
+                        <span class="inline-block px-3 py-1 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/30 text-[10px] uppercase tracking-[0.2em] text-[#9A7434]">${isEs ? t.badgeEs : t.badge}</span>
+                        <h3 class="font-luxury text-3xl text-[#140F0C]">${isEs ? t.nameEs : t.name}</h3>
+                        <p class="text-xs text-[#140F0C]/65 leading-relaxed">${isEs ? t.summaryEs : t.summary}</p>
+                        <ul class="space-y-2 pt-3 border-t border-[#D8A96B]/15 text-xs text-[#140F0C]">
+                          ${(isEs ? t.featuresEs : t.features).map((f) => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#9A7434] shrink-0 mt-0.5"></i><span>${f}</span></li>`).join('')}
                         </ul>
                       </div>
-                      <a href="#lp-inquiry" class="block text-center py-2.5 rounded-full ${t.featured ? 'bg-[#D8A96B] text-[#140F0C]' : 'border border-[#D8A96B]/40 text-[#FAF3E8]'} font-semibold text-xs hover:opacity-90">
+                      <a href="#lp-inquiry" class="block text-center py-2.5 rounded-full ${t.featured ? 'bg-[#D8A96B] text-[#140F0C]' : 'border border-[#D8A96B]/40 text-[#140F0C]'} font-semibold text-xs hover:opacity-90">
                         ${isEs ? 'Solicitar Este Nivel' : 'Select This Tier'}
                       </a>
                     </div>`
@@ -226,25 +239,25 @@ function renderLandingPage() {
                 : `
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                   <div>
-                    <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold">${isEs ? 'Extras Populares' : 'Popular Upgrades'}</span>
-                    <h2 class="font-luxury text-4xl sm:text-5xl text-[#FAF3E8] mt-2">${isEs ? 'Completa Tu' : 'Elevate Your'} <span class="italic text-[#F3D9AD]">${copy.navLabel}</span></h2>
+                    <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold">${isEs ? 'Extras Populares' : 'Popular Upgrades'}</span>
+                    <h2 class="font-luxury text-5xl sm:text-6xl text-[#140F0C] mt-2">${isEs ? 'Completa Tu' : 'Elevate Your'} <span class="italic text-[#9A7434]">${copy.navLabel}</span></h2>
                   </div>
-                  <a href="./index.html?lang=${lang}#addons" class="text-xs font-semibold text-[#D8A96B] hover:text-[#F3D9AD] uppercase tracking-[0.2em]">${isEs ? 'Ver Los 37 Extras y Catering →' : 'Explore All 37 Add-Ons & Catering →'}</a>
+                  <a href="./index.html?lang=${lang}#addons" class="text-xs font-semibold text-[#9A7434] hover:text-[#9A7434] uppercase tracking-[0.2em]">${isEs ? 'Ver Los 37 Extras y Catering →' : 'Explore All 37 Add-Ons & Catering →'}</a>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   ${addons
                     .map(
                       (a) => `
-                      <div class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between">
+                      <div class="bg-white border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div class="relative h-44 overflow-hidden">
                           <img data-src="${a.img}" loading="lazy" decoding="async" alt="${isEs ? a.nameEs || a.name : a.name}" class="w-full h-full object-cover" />
                           <div class="absolute inset-0 bg-gradient-to-t from-[#1C1510] via-transparent to-transparent"></div>
-                          <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#140F0C]/85 border border-[#D8A96B]/30 text-[11px] font-semibold text-[#F3D9AD]">${a.price != null ? `$${Number(a.price).toLocaleString()}` : isEs ? 'Cotización' : 'Custom Quote'}</span>
+                          <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/55 border border-[#D8A96B]/30 text-[11px] font-semibold text-[#F3D9AD]">${a.price != null ? `$${Number(a.price).toLocaleString()}` : isEs ? 'Cotización' : 'Custom Quote'}</span>
                         </div>
                         <div class="p-4 space-y-1.5">
-                          <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B]">${a.category}</div>
-                          <h3 class="text-sm font-semibold text-[#FAF3E8]">${isEs ? a.nameEs || a.name : a.name}</h3>
-                          <p class="text-xs text-[#BFA992] leading-snug">${isEs ? a.descEs || a.desc || '' : a.desc || ''}</p>
+                          <div class="text-[10px] uppercase tracking-[0.18em] text-[#9A7434]">${a.category}</div>
+                          <h3 class="text-sm font-semibold text-[#140F0C]">${isEs ? a.nameEs || a.name : a.name}</h3>
+                          <p class="text-xs text-[#140F0C]/60 leading-snug">${isEs ? a.descEs || a.desc || '' : a.desc || ''}</p>
                         </div>
                       </div>`
                     )
@@ -256,57 +269,57 @@ function renderLandingPage() {
         </section>
 
         <!-- OCCASION FAQ + DEDICATED LEAD FORM -->
-        <section id="lp-inquiry" class="bg-[#1C1510] py-16 sm:py-24 border-b border-[#D8A96B]/20">
+        <section id="lp-inquiry" class="bg-white py-20 sm:py-28">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-6 space-y-6">
               <div>
-                <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold">${isEs ? 'Preguntas Clave' : 'Concierge FAQ'}</span>
-                <h2 class="font-luxury text-4xl text-[#FAF3E8] mt-1">${copy.navLabel} <span class="italic text-[#F3D9AD]">${isEs ? 'Dudas Frecuentes' : 'Details'}</span></h2>
+                <span class="text-[11px] uppercase tracking-[0.28em] text-[#9A7434] font-semibold">${isEs ? 'Preguntas Clave' : 'Concierge FAQ'}</span>
+                <h2 class="font-luxury text-4xl text-[#140F0C] mt-1">${copy.navLabel} <span class="italic text-[#9A7434]">${isEs ? 'Dudas Frecuentes' : 'Details'}</span></h2>
               </div>
               <div class="border-t border-[#D8A96B]/20">
                 ${copy.faqs
                   .map(
                     (f, idx) => `
                     <div class="border-b border-[#D8A96B]/20">
-                      <button type="button" data-faq-idx="${idx}" class="lp-faq-btn w-full py-4 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#FAF3E8] hover:text-[#F3D9AD]">
+                      <button type="button" data-faq-idx="${idx}" class="lp-faq-btn w-full py-4 text-left flex items-center justify-between gap-3 text-sm font-medium text-[#140F0C] hover:text-[#9A7434]">
                         <span>${f.q}</span>
-                        <i data-lucide="${openFaqIdx === idx ? 'minus' : 'plus'}" class="w-4 h-4 text-[#D8A96B] shrink-0"></i>
+                        <i data-lucide="${openFaqIdx === idx ? 'minus' : 'plus'}" class="w-4 h-4 text-[#9A7434] shrink-0"></i>
                       </button>
-                      <div class="${openFaqIdx === idx ? 'block' : 'hidden'} pb-4 text-xs sm:text-sm text-[#DDD0BE] leading-relaxed">${f.a}</div>
+                      <div class="${openFaqIdx === idx ? 'block' : 'hidden'} pb-4 text-xs sm:text-sm text-[#140F0C]/65 leading-relaxed">${f.a}</div>
                     </div>`
                   )
                   .join('')}
               </div>
             </div>
 
-            <div class="lg:col-span-6 bg-[#241B15] border border-[#D8A96B]/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
-              <div class="text-[11px] uppercase tracking-[0.24em] text-[#D8A96B] font-semibold">${isEs ? 'Cotización Personalizada' : 'Concierge Request'}</div>
-              <h3 class="font-luxury text-3xl sm:text-4xl text-[#FAF3E8] mt-1">${copy.ctaPrimary}</h3>
-              <p class="text-xs text-[#BFA992] mt-1.5">${isEs ? 'Respuesta directa en minutos por Julio & el equipo One Marine Miami.' : 'Direct confirmation within minutes from Julio & the One Marine team.'}</p>
+            <div class="lg:col-span-6 bg-white border border-[#D8A96B]/30 rounded-3xl p-6 sm:p-8 shadow-2xl">
+              <div class="text-[11px] uppercase tracking-[0.24em] text-[#9A7434] font-semibold">${isEs ? 'Cotización Personalizada' : 'Concierge Request'}</div>
+              <h3 class="font-luxury text-3xl sm:text-4xl text-[#140F0C] mt-1">${copy.ctaPrimary}</h3>
+              <p class="text-xs text-[#140F0C]/60 mt-1.5">${isEs ? 'Respuesta directa en minutos por Julio & el equipo One Marine Miami.' : 'Direct confirmation within minutes from Julio & the One Marine team.'}</p>
 
               <form id="lp-form" class="mt-5 space-y-3.5">
                 <input type="hidden" name="occasion" value="${copy.navLabel}" />
                 <input type="hidden" name="language" value="${lang}" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="text" name="name" required placeholder="${isEs ? 'Tu Nombre Completo' : 'Full Name'}" class="bg-[#140F0C] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
-                  <input type="tel" name="phone" required placeholder="${isEs ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}" class="bg-[#140F0C] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
+                  <input type="text" name="name" required placeholder="${isEs ? 'Tu Nombre Completo' : 'Full Name'}" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
+                  <input type="tel" name="phone" required placeholder="${isEs ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="email" name="email" required placeholder="${isEs ? 'Correo Electrónico' : 'Email Address'}" class="bg-[#140F0C] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
-                  <input type="date" name="preferredDate" class="bg-[#140F0C] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]" />
+                  <input type="email" name="email" required placeholder="${isEs ? 'Correo Electrónico' : 'Email Address'}" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
+                  <input type="date" name="preferredDate" class="bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] focus:outline-none focus:border-[#D8A96B]" />
                 </div>
-                <select name="vesselInterest" class="w-full bg-[#140F0C] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]">
+                <select name="vesselInterest" class="w-full bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] focus:outline-none focus:border-[#D8A96B]">
                   ${FLEET.map((v) => `<option value="${v.name}">${v.name} (${isEs ? 'Desde' : 'From'} $${v.price.toLocaleString()})</option>`).join('')}
                 </select>
-                <textarea name="notes" rows="3" placeholder="${isEs ? 'Cuéntanos invitados estimados, horario ideal o extras...' : 'Estimated guest count, ideal schedule, catering or extras...'}" class="w-full bg-[#140F0C] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]"></textarea>
+                <textarea name="notes" rows="3" placeholder="${isEs ? 'Cuéntanos invitados estimados, horario ideal o extras...' : 'Estimated guest count, ideal schedule, catering or extras...'}" class="w-full bg-[#FAF6EE] border border-[#D8A96B]/25 rounded-xl px-3.5 py-2.5 text-xs text-[#140F0C] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]"></textarea>
                 <button type="submit" class="w-full py-3 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-sm transition-colors">
                   ${isEs ? 'Enviar Solicitud a One Marine' : 'Request Availability & Quote'}
                 </button>
               </form>
 
-              <div id="lp-form-done" class="hidden mt-5 p-5 rounded-2xl bg-[#140F0C] border border-[#D8A96B]/40 space-y-3 text-xs text-[#FAF3E8]">
-                <div class="font-semibold text-[#F3D9AD]">${isEs ? '¡Solicitud recibida!' : 'Request Logged!'}</div>
-                <p id="lp-done-summary" class="text-[#DDD0BE]"></p>
+              <div id="lp-form-done" class="hidden mt-5 p-5 rounded-2xl bg-[#FAF6EE] border border-[#D8A96B]/40 space-y-3 text-xs text-[#140F0C]">
+                <div class="font-semibold text-[#9A7434]">${isEs ? '¡Solicitud recibida!' : 'Request Logged!'}</div>
+                <p id="lp-done-summary" class="text-[#140F0C]/65"></p>
                 <a id="lp-done-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D8A96B] text-[#140F0C] font-semibold">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                   <span>${isEs ? 'Abrir en WhatsApp Ahora' : 'Continue on WhatsApp Now'}</span>
@@ -317,17 +330,17 @@ function renderLandingPage() {
         </section>
 
         <!-- ALL 6 MIAMI EXPERIENCE LINKS + FOOTER -->
-        <section class="bg-[#140F0C] py-14">
+        <section class="bg-[#FAF6EE] py-16">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-[11px] uppercase tracking-[0.26em] text-[#D8A96B] font-semibold mb-4">${isEs ? 'Explorar Otras Experiencias en Miami' : 'Explore All Miami Experiences'}</div>
+            <div class="text-[11px] uppercase tracking-[0.26em] text-[#9A7434] font-semibold mb-4">${isEs ? 'Explorar Otras Experiencias en Miami' : 'Explore All Miami Experiences'}</div>
             <div class="flex flex-wrap gap-2.5">
-              <a href="./index.html?lang=${lang}" class="px-4 py-2 rounded-full border border-[#D8A96B]/30 bg-[#1C1510] text-xs text-[#FAF3E8] hover:border-[#D8A96B]">${isEs ? '← Toda la Flota' : '← Full 9-Yacht Fleet'}</a>
+              <a href="./index.html?lang=${lang}" class="px-4 py-2 rounded-full border border-[#D8A96B]/30 bg-white text-xs text-[#140F0C] hover:border-[#D8A96B]">${isEs ? '← Toda la Flota' : '← Full 9-Yacht Fleet'}</a>
               ${LANDING_PAGE_ORDER.map((key) => {
                 const p = LANDING_PAGES[key];
                 const lbl = isEs ? p.es.navLabel : p.en.navLabel;
-                return `<a href="${p.href}?lang=${lang}" class="px-4 py-2 rounded-full border ${key === page.slug ? 'border-[#D8A96B] bg-[#D8A96B] text-[#140F0C] font-semibold' : 'border-[#D8A96B]/25 bg-[#1C1510] text-[#DDD0BE] hover:border-[#D8A96B] hover:text-[#FAF3E8]'} text-xs transition-colors">${lbl}</a>`;
+                return `<a href="${p.href}?lang=${lang}" class="px-4 py-2 rounded-full border ${key === page.slug ? 'border-[#D8A96B] bg-[#D8A96B] text-[#140F0C] font-semibold' : 'border-[#D8A96B]/25 bg-white text-[#140F0C]/65 hover:border-[#D8A96B] hover:text-[#140F0C]'} text-xs transition-colors">${lbl}</a>`;
               }).join('')}
-              <a href="./review.html?lang=${lang}" class="px-4 py-2 rounded-full border border-[#D8A96B]/30 bg-[#1C1510] text-xs text-[#F3D9AD] hover:border-[#D8A96B]">★ ${isEs ? 'Dejar Reseña' : 'Leave a Review'}</a>
+              <a href="./review.html?lang=${lang}" class="px-4 py-2 rounded-full border border-[#D8A96B]/30 bg-white text-xs text-[#9A7434] hover:border-[#D8A96B]">★ ${isEs ? 'Dejar Reseña' : 'Leave a Review'}</a>
             </div>
           </div>
         </section>

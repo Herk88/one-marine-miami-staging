@@ -218,7 +218,7 @@ export const LANDING_PAGES = {
     showManagementTiers: false,
     en: {
       navLabel: 'Corporate',
-      eyebrow: 'Executive Client Hosting & Offsites · 80FT–105FT',
+      eyebrow: 'Executive Client Hosting & Offsites · 65FT–105FT',
       titleHtml: 'Corporate &amp; Executive <span class="italic text-[#F3D9AD]">Yacht Charters</span>',
       subtitle:
         'Impress Art Basel guests, F1 hospitality clients, or executive leadership teams aboard our 80FT Azimut and 105FT Dominator Senay flagship with corporate invoicing and gourmet catering.',
@@ -247,7 +247,7 @@ export const LANDING_PAGES = {
     },
     es: {
       navLabel: 'Corporativo',
-      eyebrow: 'Hospitalidad Ejecutiva & Clientes VIP · 80FT–105FT',
+      eyebrow: 'Hospitalidad Ejecutiva & Clientes VIP · 65FT–105FT',
       titleHtml: 'Eventos <span class="italic text-[#F3D9AD]">Corporativos en Yate</span>',
       subtitle:
         'Sorprende a clientes clave, equipos directivos o invitados de Art Basel y Fórmula 1 en nuestro 80FT Azimut o el superyate insignia 105FT Dominator Senay.',
