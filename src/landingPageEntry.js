@@ -12,7 +12,7 @@ import { gateImages } from './lib/lazyImages.js';
 // the jsDelivr CDN mirror of that commit until Gemini deploys the binaries
 // to gh-pages — then delete this rewrite and the relative paths just work.
 const HERO_CDN =
-  'https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@9b3cd717b876cb6c4ed9f59b6795ad734e21303d/public';
+  'https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public';
 function heroSrc(path) {
   return /^\/media\/hero\/(birthdays|bachelorettes|sandbar-trips|corporate-events|proposals|yacht-management)\.jpg$/.test(path)
     ? HERO_CDN + path
