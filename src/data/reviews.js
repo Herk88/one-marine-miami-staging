@@ -57,9 +57,8 @@ export const OCCASION_HIGHLIGHTS = [
   {
     id: 'occ-birthdays',
     icon: 'cake',
-    img: '/media/fleet/65ft-azimut-lchaim/0001.jpg',
+    img: '/media/hero/birthdays.jpg',
     href: 'birthdays.html',
-    vessel: '65FT Azimut Lchaim',
     en: {
       occasion: 'Birthday Charters',
       meta: 'Miami Beach Marina · 4h–8h',
@@ -78,9 +77,8 @@ export const OCCASION_HIGHLIGHTS = [
   {
     id: 'occ-bachelorettes',
     icon: 'sparkles',
-    img: '/media/fleet/60ft-azimut-freedom/boat-7.jpg',
+    img: '/media/hero/bachelorettes.jpg',
     href: 'bachelorettes.html',
-    vessel: '60FT Azimut Freedom',
     en: {
       occasion: 'Bachelorette Celebrations',
       meta: 'Regal Marina · Up to 13 Guests',
@@ -99,9 +97,8 @@ export const OCCASION_HIGHLIGHTS = [
   {
     id: 'occ-sandbar',
     icon: 'sun',
-    img: '/media/fleet/53ft-azimut-el-faraon/0.jpg',
+    img: '/media/hero/sandbar-trips.jpg',
     href: 'sandbar-trips.html',
-    vessel: '53FT Azimut El Faraon',
     en: {
       occasion: 'Sandbar Trips',
       meta: 'Miami Beach Marina · Haulover & Nixon',
@@ -120,9 +117,8 @@ export const OCCASION_HIGHLIGHTS = [
   {
     id: 'occ-corporate',
     icon: 'briefcase',
-    img: '/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg',
+    img: '/media/hero/corporate-events.jpg',
     href: 'corporate-events.html',
-    vessel: '105FT Dominator Senay',
     en: {
       occasion: 'Corporate & VIP Charters',
       meta: 'Miami Beach Marina · Flagship 105FT',

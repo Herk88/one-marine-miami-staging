@@ -1,5 +1,6 @@
 import { CREDENTIALS, REVIEWS, OCCASION_HIGHLIGHTS, REVIEW_STATS, GOOGLE_REVIEW_URL } from '../data/reviews.js';
 import { gateImages } from '../lib/lazyImages.js';
+import { heroSrc } from '../lib/heroSrc.js';
 
 function renderStars(count = 5) {
   return Array.from({ length: count })
@@ -111,12 +112,11 @@ export function renderReviewsSection({ state, refreshIcons }) {
       <article class="group bg-white border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D8A96B]/50 transition-colors">
         <div>
           <div class="relative h-32 sm:h-36 overflow-hidden bg-[#FAF6EE]">
-            <img data-src="${escapeHtml(h.img || '/media/hero/hero-poster.jpg')}" loading="lazy" decoding="async" alt="${escapeHtml(copy.occasion)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img data-src="${escapeHtml(heroSrc(h.img || '/media/hero/hero-poster.jpg'))}" loading="lazy" decoding="async" alt="${escapeHtml(copy.occasion)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent"></div>
             <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/55 backdrop-blur-md border border-[#D8A96B]/35 flex items-center justify-center">
               <i data-lucide="${escapeHtml(h.icon)}" class="w-4 h-4 text-[#9A7434]"></i>
             </span>
-            <span class="absolute top-3 right-3 text-[11px] px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-md border border-[#D8A96B]/30 text-[#F3D9AD]">${escapeHtml(h.vessel)}</span>
           </div>
           <div class="p-5 pb-3 space-y-2">
             <div class="text-[11px] uppercase tracking-[0.2em] text-[#9A7434] font-semibold">${copy.occasion}</div>

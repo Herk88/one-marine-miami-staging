@@ -6,18 +6,8 @@ import { LANDING_PAGES, LANDING_PAGE_ORDER } from './data/landingPages.js';
 import { postNetlifyForm } from './components/charterBuilder.js';
 import { installGlobalClickTracking, submitCrmLead } from './lib/crmClient.js';
 import { gateImages } from './lib/lazyImages.js';
+import { heroSrc } from './lib/heroSrc.js';
 
-// The 6 occasion hero JPGs are committed to main (9b3cd71) but cannot be
-// pushed to gh-pages through Muse's UTF-8-only connector, so serve them from
-// the jsDelivr CDN mirror of that commit until Gemini deploys the binaries
-// to gh-pages — then delete this rewrite and the relative paths just work.
-const HERO_CDN =
-  'https://cdn.jsdelivr.net/gh/Herk88/one-marine-miami-staging@main/public';
-function heroSrc(path) {
-  return /^\/media\/hero\/(birthdays|bachelorettes|sandbar-trips|corporate-events|proposals|yacht-management)\.jpg$/.test(path)
-    ? HERO_CDN + path
-    : path;
-}
 
 
 function getInitialLang() {
