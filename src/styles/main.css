@@ -234,3 +234,37 @@ html[data-theme="brand"] [class*="hover:text-[#F3D9AD]"]:hover { color: #FFFFFF 
 html[data-theme="brand"] [class*="border-[#D8A96B]"] { border-color: rgba(20,72,107,0.30) !important; }
 html[data-theme="brand"] [class*="from-[#140F0C]"] { --tw-gradient-from: #0A1F33 var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
 html[data-theme="brand"] [class*="via-[#140F0C]"] { --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #0A1F33 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+/* Photo-card overlays (2026-12-11, Hernan: "too much blue blocking the
+   images"). The old full-tile Tailwind gradient got its alpha stripped by
+   the theme stop overrides above (via-[#140F0C]/40 -> solid navy), burying
+   ~70% of each occasion photo. These dedicated classes keep the gradient
+   in the bottom band behind the label only, with real alpha in every
+   theme, so the photo is the hero. */
+.tile-photo-overlay {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(20,15,12,0.88) 0%, rgba(20,15,12,0.42) 42%, rgba(20,15,12,0.10) 72%, rgba(20,15,12,0) 100%);
+}
+html[data-theme="brand"] .tile-photo-overlay,
+html[data-theme="navy"] .tile-photo-overlay {
+  background: linear-gradient(to top, rgba(10,31,51,0.88) 0%, rgba(10,31,51,0.42) 42%, rgba(10,31,51,0.10) 72%, rgba(10,31,51,0) 100%);
+}
+html[data-theme="light"] .tile-photo-overlay {
+  background: linear-gradient(to top, rgba(20,72,107,0.88) 0%, rgba(20,72,107,0.42) 42%, rgba(20,72,107,0.10) 72%, rgba(20,72,107,0) 100%);
+}
+.tile-photo-label { text-shadow: 0 1px 10px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.45); }
+
+/* Landing-page hero overlay: same alpha-stripping bug buried the occasion
+   hero photos. Bottom-weighted, photo visible up top, text readable. */
+.lp-hero-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(20,15,12,0.85) 0%, rgba(20,15,12,0.38) 45%, rgba(20,15,12,0.08) 100%);
+}
+html[data-theme="brand"] .lp-hero-overlay,
+html[data-theme="navy"] .lp-hero-overlay {
+  background: linear-gradient(to top, rgba(10,31,51,0.85) 0%, rgba(10,31,51,0.38) 45%, rgba(10,31,51,0.08) 100%);
+}
+html[data-theme="light"] .lp-hero-overlay {
+  background: linear-gradient(to top, rgba(20,72,107,0.85) 0%, rgba(20,72,107,0.38) 45%, rgba(20,72,107,0.08) 100%);
+}

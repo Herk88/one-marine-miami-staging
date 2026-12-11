@@ -14,7 +14,7 @@ export function renderMarinasAndFaq({ state, onJumpToMarina, refreshIcons }) {
       <div>
         <div class="relative h-48 overflow-hidden">
           <img data-src="${m.img}" loading="lazy" decoding="async" alt="${m.name}" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-black/25 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></div>
           <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#D8A96B] text-[#140F0C] text-[11px] font-semibold">
             ${count} ${isEs ? (count > 1 ? 'Yates' : 'Yate') : count > 1 ? 'Yachts' : 'Yacht'}
           </span>
