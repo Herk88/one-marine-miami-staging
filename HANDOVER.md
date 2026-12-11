@@ -126,3 +126,9 @@ end-to-end test passes AND check the code, not just the UI.
   - **Telemetry partial:** page views logged (31 events), but "Yacht Clicks 0" / "Builder Opens 0" despite clicks — click events not recording. "Lead Conv. Rate 150%" is wrong math.
   - **Confirmed good:** only Natalia's verified review shows; ES birthdays page renders ("Yates Para Cumpleaños", "Hasta 13 Invitados", "Cotización"); review.html and review-request.html load and work.
   - **Next (Gemini):** fix card/hero image rendering, drawer reopen, CRM write path + why UI drops 2 rows, click-event tracking. Then re-verify live. Do NOT show Mel until images + checkout + CRM write pass.
+- **2026-12-10 9:46 PM EST (Muse — fleet re-check, CONTRADICTS the 8:46 PM check):**
+  - Fleet section (`/#fleet`, cloud browser): all 9 yacht photos VISIBLE in carousel and "Show All 9" grid, 0 missing. Drawer OPENS on first click (80FT Azimut CUSTOMIZE → "Interactive Quote" drawer, TOTAL $2,700, steps shown).
+  - Same deployed code as the 8:41–8:45 PM check that found black voids + unopenable drawer (no new commits since `3c6c78b`). Difference is likely browser/environment (earlier check was the iPhone in-app browser; this one a cloud desktop browser) or a transient load issue — NOT a code fix.
+  - Minor: card says "FROM (4H) $2,800" but drawer total showed $2,700 — $100 mismatch to check.
+  - CRM write failure STANDS: `/exec` GET 9:46 PM still returns 5 leads, no 6th, events up to 48. No server-side change.
+  - Next: re-verify homepage tiles + CRM write on the same browser that failed, and on mobile, before calling images/drawer fixed.
