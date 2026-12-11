@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { createIcons, icons } from 'lucide';
+import { refreshIcons } from './lib/icons.js';
 import { FLEET } from './data/catalog.js';
 import { buildGuestReviewUrl, buildReviewRequestMessage } from './data/reviews.js';
 
@@ -294,7 +294,7 @@ function initReviewRequestTool() {
 
     syncLivePreview();
     renderHistory();
-    createIcons({ icons });
+    refreshIcons();
   };
 
   render();

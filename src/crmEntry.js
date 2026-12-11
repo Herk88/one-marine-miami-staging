@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { createIcons, icons } from 'lucide';
+import { refreshIcons } from './lib/icons.js';
 import {
   PIPELINE_STATUSES,
   getCrmEndpoint,
@@ -497,7 +497,7 @@ function initCrmDashboard() {
       });
     });
 
-    createIcons({ icons });
+    refreshIcons();
   };
 
   render();

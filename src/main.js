@@ -1,6 +1,6 @@
 import './styles/main.css';
 import { initThemeSwitcher } from './lib/themeSwitcher.js';
-import { createIcons, icons } from 'lucide';
+import { refreshIcons } from './lib/icons.js';
 import { FLEET, ADDONS, CATERING_PLATTERS } from './data/catalog.js';
 import { I18N } from './data/i18n.js';
 import { calculateCharterQuote, getDefaultMultiDayEnd } from './lib/pricing.js';
@@ -53,10 +53,6 @@ const state = {
   autoOrbit: true,
   activeHotspot: null,
 };
-
-function refreshIcons() {
-  createIcons({ icons });
-}
 
 let toastTimer = null;
 function showToast(msg) {

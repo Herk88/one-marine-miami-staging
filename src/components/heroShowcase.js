@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { createIcons, icons } from 'lucide';
+import { refreshIcons } from '../lib/icons.js';
 import { FLEET } from '../data/catalog.js';
 
 const DESKTOP_VIDEO = '/media/hero/hero-video.mp4?v=2';
@@ -37,7 +37,7 @@ export function createHeroShowcase(_state) {
     if (toggleIcon) {
       const iconName = previewingStaticBg || isVideoPaused ? 'play' : 'pause';
       toggleIcon.innerHTML = `<i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>`;
-      createIcons({ icons });
+      refreshIcons();
     }
     if (toggleBtn) {
       toggleBtn.setAttribute('aria-pressed', String(isVideoPaused));

@@ -48,12 +48,6 @@ export default defineConfig({
           reviewRequest: resolve(__dirname, 'review-request.html'),
           crm: resolve(__dirname, 'crm.html'),
         },
-        output: {
-          manualChunks: {
-            three: ['three'],
-            lucide: ['lucide'],
-          },
-        },
       },
     },
 });

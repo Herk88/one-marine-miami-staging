@@ -1,5 +1,5 @@
 import './styles/main.css';
-import { createIcons, icons } from 'lucide';
+import { refreshIcons } from './lib/icons.js';
 import { GOOGLE_REVIEW_URL, REVIEW_PROMPTS } from './data/reviews.js';
 import { postNetlifyForm } from './components/charterBuilder.js';
 import { installGlobalClickTracking, trackCrmEvent, submitCrmFeedback } from './lib/crmClient.js';
@@ -198,7 +198,7 @@ function initGuestReviewPage() {
       render();
     });
 
-    createIcons({ icons });
+    refreshIcons();
   };
 
   render();
