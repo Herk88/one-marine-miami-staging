@@ -145,20 +145,23 @@ select option {
   }
 }
 
-/* Landing page hero: slow premium Ken Burns (transform-only, mobile-cheap).
-   Hero section is overflow-hidden, so the zoom/pan never spills or shifts
-   layout; overlay + text sit above, untouched. */
+/* Landing page hero: clearly visible premium Ken Burns (transform-only,
+   mobile-cheap). 1 → 1.10 zoom + slight pan over 14s, alternating.
+   (Was 1 → 1.08 over 22s — live but imperceptible; Hernan saw no motion
+   2026-12-11.) Hero section is overflow-hidden, so the zoom/pan never
+   spills or shifts layout; overlay + text sit above, untouched. */
 @keyframes lpHeroKenBurns {
   from {
     transform: scale(1) translate(0, 0);
   }
   to {
-    transform: scale(1.08) translate(-1.2%, -0.8%);
+    transform: scale(1.1) translate(-1.5%, -1%);
   }
 }
 
 .lp-hero-ken-burns {
-  animation: lpHeroKenBurns 22s ease-in-out infinite alternate;
+  animation: lpHeroKenBurns 14s ease-in-out infinite alternate;
+  transform-origin: center;
   will-change: transform;
 }
 
