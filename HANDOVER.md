@@ -290,3 +290,8 @@ end-to-end test passes AND check the code, not just the UI.
 - Phase 2 candidates: per-yacht detail pages, crew profiles, Hernan's
   extra videos (Drive), smaller image binaries (Gemini), occasion JPGs
   to gh-pages (kill jsDelivr). iPhone/desktop visual check Hernan's.
+- **Hero VIDEO correction (2026-12-11, Hernan urgent):** hero is looping
+  video desktop AND mobile (hero-video.mp4 / hero-video-mobile.mp4),
+  autoplay+muted+loop+playsinline, preload=auto, no controls/play button.
+  Mobile poster-only gate REMOVED. Poster fallback only loading /
+  reduced-motion / data-saver. Overrides static-photo hero.

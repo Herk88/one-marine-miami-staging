@@ -11,12 +11,10 @@ export function createHeroShowcase(_state) {
   let previewingStaticBg = false;
   let isVideoPaused = false;
   let activeSourceUrl = '';
-  // The hero video file is only fetched when this is true. On phones it
-  // stays false until the visitor taps play: decoding a looping video on
-  // top of the page's photos blows the iOS decoded-image memory budget and
-  // the photos paint black. Phones get the poster photo instead.
+  // Hernan correction 2026-12-11: hero is a LOOPING VIDEO on desktop AND
+  // mobile (mobile uses the lightweight hero-video-mobile.mp4). Poster is
+  // fallback only while loading / reduced-motion / data-saver.
   let videoLoaded = false;
-  let userRequestedVideo = false;
 
   const isMobileViewport = () =>
     !!(window.matchMedia && window.matchMedia('(max-width: 639px)').matches);
@@ -90,15 +88,6 @@ export function createHeroShowcase(_state) {
     videoEl.setAttribute('playsinline', '');
     videoEl.setAttribute('webkit-playsinline', '');
 
-    // Phones: poster photo only, no video download/decode until tapped.
-    if (isMobile && !userRequestedVideo) {
-      videoEl.pause();
-      if (!previewingStaticBg) showPoster();
-      isVideoPaused = true;
-      updateVideoControls();
-      return;
-    }
-
     if (activeSourceUrl !== targetSrc) {
       activeSourceUrl = targetSrc;
       videoLoaded = true;
@@ -109,12 +98,16 @@ export function createHeroShowcase(_state) {
 
     if (!previewingStaticBg) showVideo();
     if (autoplay && !isVideoPaused && !previewingStaticBg) {
-      // If autoplay is blocked, fall back to the poster photo (with slow
-      // zoom) instead of a paused video showing a play button.
+      // Muted + playsinline autoplay is allowed on iOS/Android/desktop.
+      // Retry once muted; poster only if the browser still refuses.
+      videoEl.muted = true;
       videoEl.play().catch(() => {
-        isVideoPaused = true;
-        showPoster();
-        updateVideoControls();
+        videoEl.muted = true;
+        videoEl.play().catch(() => {
+          isVideoPaused = true;
+          showPoster();
+          updateVideoControls();
+        });
       });
     }
   }
@@ -123,9 +116,7 @@ export function createHeroShowcase(_state) {
     previewingStaticBg = false;
     const videoEl = document.getElementById('hero-video');
     if (!videoLoaded) {
-      // Video was never fetched (phone poster state) — back to the poster.
-      showPoster();
-      isVideoPaused = true;
+      syncVideoSource({ autoplay: true });
     } else {
       showVideo();
       if (videoEl && !isVideoPaused) videoEl.play().catch(() => {});
@@ -166,8 +157,6 @@ export function createHeroShowcase(_state) {
       return;
     }
     if (!videoLoaded) {
-      // Phone poster state: explicit tap loads and plays the video.
-      userRequestedVideo = true;
       isVideoPaused = false;
       syncVideoSource({ autoplay: true });
       updateVideoControls();
@@ -195,9 +184,10 @@ export function createHeroShowcase(_state) {
   function init() {
     const videoEl = document.getElementById('hero-video');
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
     if (videoEl) {
-      if (reduced) {
-        // Reduced motion: poster photo only, no video download.
+      if (reduced || saveData) {
+        // Reduced-motion / data-saver: poster photo only, no download.
         isVideoPaused = true;
         showPoster();
       } else {
@@ -207,7 +197,7 @@ export function createHeroShowcase(_state) {
 
     const mobileMq = window.matchMedia && window.matchMedia('(max-width: 639px)');
     if (mobileMq) {
-      const onMqChange = () => syncVideoSource({ autoplay: !reduced });
+      const onMqChange = () => syncVideoSource({ autoplay: !reduced && !saveData });
       if (mobileMq.addEventListener) {
         mobileMq.addEventListener('change', onMqChange);
       } else if (mobileMq.addListener) {
