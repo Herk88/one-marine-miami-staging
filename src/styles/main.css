@@ -145,6 +145,29 @@ select option {
   }
 }
 
+/* Landing page hero: slow premium Ken Burns (transform-only, mobile-cheap).
+   Hero section is overflow-hidden, so the zoom/pan never spills or shifts
+   layout; overlay + text sit above, untouched. */
+@keyframes lpHeroKenBurns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1.2%, -0.8%);
+  }
+}
+
+.lp-hero-ken-burns {
+  animation: lpHeroKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero-ken-burns {
+    animation: none;
+  }
+}
+
 .luxury-rail {
   scrollbar-width: thin;
   scrollbar-color: rgba(216, 169, 107, 0.35) transparent;

@@ -80,7 +80,7 @@ function renderLandingPage() {
       <main class="pt-[72px] sm:pt-[80px]">
         <!-- HERO -->
         <section class="relative min-h-[72svh] flex items-end bg-[#140F0C] overflow-hidden border-b border-[#D8A96B]/20">
-          <img src="${heroSrc(page.heroImg)}" alt="${copy.navLabel}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-80" />
+          <img src="${heroSrc(page.heroImg)}" alt="${copy.navLabel}" fetchpriority="high" decoding="async" class="lp-hero-ken-burns absolute inset-0 w-full h-full object-cover object-center opacity-80" />
           <div class="lp-hero-overlay"></div>
 
           <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
