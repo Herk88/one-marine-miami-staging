@@ -1,4 +1,5 @@
 import './styles/main.css';
+import { initThemeSwitcher } from './lib/themeSwitcher.js';
 import { createIcons, icons } from 'lucide';
 import { FLEET, ADDONS, CATERING_PLATTERS } from './data/catalog.js';
 import { I18N } from './data/i18n.js';
@@ -69,6 +70,7 @@ function showToast(msg) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  initThemeSwitcher();
   const gallery = createGalleryModal({ refreshIcons });
 
   const syncBuilders = () => {

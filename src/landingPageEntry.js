@@ -1,4 +1,5 @@
 import './styles/main.css';
+import { initThemeSwitcher } from './lib/themeSwitcher.js';
 import { createIcons, icons } from 'lucide';
 import { FLEET, ADDONS, MANAGEMENT_TIERS } from './data/catalog.js';
 import { LANDING_PAGES, LANDING_PAGE_ORDER } from './data/landingPages.js';
@@ -405,6 +406,7 @@ function renderLandingPage() {
   };
 
   render();
+  initThemeSwitcher();
   installGlobalClickTracking(slug);
 }
 

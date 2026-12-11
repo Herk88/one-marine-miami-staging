@@ -167,3 +167,40 @@ select option {
    translateZ/will-change paint-fix did not fix the black photos and each
    promoted image held a persistent GPU layer. The fix is decoding far
    fewer photos up front — see src/lib/lazyImages.js. */
+
+/* Palette switcher themes (Warm = default classes; Navy / Light override the
+   hardcoded palette tokens). See src/lib/themeSwitcher.js. */
+html[data-theme="navy"] body { background-color: #0A1F33; }
+html[data-theme="navy"] [class*="bg-[#FAF6EE]"] { background-color: #EEF3F8 !important; }
+html[data-theme="navy"] [class*="bg-[#FFFDF8]"] { background-color: #FFFFFF !important; }
+html[data-theme="navy"] [class*="bg-[#140F0C]"] { background-color: #0A1F33 !important; }
+html[data-theme="navy"] [class*="bg-[#1C1510]"] { background-color: #0E2A44 !important; }
+html[data-theme="navy"] [class*="bg-[#241B15]"], html[data-theme="navy"] [class*="bg-[#2C211A]"] { background-color: #123453 !important; }
+html[data-theme="navy"] [class*="text-[#140F0C]"] { color: #0E2438 !important; }
+html[data-theme="navy"] [class*="text-[#FAF3E8]"] { color: #FFFFFF !important; }
+html[data-theme="navy"] [class*="text-[#9A7434]"] { color: #14608F !important; }
+html[data-theme="navy"] [class*="text-[#D8A96B]"] { color: #2E86AB !important; }
+html[data-theme="navy"] [class*="text-[#F3D9AD]"] { color: #BFD9E8 !important; }
+html[data-theme="navy"] [class*="bg-[#D8A96B]"] { background-color: #14608F !important; color: #FFFFFF !important; }
+html[data-theme="navy"] [class*="hover:bg-[#F3D9AD]"]:hover { background-color: #2E86AB !important; color: #FFFFFF !important; }
+html[data-theme="navy"] [class*="hover:text-[#F3D9AD]"]:hover { color: #BFD9E8 !important; }
+html[data-theme="navy"] [class*="border-[#D8A96B]"] { border-color: rgba(46,134,171,0.35) !important; }
+html[data-theme="navy"] [class*="from-[#140F0C]"] { --tw-gradient-from: #0A1F33 var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html[data-theme="navy"] [class*="via-[#140F0C]"] { --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #0A1F33 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+html[data-theme="light"] body { background-color: #F0EEE9; }
+html[data-theme="light"] [class*="bg-[#FAF6EE]"] { background-color: #F0EEE9 !important; }
+html[data-theme="light"] [class*="bg-[#FFFDF8]"] { background-color: #FBFAF7 !important; }
+html[data-theme="light"] [class*="bg-[#140F0C]"] { background-color: #14486B !important; }
+html[data-theme="light"] [class*="bg-[#1C1510]"] { background-color: #1B557F !important; }
+html[data-theme="light"] [class*="bg-[#241B15]"], html[data-theme="light"] [class*="bg-[#2C211A]"] { background-color: #1B557F !important; }
+html[data-theme="light"] [class*="text-[#140F0C]"] { color: #1C2B36 !important; }
+html[data-theme="light"] [class*="text-[#FAF3E8]"] { color: #F0EEE9 !important; }
+html[data-theme="light"] [class*="text-[#9A7434]"] { color: #14486B !important; }
+html[data-theme="light"] [class*="text-[#D8A96B]"] { color: #1B557F !important; }
+html[data-theme="light"] [class*="text-[#F3D9AD]"] { color: #D9E4EC !important; }
+html[data-theme="light"] [class*="bg-[#D8A96B]"] { background-color: #14486B !important; color: #FFFFFF !important; }
+html[data-theme="light"] [class*="hover:bg-[#F3D9AD]"]:hover { background-color: #1B557F !important; color: #FFFFFF !important; }
+html[data-theme="light"] [class*="hover:text-[#F3D9AD]"]:hover { color: #D9E4EC !important; }
+html[data-theme="light"] [class*="border-[#D8A96B]"] { border-color: rgba(20,72,107,0.30) !important; }
+html[data-theme="light"] [class*="from-[#140F0C]"] { --tw-gradient-from: #14486B var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html[data-theme="light"] [class*="via-[#140F0C]"] { --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #14486B var(--tw-gradient-via-position), var(--tw-gradient-to); }
