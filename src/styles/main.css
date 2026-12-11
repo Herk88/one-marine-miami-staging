@@ -144,3 +144,21 @@ select option {
     animation: none;
   }
 }
+
+.luxury-rail {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 169, 107, 0.35) transparent;
+}
+
+.luxury-rail::-webkit-scrollbar {
+  height: 5px;
+}
+
+.luxury-rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.luxury-rail::-webkit-scrollbar-thumb {
+  background: rgba(216, 169, 107, 0.35);
+  border-radius: 9999px;
+}

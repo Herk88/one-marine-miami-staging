@@ -6,9 +6,7 @@ import { calculateCharterQuote, getDefaultMultiDayEnd } from './lib/pricing.js';
 import { installGlobalClickTracking, trackCrmEvent, submitCrmLead } from './lib/crmClient.js';
 import { createHeroShowcase } from './components/heroShowcase.js';
 import { createGalleryModal } from './components/galleryModal.js';
-import { renderVesselReveal } from './components/vesselReveal.js';
 import { renderFleetSection, updateFleetFilterPills } from './components/fleetSection.js';
-import { renderInlineBuilder } from './components/inlineBuilder.js';
 import { renderAddonsSection } from './components/addonsSection.js';
 import { renderManagementSection } from './components/managementSection.js';
 import { renderReviewsSection } from './components/reviewsSection.js';
@@ -17,6 +15,7 @@ import {
   renderCharterBuilder,
   openCartDrawer,
   closeCartDrawer,
+  setCheckoutStep,
   buildWhatsAppQuoteUrl,
   postNetlifyForm,
 } from './components/charterBuilder.js';
@@ -32,8 +31,10 @@ const state = {
   priceFilter: 'all',
   lengthFilter: 'all',
   fleetSort: 'price-asc',
+  fleetView: 'carousel',
   addonCategory: 'all',
   activeMgmtId: 'financial',
+  activeHubTab: 'reviews',
   cart: {
     vesselId: '80ft-azimut',
     duration: '4h',
@@ -69,7 +70,6 @@ window.addEventListener('DOMContentLoaded', () => {
   const gallery = createGalleryModal({ refreshIcons });
 
   const syncBuilders = () => {
-    rerenderInlineBuilder();
     rerenderCart();
   };
 
@@ -93,51 +93,18 @@ window.addEventListener('DOMContentLoaded', () => {
       refreshIcons,
     });
 
-  const rerenderInlineBuilder = () =>
-    renderInlineBuilder({
-      state,
-      onSelectVessel: (id) => {
-        state.cart.vesselId = id;
-        hero.loadVessel(id);
-        rerenderReveal();
-        rerenderAddons();
-        syncBuilders();
-      },
-      onSetDuration: (dur) => {
-        state.cart.duration = dur;
-        if (dur === 'multiDay' && (!state.cart.endDate || state.cart.endDate <= state.cart.date)) {
-          state.cart.endDate = getDefaultMultiDayEnd(state.cart.date);
-        }
-        syncBuilders();
-      },
-      onSetDate: (dateStr) => {
-        state.cart.date = dateStr;
-        if (state.cart.duration === 'multiDay' && (!state.cart.endDate || state.cart.endDate <= dateStr)) {
-          state.cart.endDate = getDefaultMultiDayEnd(dateStr);
-        }
-        syncBuilders();
-      },
-      onSetEndDate: (endStr) => {
-        state.cart.endDate = endStr;
-        syncBuilders();
-      },
-      onSetStartTime: (tm) => {
-        state.cart.startTime = tm;
-        syncBuilders();
-      },
-      onSetGuests: (g) => {
-        state.cart.guests = g;
-        syncBuilders();
-      },
-      onToggleAddon: handleToggleAddon,
-      onFixDuration6h: () => {
-        state.cart.duration = '6h';
-        syncBuilders();
-        showToast(state.lang === 'es' ? 'Duración actualizada a 6 horas' : 'Updated charter duration to 6 hours');
-      },
-      onOpenCart: openCartDrawer,
-      refreshIcons,
-    });
+  const handleBookVessel = (id) => {
+    state.cart.vesselId = id;
+    hero.loadVessel(id);
+    const name = FLEET.find((f) => f.id === id)?.name || '';
+    trackCrmEvent('vessel_customize', { page: 'home', vessel: name, language: state.lang });
+    rerenderAddons();
+    syncBuilders();
+    setCheckoutStep(1);
+    openCartDrawer();
+  };
+
+  const hero = createHeroShowcase(state, { onBookVessel: handleBookVessel });
 
   const handleInspect3D = (id) => {
     hero.loadVessel(id);
@@ -146,37 +113,6 @@ window.addEventListener('DOMContentLoaded', () => {
     trackCrmEvent('vessel_preview', { page: 'home', vessel: name, language: state.lang });
     showToast(state.lang === 'es' ? `${name} en portada` : `Loaded ${name} in Hero Showcase`);
   };
-
-  const handleBookVessel = (id) => {
-    state.cart.vesselId = id;
-    hero.loadVessel(id);
-    const name = FLEET.find((f) => f.id === id)?.name || '';
-    trackCrmEvent('vessel_customize', { page: 'home', vessel: name, language: state.lang });
-    rerenderReveal();
-    rerenderAddons();
-    syncBuilders();
-    openCartDrawer();
-  };
-
-  const hero = createHeroShowcase(state, { onBookVessel: handleBookVessel });
-
-  const rerenderReveal = () =>
-    renderVesselReveal({
-      state,
-      onInspect3D: handleInspect3D,
-      onBookVessel: handleBookVessel,
-      onOpenGallery: (title, subtitle, photos) => {
-        trackCrmEvent('vessel_gallery_open', { page: 'home', vessel: title, language: state.lang });
-        gallery.open(title, subtitle, photos);
-      },
-      onSelectPackage: (dur) => {
-        state.cart.duration = dur;
-        syncBuilders();
-        document.getElementById('charter-builder').scrollIntoView({ behavior: 'smooth' });
-        showToast(state.lang === 'es' ? 'Itinerario cargado al cotizador' : 'Itinerary loaded into Charter Builder');
-      },
-      refreshIcons,
-    });
 
   const rerenderFleet = () =>
     renderFleetSection({
@@ -310,7 +246,6 @@ window.addEventListener('DOMContentLoaded', () => {
         ? 'EN <span class="text-white/40">|</span> <span class="text-white/60">ES</span>'
         : '<span class="text-white/60">EN</span> <span class="text-white/40">|</span> ES';
     hero.renderLanguage();
-    rerenderReveal();
     rerenderFleet();
     rerenderAddons();
     rerenderManagement();
@@ -329,7 +264,6 @@ window.addEventListener('DOMContentLoaded', () => {
   cartSelect.addEventListener('change', (e) => {
     state.cart.vesselId = e.target.value;
     hero.loadVessel(e.target.value);
-    rerenderReveal();
     rerenderAddons();
     syncBuilders();
   });
@@ -342,32 +276,24 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Dribbble 5-field Quick Finder below Hero
+  // Simplified 3-Field Quick Finder below Hero
   document.getElementById('qf-search-btn')?.addEventListener('click', () => {
-    const dur = document.getElementById('qf-duration')?.value || '4h';
     const marina = document.getElementById('qf-marina')?.value || 'all';
-    const length = document.getElementById('qf-length')?.value || 'all';
     const guests = Number(document.getElementById('qf-guests')?.value || 8);
     const price = document.getElementById('qf-price')?.value || 'all';
 
     state.marinaFilter = marina;
-    state.lengthFilter = length;
     state.priceFilter = price;
-    state.cart.duration = dur;
     state.cart.guests = guests;
-    if (dur === 'multiDay' && (!state.cart.endDate || state.cart.endDate <= state.cart.date)) {
-      state.cart.endDate = getDefaultMultiDayEnd(state.cart.date);
-    }
 
     updateFleetFilterPills(state);
     rerenderFleet();
-    rerenderReveal();
     syncBuilders();
 
     const matched = document.getElementById('fleet-count')?.textContent || '0';
     trackCrmEvent('quick_finder_search', {
       page: 'home',
-      label: `${dur} | ${marina} | ${price}`,
+      label: `${marina} | ${price} | ${guests}g`,
       language: state.lang,
     });
     showToast(
@@ -378,25 +304,105 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' });
   });
 
+  // Header Visual Experiences Dropdown (all 6 Landing Pages)
+  const expTrigger = document.getElementById('nav-exp-trigger');
+  const expMenu = document.getElementById('nav-exp-menu');
+  const setExpMenuOpen = (open) => {
+    if (!expTrigger || !expMenu) return;
+    expMenu.classList.toggle('hidden', !open);
+    expTrigger.setAttribute('aria-expanded', String(open));
+  };
+  if (expTrigger && expMenu) {
+    expTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setExpMenuOpen(expMenu.classList.contains('hidden'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!expMenu.contains(e.target) && !expTrigger.contains(e.target)) setExpMenuOpen(false);
+    });
+  }
+
+  // Unified 4-Tab Concierge Hub + anchor auto-switching
+  const setActiveHubTab = (tabId) => {
+    state.activeHubTab = tabId;
+    document.querySelectorAll('.hub-tab-btn').forEach((btn) => {
+      const active = btn.dataset.hubTab === tabId;
+      btn.className = active
+        ? 'hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#D8A96B] text-[#140F0C] transition-colors'
+        : 'hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap text-[#DDD0BE] hover:text-white transition-colors';
+    });
+    document.querySelectorAll('[data-hub-panel]').forEach((panel) => {
+      panel.classList.toggle('hidden', panel.dataset.hubPanel !== tabId);
+    });
+  };
+  document.querySelectorAll('.hub-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setActiveHubTab(btn.dataset.hubTab));
+  });
+  document.addEventListener('click', (e) => {
+    const a = e.target?.closest?.('a[href^="#"]');
+    if (!a) return;
+    const hash = a.getAttribute('href').slice(1);
+    if (['reviews', 'marinas', 'management', 'faq'].includes(hash)) {
+      e.preventDefault();
+      setActiveHubTab(hash);
+      document.getElementById('info-hub')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (hash === 'charter-builder') {
+      e.preventDefault();
+      setCheckoutStep(1);
+      openCartDrawer();
+    }
+  });
+
+  // Horizontal Rail Prev/Next & Carousel/Grid Toggle
+  const fleetGridEl = document.getElementById('fleet-grid');
+  document.getElementById('fleet-prev')?.addEventListener('click', () => {
+    fleetGridEl?.scrollBy({ left: -430, behavior: 'smooth' });
+  });
+  document.getElementById('fleet-next')?.addEventListener('click', () => {
+    fleetGridEl?.scrollBy({ left: 430, behavior: 'smooth' });
+  });
+  document.getElementById('fleet-view-toggle')?.addEventListener('click', () => {
+    state.fleetView = state.fleetView === 'carousel' ? 'grid' : 'carousel';
+    rerenderFleet();
+  });
+
+  const addonsGridEl = document.getElementById('addons-grid');
+  document.getElementById('addons-prev')?.addEventListener('click', () => {
+    addonsGridEl?.scrollBy({ left: -320, behavior: 'smooth' });
+  });
+  document.getElementById('addons-next')?.addEventListener('click', () => {
+    addonsGridEl?.scrollBy({ left: 320, behavior: 'smooth' });
+  });
+
   document.getElementById('cta-open-builder')?.addEventListener('click', () => {
     trackCrmEvent('cart_drawer_open', { page: 'home', label: 'cta-banner', language: state.lang });
+    setCheckoutStep(1);
     openCartDrawer();
   });
   document.getElementById('hero-schedule-btn')?.addEventListener('click', () => {
     trackCrmEvent('cart_drawer_open', { page: 'home', label: 'hero-reserve', language: state.lang });
+    setCheckoutStep(1);
     openCartDrawer();
   });
 
-  // Scrolled Header Surface (transparent over hero -> crisp dark glass over white sections)
+  // Scrolled Header Surface + Sticky Mobile Bottom Checkout Bar
   const siteHeader = document.getElementById('site-header');
+  const stickyBar = document.getElementById('mobile-sticky-bar');
   const syncHeaderScroll = () => {
-    if (!siteHeader) return;
-    const scrolled = window.scrollY > 40;
-    siteHeader.classList.toggle('bg-[#140F0C]/90', scrolled);
-    siteHeader.classList.toggle('backdrop-blur-xl', scrolled);
-    siteHeader.classList.toggle('border-b', scrolled);
-    siteHeader.classList.toggle('border-[#D8A96B]/20', scrolled);
-    siteHeader.classList.toggle('shadow-xl', scrolled);
+    if (siteHeader) {
+      const scrolled = window.scrollY > 40;
+      siteHeader.classList.toggle('bg-[#140F0C]/90', scrolled);
+      siteHeader.classList.toggle('backdrop-blur-xl', scrolled);
+      siteHeader.classList.toggle('border-b', scrolled);
+      siteHeader.classList.toggle('border-[#D8A96B]/20', scrolled);
+      siteHeader.classList.toggle('shadow-xl', scrolled);
+    }
+    if (stickyBar) {
+      const showSticky = window.scrollY > 360;
+      stickyBar.classList.toggle('translate-y-24', !showSticky);
+      stickyBar.classList.toggle('opacity-0', !showSticky);
+      stickyBar.classList.toggle('pointer-events-none', !showSticky);
+    }
   };
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });
   syncHeaderScroll();
@@ -437,11 +443,21 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Cart drawer controls
+  // Cart drawer & 2-Step Checkout controls
   document.getElementById('open-cart-btn').addEventListener('click', () => {
     trackCrmEvent('cart_drawer_open', { page: 'home', label: 'header-book-now', language: state.lang });
+    setCheckoutStep(1);
     openCartDrawer();
   });
+  document.getElementById('sticky-checkout-btn')?.addEventListener('click', () => {
+    trackCrmEvent('cart_drawer_open', { page: 'home', label: 'mobile-sticky-bar', language: state.lang });
+    setCheckoutStep(1);
+    openCartDrawer();
+  });
+  document.getElementById('checkout-tab-1')?.addEventListener('click', () => setCheckoutStep(1));
+  document.getElementById('checkout-tab-2')?.addEventListener('click', () => setCheckoutStep(2));
+  document.getElementById('checkout-next-btn')?.addEventListener('click', () => setCheckoutStep(2));
+  document.getElementById('checkout-back-btn')?.addEventListener('click', () => setCheckoutStep(1));
   document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
   document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
   document.getElementById('cart-browse-addons').addEventListener('click', closeCartDrawer);
@@ -507,7 +523,7 @@ window.addEventListener('DOMContentLoaded', () => {
       estimatedTotal: `$${quote.finalTotal.toLocaleString()}`,
       ...contact,
     });
-    await submitCrmLead({
+    const createdLead = await submitCrmLead({
       formName: 'charter-request',
       sourcePage: 'index.html',
       occasion: 'Private Charter',
@@ -525,6 +541,8 @@ window.addEventListener('DOMContentLoaded', () => {
       ...contact,
     });
 
+    const refEl = document.getElementById('charter-ref-id');
+    if (refEl) refEl.textContent = createdLead?.leadId || 'OMM-CONFIRMED';
     document.getElementById('charter-whatsapp-link').href = buildWhatsAppQuoteUrl(state, contact);
     document.getElementById('charter-confirm-summary').textContent =
       state.lang === 'es'
@@ -538,8 +556,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('charter-new-btn').addEventListener('click', () => {
-    confirmBox.classList.add('hidden');
-    charterForm.classList.remove('hidden');
+    setCheckoutStep(1);
   });
 
   document.getElementById('lang-toggle').addEventListener('click', () => {
@@ -628,6 +645,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      setExpMenuOpen(false);
       closeOffer();
       closeMgmt();
       closeCartDrawer();
@@ -643,9 +661,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   // Initial renders
-  rerenderReveal();
   rerenderFleet();
-  rerenderInlineBuilder();
   rerenderAddons();
   rerenderManagement();
   rerenderReviews();
@@ -657,5 +673,9 @@ window.addEventListener('DOMContentLoaded', () => {
     applyLanguage('es');
   } else {
     refreshIcons();
+  }
+  if ((deepVessel && FLEET.some((v) => v.id === deepVessel)) || window.location.hash === '#charter-builder') {
+    setCheckoutStep(1);
+    openCartDrawer();
   }
 });

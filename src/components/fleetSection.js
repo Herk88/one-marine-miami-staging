@@ -23,23 +23,37 @@ export function renderFleetSection({
   countEl.textContent = filtered.length;
   grid.innerHTML = '';
 
+  const isCarousel = (state.fleetView || 'carousel') === 'carousel';
+  grid.className = isCarousel
+    ? 'luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4'
+    : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+
+  const arrowsEl = document.getElementById('fleet-arrows');
+  if (arrowsEl) {
+    arrowsEl.classList.toggle('hidden', !isCarousel);
+    arrowsEl.classList.toggle('sm:inline-flex', isCarousel);
+  }
+  const viewToggle = document.getElementById('fleet-view-toggle');
+  if (viewToggle) {
+    viewToggle.textContent = isCarousel ? t.fleet_view_grid || 'Show All 9' : t.fleet_view_carousel || 'Carousel View';
+  }
+
   if (filtered.length === 0) {
     const emptyMsg =
       state.lang === 'es'
         ? 'Ningún yate coincide con esta combinación. Prueba restablecer los filtros.'
         : 'No vessels match this combination. Try resetting filters.';
-    grid.innerHTML = `<div class="col-span-full text-center py-16 bg-[#1C1510] border border-[#D8A96B]/20 rounded-xl text-white/60 text-sm">${emptyMsg}</div>`;
+    grid.innerHTML = `<div class="w-full col-span-full text-center py-14 bg-[#1C1510] border border-[#D8A96B]/20 rounded-xl text-white/60 text-sm">${emptyMsg}</div>`;
     return;
   }
 
   const isEs = state.lang === 'es';
-  const fromLabel = isEs ? 'DESDE' : 'CHARTER FROM';
+  const fromLabel = isEs ? 'DESDE' : 'FROM (4H)';
   const lenLabel = isEs ? 'ESLORA' : 'LENGTH';
-  const capLabel = isEs ? 'CAPACIDAD' : 'CAPACITY';
+  const capLabel = isEs ? 'CAPACIDAD' : 'USCG MAX';
   const guestsVal = isEs ? '13 Invitados' : '13 Guests';
   const photosLabel = isEs ? 'fotos' : 'photos';
 
-  // Showcase 105FT Dominator Senay as a 21:9 Flagship Panorama when viewing unfiltered / multi-vessel grid
   const ordered = [...filtered];
   const flagshipIdx = ordered.findIndex((v) => v.id === '105ft-dominator-senay');
   if (flagshipIdx > 0 && ordered.length > 2) {
@@ -47,12 +61,11 @@ export function renderFleetSection({
     ordered.unshift(flagship);
   }
 
-  ordered.forEach((v, idx) => {
-    const isFlagshipSpan = idx === 0 && v.id === '105ft-dominator-senay' && ordered.length > 2;
+  ordered.forEach((v) => {
     const card = document.createElement('article');
     card.className = `${
-      isFlagshipSpan ? 'lg:col-span-2 min-h-[420px] sm:min-h-[490px]' : 'min-h-[390px] sm:min-h-[440px]'
-    } relative rounded-xl overflow-hidden border border-[#D8A96B]/20 hover:border-[#D8A96B]/65 transition-all duration-500 group bg-[#1C1510] flex flex-col justify-between`;
+      isCarousel ? 'w-[84vw] sm:w-[390px] lg:w-[410px] shrink-0 snap-start' : ''
+    } min-h-[370px] sm:min-h-[400px] relative rounded-2xl overflow-hidden border border-[#D8A96B]/20 hover:border-[#D8A96B]/65 transition-all duration-500 group bg-[#1C1510] flex flex-col justify-between`;
 
     const hi = isEs ? v.highlightEs : v.highlight;
 
@@ -61,8 +74,8 @@ export function renderFleetSection({
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/55 to-black/25"></div>
 
       <!-- Top Meta Bar -->
-      <div class="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-2">
-        <span class="px-3.5 py-1 rounded-full bg-[#140F0C]/75 backdrop-blur-md border border-[#D8A96B]/30 text-[10px] uppercase tracking-[0.2em] font-medium text-[#F3D9AD]">${v.marina}</span>
+      <div class="relative z-10 p-5 flex items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-[#140F0C]/75 backdrop-blur-md border border-[#D8A96B]/30 text-[10px] uppercase tracking-[0.2em] font-medium text-[#F3D9AD]">${v.marina}</span>
         <button type="button" data-gallery="${v.id}" class="open-gallery-btn px-3 py-1 rounded-full bg-[#140F0C]/70 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[0.14em] text-[#FAF3E8]/85 hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
           <i data-lucide="camera" class="w-3 h-3 text-[#D8A96B]"></i>
           <span>${v.photos.length} ${photosLabel}</span>
@@ -70,21 +83,14 @@ export function renderFleetSection({
       </div>
 
       <!-- Bottom Dark-Overlay Editorial Details -->
-      <div class="relative z-10 p-5 sm:p-7 mt-auto">
-        ${
-          isFlagshipSpan
-            ? `<div class="text-[10px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold mb-1">${
-                isEs ? 'Buque Insignia de la Flota' : 'Fleet Flagship Superyacht'
-              }</div>`
-            : ''
-        }
-        <h3 class="font-luxury ${isFlagshipSpan ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'} font-normal text-[#FAF3E8] leading-none">
+      <div class="relative z-10 p-5 sm:p-6 mt-auto">
+        <h3 class="font-luxury text-3xl sm:text-4xl font-normal text-[#FAF3E8] leading-none">
           ${v.name}
         </h3>
-        <p class="text-xs sm:text-sm text-white/70 mt-2 line-clamp-1">${hi}</p>
+        <p class="text-xs text-white/70 mt-1.5 line-clamp-1">${hi}</p>
 
-        <!-- 3-Column Hairline Specs -->
-        <div class="grid grid-cols-3 gap-3 border-y border-white/15 py-3 my-4 text-xs">
+        <!-- 3-Column Scannable Hairline Specs -->
+        <div class="grid grid-cols-3 gap-2 border-y border-white/15 py-2.5 my-3.5 text-xs">
           <div>
             <div class="text-[9px] uppercase tracking-[0.18em] text-white/50">${lenLabel}</div>
             <div class="font-medium text-[#FAF3E8] mt-0.5">${v.length} FT</div>
@@ -99,18 +105,18 @@ export function renderFleetSection({
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-4 text-xs">
-            <button type="button" data-gallery="${v.id}" class="open-gallery-btn font-medium text-white/75 hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 text-xs">
+            <button type="button" data-gallery="${v.id}" class="open-gallery-btn font-medium text-white/80 hover:text-[#F3D9AD] transition-colors inline-flex items-center gap-1">
               <i data-lucide="images" class="w-3.5 h-3.5 text-[#D8A96B]"></i>
               <span>${t.btn_photos}</span>
             </button>
-            <button type="button" data-inspect="${v.id}" class="inspect-3d-btn font-medium text-[#D8A96B] hover:text-[#FAF3E8] transition-colors inline-flex items-center gap-1.5">
+            <button type="button" data-inspect="${v.id}" class="inspect-3d-btn font-medium text-[#D8A96B] hover:text-[#FAF3E8] transition-colors inline-flex items-center gap-1">
               <i data-lucide="eye" class="w-3.5 h-3.5"></i>
               <span>${t.btn_3d}</span>
             </button>
           </div>
-          <button type="button" data-book="${v.id}" class="book-vessel-btn py-2.5 px-5 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold bg-[#FAF3E8] text-[#140F0C] hover:bg-[#D8A96B] transition-colors inline-flex items-center gap-1.5">
+          <button type="button" data-book="${v.id}" class="book-vessel-btn py-2 px-4 rounded-full text-[11px] uppercase tracking-[0.12em] font-semibold bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-1.5 shadow-lg">
             <span>${t.btn_customize}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>

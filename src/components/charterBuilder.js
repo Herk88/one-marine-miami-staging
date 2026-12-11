@@ -1,5 +1,7 @@
-import { DURATION_LABELS, FLEET } from '../data/catalog.js';
-import { calculateCharterQuote, getDefaultMultiDayEnd } from '../lib/pricing.js';
+import { ADDONS, DURATION_LABELS, FLEET } from '../data/catalog.js';
+import { calculateCharterQuote, getDefaultMultiDayEnd, getEffectiveAddonPrice } from '../lib/pricing.js';
+
+const QUICK_TOY_IDS = ['seabob', 'floating-pool', 'waterslide', 'trampoline'];
 
 export function renderCharterBuilder({
   state,
@@ -14,9 +16,25 @@ export function renderCharterBuilder({
   const v = quote.vessel;
 
   document.getElementById('cart-vessel').value = v.id;
+  const imgEl = document.getElementById('cart-vessel-img');
+  if (imgEl) {
+    imgEl.src = v.img;
+    imgEl.alt = v.name;
+  }
+  const titleEl = document.getElementById('cart-vessel-title');
+  if (titleEl) titleEl.textContent = v.name;
   document.getElementById('cart-vessel-meta').textContent = `${v.marina} · ${v.length} ft · ${
     isEs ? `Hasta ${v.guests} invitados` : `Up to ${v.guests} guests`
   }`;
+
+  const headerTotalEl = document.getElementById('cart-header-total');
+  if (headerTotalEl) headerTotalEl.textContent = `$${quote.finalTotal.toLocaleString()}`;
+  const stickyNameEl = document.getElementById('sticky-vessel-name');
+  if (stickyNameEl) stickyNameEl.textContent = v.name;
+  const stickyTotalEl = document.getElementById('sticky-total-price');
+  if (stickyTotalEl) {
+    stickyTotalEl.textContent = `${isEs ? 'Est.' : 'Est.'} $${quote.finalTotal.toLocaleString()} · ${v.marina}`;
+  }
 
   const dateInput = document.getElementById('cart-date');
   dateInput.value = state.cart.date;
@@ -72,9 +90,44 @@ export function renderCharterBuilder({
     const key = btn.dataset.hours;
     btn.className =
       key === state.cart.duration
-        ? 'dur-btn py-2 rounded-lg text-xs font-semibold bg-gold text-abyss'
-        : 'dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-gold/40';
+        ? 'dur-btn py-2 rounded-lg text-xs font-semibold bg-[#D8A96B] text-[#140F0C]'
+        : 'dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-[#D8A96B]/40';
   });
+
+  // Quick-Tap Popular Water Toys inside Step 1
+  const quickToysEl = document.getElementById('cart-quick-toys');
+  if (quickToysEl) {
+    quickToysEl.innerHTML = QUICK_TOY_IDS.map((id) => {
+      const a = ADDONS.find((x) => x.id === id);
+      if (!a) return '';
+      const active = state.cart.addonIds.includes(id);
+      const eff = getEffectiveAddonPrice(v, a);
+      const name = isEs ? a.nameEs : a.name;
+      const priceLabel = eff.included
+        ? isEs
+          ? 'Incluido ($0)'
+          : 'Included ($0)'
+        : `$${eff.price}`;
+      return `
+        <button type="button" data-cart-toy="${id}" class="cart-quick-toy-btn p-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${
+          active
+            ? 'bg-[#D8A96B]/15 border-[#D8A96B] text-[#FAF3E8]'
+            : 'bg-[#140F0C] border-white/12 text-white/80 hover:border-[#D8A96B]/55'
+        }">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold truncate">${name}</div>
+            <div class="text-[10px] ${eff.included ? 'text-emerald-400' : 'text-[#BFA992]'}">${priceLabel}${
+        a.minHours > 4 && !eff.included ? ' · 6h' : ''
+      }</div>
+          </div>
+          <span class="text-xs font-bold text-[#F3D9AD] shrink-0">${active ? '✓' : '+'}</span>
+        </button>
+      `;
+    }).join('');
+    quickToysEl.querySelectorAll('.cart-quick-toy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => onToggleAddon(btn.dataset.cartToy));
+    });
+  }
 
   // Add-ons + Catering combined list
   const addonsList = document.getElementById('cart-addons-list');
@@ -90,11 +143,11 @@ export function renderCharterBuilder({
     } else if (a.effectivePrice !== null) {
       statusLine = `<span class="text-[#DDD0BE]">$${a.effectivePrice.toLocaleString()}</span>`;
     } else {
-      statusLine = `<span class="text-aqua">${isEs ? 'Cotización personalizada' : 'Custom Quote'}</span>`;
+      statusLine = `<span class="text-[#F3D9AD]">${isEs ? 'Cotización personalizada' : 'Custom Quote'}</span>`;
     }
 
     rows.push(`
-      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-abyss/80 border ${
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#140F0C]/90 border ${
         a.blocked ? 'border-amber-400/60' : 'border-white/10'
       } text-xs">
         <div>
@@ -110,7 +163,7 @@ export function renderCharterBuilder({
 
   quote.selectedCatering.forEach((c) => {
     rows.push(`
-      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-abyss/80 border border-white/10 text-xs">
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#140F0C]/90 border border-white/10 text-xs">
         <div>
           <div class="text-white font-medium">${c.name} (${c.sizeLabel})</div>
           <div class="text-[11px] text-[#DDD0BE]">$${c.unitPrice} × ${c.qty} = $${c.lineTotal}</div>
@@ -240,11 +293,36 @@ export function renderCharterBuilder({
 
   const submitBtn = document.getElementById('submit-charter-btn');
   submitBtn.disabled = !quote.canSubmit;
+  const nextBtn = document.getElementById('checkout-next-btn');
+  if (nextBtn) nextBtn.disabled = !quote.canSubmit;
 
   const badgeCount = 1 + state.cart.addonIds.length + quote.totalPlatters;
   document.getElementById('cart-badge').textContent = badgeCount;
 
   refreshIcons();
+}
+
+export function setCheckoutStep(step = 1) {
+  const s1 = document.getElementById('checkout-step-1');
+  const s2 = document.getElementById('checkout-step-2');
+  const t1 = document.getElementById('checkout-tab-1');
+  const t2 = document.getElementById('checkout-tab-2');
+  const isStep2 = Number(step) === 2;
+
+  if (s1) s1.classList.toggle('hidden', isStep2);
+  if (s2) s2.classList.toggle('hidden', !isStep2);
+  if (t1 && t2) {
+    t1.className = !isStep2
+      ? 'py-1.5 px-3 rounded-full font-semibold bg-[#D8A96B] text-[#140F0C] transition-colors'
+      : 'py-1.5 px-3 rounded-full font-medium text-[#BFA992] hover:text-white transition-colors';
+    t2.className = isStep2
+      ? 'py-1.5 px-3 rounded-full font-semibold bg-[#D8A96B] text-[#140F0C] transition-colors'
+      : 'py-1.5 px-3 rounded-full font-medium text-[#BFA992] hover:text-white transition-colors';
+  }
+  if (!isStep2) {
+    document.getElementById('charter-confirmation')?.classList.add('hidden');
+    document.getElementById('charter-request-form')?.classList.remove('hidden');
+  }
 }
 
 export function openCartDrawer() {

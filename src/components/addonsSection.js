@@ -9,34 +9,40 @@ export function renderAddonsSection({
   refreshIcons,
 }) {
   const grid = document.getElementById('addons-grid');
+  const banner = document.getElementById('addons-policy-banner');
   grid.innerHTML = '';
 
   const vessel = FLEET.find((f) => f.id === state.cart.vesselId) || FLEET[7];
   const isEs = state.lang === 'es';
 
-  // Render Catering platters when 'Catering' tab is active (or show Catering summary card under 'all')
-  if (state.addonCategory === 'Catering') {
-    const noteBanner = document.createElement('div');
-    noteBanner.className = 'sm:col-span-2 rounded-xl p-4 bg-[#241B15] border border-[#D8A96B]/25 flex flex-wrap items-center justify-between gap-2 text-xs';
-    noteBanner.innerHTML = `
-      <div>
-        <strong class="text-[#F3D9AD]">${isEs ? 'Regla de Catering:' : 'Catering Policy:'}</strong>
-        <span class="text-white/70">${
-          isEs
-            ? ' Mínimo 2 bandejas por chárter y al menos 36 horas antes de zarpar.'
-            : ' Minimum 2 platters per charter, placed at least 36 hours prior to departure.'
-        }</span>
-      </div>
-      <span class="px-3 py-1 rounded-full bg-[#D8A96B] text-[#140F0C] font-semibold">24 ${isEs ? 'Opciones' : 'Platters'}</span>
-    `;
-    grid.appendChild(noteBanner);
+  if (banner) {
+    if (state.addonCategory === 'Catering') {
+      banner.className = 'rounded-xl p-3.5 bg-[#241B15] border border-[#D8A96B]/25 flex flex-wrap items-center justify-between gap-2 text-xs';
+      banner.innerHTML = `
+        <div>
+          <strong class="text-[#F3D9AD]">${isEs ? 'Regla de Catering:' : 'Catering Policy:'}</strong>
+          <span class="text-white/70">${
+            isEs
+              ? ' Mínimo 2 bandejas por chárter y al menos 36 horas antes de zarpar.'
+              : ' Minimum 2 platters per charter, placed at least 36 hours prior to departure.'
+          }</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-[#D8A96B] text-[#140F0C] font-semibold">24 ${isEs ? 'Opciones' : 'Platters'}</span>
+      `;
+    } else {
+      banner.className = 'hidden';
+      banner.innerHTML = '';
+    }
+  }
 
+  // Render Catering platters when 'Catering' tab is active
+  if (state.addonCategory === 'Catering') {
     CATERING_PLATTERS.forEach((p) => {
       const selected = state.cart.cateringItems.find((c) => c.id === p.id);
       const activeSize = selected ? selected.sizeId : 'sm';
       const activeQty = selected ? selected.qty : 0;
       const card = document.createElement('div');
-      card.className = `rounded-xl overflow-hidden border transition-all flex flex-col justify-between bg-[#241B15] ${
+      card.className = `w-[78vw] sm:w-[290px] shrink-0 snap-start rounded-2xl overflow-hidden border transition-all flex flex-col justify-between bg-[#241B15] ${
         selected ? 'border-[#D8A96B] shadow-xl' : 'border-white/12 hover:border-[#D8A96B]/55'
       }`;
       card.innerHTML = `
@@ -109,7 +115,7 @@ export function renderAddonsSection({
     }
 
     const card = document.createElement('div');
-    card.className = `rounded-xl overflow-hidden border transition-all flex flex-col justify-between bg-[#241B15] ${
+    card.className = `w-[78vw] sm:w-[290px] shrink-0 snap-start rounded-2xl overflow-hidden border transition-all flex flex-col justify-between bg-[#241B15] ${
       inCart ? 'border-[#D8A96B] shadow-xl' : 'border-white/12 hover:border-[#D8A96B]/55'
     }`;
     card.innerHTML = `

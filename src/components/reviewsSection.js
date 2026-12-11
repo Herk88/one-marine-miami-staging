@@ -107,18 +107,22 @@ export function renderReviewsSection({ state, refreshIcons }) {
   gridEl.innerHTML = OCCASION_HIGHLIGHTS.map((h) => {
     const copy = isEs ? h.es : h.en;
     return `
-      <article class="bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl p-6 flex flex-col justify-between gap-4 hover:border-[#D8A96B]/45 transition-colors">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="w-8 h-8 rounded-lg bg-[#D8A96B]/15 border border-[#D8A96B]/30 flex items-center justify-center">
+      <article class="group bg-[#1C1510] border border-[#D8A96B]/20 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#D8A96B]/50 transition-colors">
+        <div>
+          <div class="relative h-32 sm:h-36 overflow-hidden bg-[#140F0C]">
+            <img src="${escapeHtml(h.img || '/media/hero/hero-poster.jpg')}" alt="${escapeHtml(copy.occasion)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C1510] via-[#1C1510]/30 to-transparent"></div>
+            <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-[#140F0C]/80 backdrop-blur-md border border-[#D8A96B]/35 flex items-center justify-center">
               <i data-lucide="${escapeHtml(h.icon)}" class="w-4 h-4 text-[#D8A96B]"></i>
             </span>
-            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#241B15] border border-[#D8A96B]/25 text-[#F3D9AD]">${escapeHtml(h.vessel)}</span>
+            <span class="absolute top-3 right-3 text-[11px] px-2.5 py-0.5 rounded-full bg-[#140F0C]/80 backdrop-blur-md border border-[#D8A96B]/30 text-[#F3D9AD]">${escapeHtml(h.vessel)}</span>
           </div>
-          <div class="text-[11px] uppercase tracking-[0.2em] text-[#D8A96B] font-semibold">${copy.occasion}</div>
-          <p class="text-sm text-[#DDD0BE] leading-relaxed">${copy.summary}</p>
+          <div class="p-5 pb-3 space-y-2">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-[#D8A96B] font-semibold">${copy.occasion}</div>
+            <p class="text-sm text-[#DDD0BE] leading-relaxed">${copy.summary}</p>
+          </div>
         </div>
-        <div class="pt-3 border-t border-[#D8A96B]/15 flex items-center justify-between gap-2 text-xs text-[#BFA992]">
+        <div class="px-5 pb-5 pt-3 border-t border-[#D8A96B]/15 flex items-center justify-between gap-2 text-xs text-[#BFA992]">
           <span>${copy.meta}</span>
           <a href="./${escapeHtml(h.href)}?lang=${state.lang}" class="inline-flex items-center gap-1 text-[#F3D9AD] hover:text-white font-semibold transition-colors whitespace-nowrap">
             <span>${copy.cta}</span>

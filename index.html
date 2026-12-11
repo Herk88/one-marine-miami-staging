@@ -175,11 +175,65 @@
       </a>
 
       <!-- Center Navigation (fits single-line inside 1280px in EN & ES) -->
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-[13px] font-medium text-white/85 whitespace-nowrap">
-        <a href="#fleet" data-i18n="nav_fleet" class="hover:text-white transition-colors">Fleet</a>
-        <a href="#vessel-reveal" data-i18n="nav_reveal" class="hover:text-white transition-colors">Experience</a>
-        <a href="#charter-builder" data-i18n="nav_builder" class="hover:text-white transition-colors">Builder</a>
-        <a href="#addons" data-i18n="nav_addons" class="hover:text-white transition-colors">Add-Ons</a>
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-[13px] font-medium text-white/85 whitespace-nowrap">
+        <a href="#fleet" data-i18n="nav_fleet" class="hover:text-white transition-colors">Yachts</a>
+
+        <!-- Visual Experiences Dropdown for All 6 Landing Pages -->
+        <div id="nav-exp-wrap" class="relative">
+          <button id="nav-exp-trigger" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 hover:text-[#F3D9AD] transition-colors">
+            <span data-i18n="nav_experiences">Experiences</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#D8A96B]"></i>
+          </button>
+          <div id="nav-exp-menu" class="hidden absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[480px] z-50">
+            <div class="rounded-2xl bg-[#19120E]/95 backdrop-blur-2xl border border-[#D8A96B]/30 p-3 shadow-2xl grid grid-cols-2 gap-2">
+              <a href="./birthdays.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#241B15] transition-colors group">
+                <img src="/media/fleet/65ft-azimut-lchaim/0001.jpg" alt="Birthdays" class="w-11 h-11 rounded-lg object-cover border border-[#D8A96B]/25 shrink-0" loading="lazy" />
+                <div class="min-w-0">
+                  <div data-i18n="exp_birthdays" class="text-xs font-semibold text-[#FAF3E8] group-hover:text-[#F3D9AD] truncate">Birthdays</div>
+                  <div class="text-[10px] text-[#BFA992] truncate">From $1,499 · DJ &amp; Pool</div>
+                </div>
+              </a>
+              <a href="./bachelorettes.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#241B15] transition-colors group">
+                <img src="/media/fleet/60ft-azimut-freedom/boat-7.jpg" alt="Bachelorettes" class="w-11 h-11 rounded-lg object-cover border border-[#D8A96B]/25 shrink-0" loading="lazy" />
+                <div class="min-w-0">
+                  <div data-i18n="exp_bachelorettes" class="text-xs font-semibold text-[#FAF3E8] group-hover:text-[#F3D9AD] truncate">Bachelorettes</div>
+                  <div class="text-[10px] text-[#BFA992] truncate">Bride Squad · Drone &amp; Decor</div>
+                </div>
+              </a>
+              <a href="./sandbar-trips.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#241B15] transition-colors group">
+                <img src="/media/fleet/53ft-azimut-el-faraon/0.jpg" alt="Sandbar Trips" class="w-11 h-11 rounded-lg object-cover border border-[#D8A96B]/25 shrink-0" loading="lazy" />
+                <div class="min-w-0">
+                  <div data-i18n="exp_sandbar" class="text-xs font-semibold text-[#FAF3E8] group-hover:text-[#F3D9AD] truncate">Sandbar Trips</div>
+                  <div class="text-[10px] text-[#BFA992] truncate">Haulover &amp; Nixon · Toys</div>
+                </div>
+              </a>
+              <a href="./corporate-events.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#241B15] transition-colors group">
+                <img src="/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg" alt="Corporate Events" class="w-11 h-11 rounded-lg object-cover border border-[#D8A96B]/25 shrink-0" loading="lazy" />
+                <div class="min-w-0">
+                  <div data-i18n="exp_corporate" class="text-xs font-semibold text-[#FAF3E8] group-hover:text-[#F3D9AD] truncate">Corporate Events</div>
+                  <div class="text-[10px] text-[#BFA992] truncate">105FT Flagship · Catering</div>
+                </div>
+              </a>
+              <a href="./proposals.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#241B15] transition-colors group">
+                <img src="/media/hero/hero-poster.jpg" alt="Proposals" class="w-11 h-11 rounded-lg object-cover border border-[#D8A96B]/25 shrink-0" loading="lazy" />
+                <div class="min-w-0">
+                  <div data-i18n="exp_proposals" class="text-xs font-semibold text-[#FAF3E8] group-hover:text-[#F3D9AD] truncate">Proposals</div>
+                  <div class="text-[10px] text-[#BFA992] truncate">Golden Hour · Live Sax</div>
+                </div>
+              </a>
+              <a href="./yacht-management.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[#241B15] transition-colors group">
+                <img src="/media/marinas/miami-beach-marina.png" alt="Yacht Management" class="w-11 h-11 rounded-lg object-cover border border-[#D8A96B]/25 shrink-0" loading="lazy" />
+                <div class="min-w-0">
+                  <div data-i18n="exp_management" class="text-xs font-semibold text-[#FAF3E8] group-hover:text-[#F3D9AD] truncate">Yacht Management</div>
+                  <div class="text-[10px] text-[#BFA992] truncate">Owner Revenue &amp; Care</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#addons" data-i18n="nav_addons" class="hover:text-white transition-colors">Upgrades</a>
+        <a href="#reviews" data-i18n="nav_reviews" class="hover:text-white transition-colors">Reviews</a>
         <a href="#management" data-i18n="nav_management" class="hover:text-white transition-colors">Management</a>
       </nav>
 
@@ -206,17 +260,27 @@
     </div>
 
     <!-- Dark Frosted Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D8A96B]/20 bg-[#19120E]/95 backdrop-blur-xl px-4 py-4 space-y-1.5 text-white shadow-2xl">
-      <a href="#studio-3d" data-i18n="nav_3d" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Home</a>
-      <a href="#fleet" data-i18n="nav_fleet" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Fleet</a>
-      <a href="#vessel-reveal" data-i18n="nav_reveal" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Experience</a>
-      <a href="#charter-builder" data-i18n="nav_builder" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Builder</a>
-      <a href="#addons" data-i18n="nav_addons" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Add-Ons</a>
-      <a href="#management" data-i18n="nav_management" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Management</a>
-      <a href="#reviews" data-i18n="nav_reviews" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Reviews</a>
-      <a href="#marinas" data-i18n="nav_marinas" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">Marinas</a>
-      <a href="#faq" data-i18n="nav_faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-white hover:bg-white/10">FAQ</a>
-      <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DDD0BE]">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D8A96B]/20 bg-[#19120E]/95 backdrop-blur-xl px-4 py-4 space-y-3 text-white shadow-2xl">
+      <div>
+        <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] font-semibold px-1 mb-2" data-i18n="exp_bar_label">Curated Miami Experiences</div>
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <a href="./birthdays.html" data-i18n="exp_birthdays" class="px-3 py-2 rounded-xl bg-[#241B15] border border-[#D8A96B]/20 text-[#FAF3E8] font-medium">Birthdays</a>
+          <a href="./bachelorettes.html" data-i18n="exp_bachelorettes" class="px-3 py-2 rounded-xl bg-[#241B15] border border-[#D8A96B]/20 text-[#FAF3E8] font-medium">Bachelorettes</a>
+          <a href="./sandbar-trips.html" data-i18n="exp_sandbar" class="px-3 py-2 rounded-xl bg-[#241B15] border border-[#D8A96B]/20 text-[#FAF3E8] font-medium">Sandbar Trips</a>
+          <a href="./corporate-events.html" data-i18n="exp_corporate" class="px-3 py-2 rounded-xl bg-[#241B15] border border-[#D8A96B]/20 text-[#FAF3E8] font-medium">Corporate Events</a>
+          <a href="./proposals.html" data-i18n="exp_proposals" class="px-3 py-2 rounded-xl bg-[#241B15] border border-[#D8A96B]/20 text-[#FAF3E8] font-medium">Proposals</a>
+          <a href="./yacht-management.html" data-i18n="exp_management" class="px-3 py-2 rounded-xl bg-[#241B15] border border-[#D8A96B]/20 text-[#FAF3E8] font-medium">Yacht Management</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-1 text-center text-xs pt-2 border-t border-white/10">
+        <a href="#fleet" data-i18n="nav_fleet" class="mobile-nav-link px-2 py-2 rounded-lg font-medium text-white hover:bg-white/10">Yachts</a>
+        <a href="#addons" data-i18n="nav_addons" class="mobile-nav-link px-2 py-2 rounded-lg font-medium text-white hover:bg-white/10">Upgrades</a>
+        <a href="#reviews" data-i18n="nav_reviews" class="mobile-nav-link px-2 py-2 rounded-lg font-medium text-white hover:bg-white/10">Reviews</a>
+        <a href="#marinas" data-i18n="nav_marinas" class="mobile-nav-link px-2 py-2 rounded-lg font-medium text-white hover:bg-white/10">Marinas</a>
+        <a href="#management" data-i18n="nav_management" class="mobile-nav-link px-2 py-2 rounded-lg font-medium text-white hover:bg-white/10">Management</a>
+        <a href="#faq" data-i18n="nav_faq" class="mobile-nav-link px-2 py-2 rounded-lg font-medium text-white hover:bg-white/10">FAQ</a>
+      </div>
+      <div class="pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DDD0BE]">
         <div class="flex items-center gap-3">
           <a href="tel:6454005499" class="inline-flex items-center gap-1 text-white font-semibold"><i data-lucide="phone" class="w-3.5 h-3.5 text-[#D8A96B]"></i> 645-400-5499</a>
           <a href="https://wa.me/16454005499" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-emerald-400 font-semibold">WhatsApp</a>
@@ -316,61 +380,14 @@
       </div>
     </section>
 
-    <!-- ALL-OBSIDIAN MONACO EDITORIAL MANIFESTO & HAIRLINE CONCIERGE FINDER (#140F0C) -->
-    <section id="quick-finder" class="bg-[#140F0C] text-[#FAF3E8] py-24 sm:py-32 border-b hairline-gold">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Vertical Champagne Hairline Ornament -->
-        <div class="w-px h-14 bg-gradient-to-b from-transparent via-[#D8A96B] to-transparent mx-auto mb-8"></div>
-
-        <div class="text-center max-w-4xl mx-auto mb-14">
-          <div class="text-[11px] uppercase tracking-[0.32em] text-[#D8A96B] font-semibold mb-4" data-i18n="qf_eyebrow">Private Yacht Brokerage · Miami</div>
-          <h2 class="font-luxury text-3xl sm:text-5xl lg:text-[54px] font-normal text-[#FAF3E8] leading-[1.12]" data-i18n="qf_title">
-            Curate Your <span class="italic text-[#F3D9AD]">Miami Voyage</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-white/55 mt-4 max-w-2xl mx-auto" data-i18n="qf_sub">Filter Miami's premier crewed fleet by experience, marina, vessel size, party size, and charter budget.</p>
-        </div>
-
-        <!-- Open Architectural Hairline Concierge Ribbon -->
-        <div class="border-y border-[#D8A96B]/25 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 flex-1">
-            <div class="lg:border-r lg:border-white/10 lg:pr-5">
-              <label for="qf-duration" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1.5" data-i18n="qf_lbl_exp">Experience</label>
-              <select id="qf-duration" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
-                <option value="4h">Half-Day (4h)</option>
-                <option value="6h">Sunset &amp; Sandbar (6h)</option>
-                <option value="8h">Full Bay Cruise (8h)</option>
-                <option value="fullDay">Full Day (10h)</option>
-                <option value="multiDay">Multi-Day Voyage</option>
-              </select>
-            </div>
-            <div class="lg:border-r lg:border-white/10 lg:pr-5">
-              <label for="qf-marina" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1.5" data-i18n="qf_lbl_marina">Location</label>
-              <select id="qf-marina" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
-                <option value="all">All 3 Miami Marinas</option>
-                <option value="Miami Beach Marina">Miami Beach Marina</option>
-                <option value="Regal Marina">Regal Marina</option>
-                <option value="Sea Isle Marina">Sea Isle Marina</option>
-              </select>
-            </div>
-            <div class="lg:border-r lg:border-white/10 lg:pr-5">
-              <label for="qf-length" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1.5" data-i18n="qf_lbl_len">Yacht Size</label>
-              <select id="qf-length" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
-                <option value="all">All Sizes (50–105 ft)</option>
-                <option value="50-55">50–55 ft Express</option>
-                <option value="60-65">60–65 ft Flybridge</option>
-                <option value="80-105">80–105 ft Superyacht</option>
-              </select>
-            </div>
-            <div class="lg:border-r lg:border-white/10 lg:pr-5">
-              <label for="qf-guests" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1.5" data-i18n="qf_lbl_guests">Party Size</label>
-              <select id="qf-guests" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
-                <option value="4">1–6 Guests (Intimate)</option>
-                <option value="8" selected>7–10 Guests</option>
-                <option value="13">11–13 Guests (USCG Max)</option>
-              </select>
-            </div>
-            <div>
-              <label for="qf-price" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1.5" data-i18n="qf_lbl_budget">Budget</label>
+    <!-- COMPACT 3-PILL SEARCH + 6 PHOTOGRAPHIC LANDING PAGE CARDS (#140F0C) -->
+    <section id="quick-finder" class="bg-[#140F0C] text-[#FAF3E8] py-10 sm:py-14 border-b hairline-gold">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <!-- Simplified 3-Choice Concierge Ribbon + Compact Trust Strip -->
+        <div class="rounded-2xl bg-[#1C1510] border border-[#D8A96B]/25 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+            <div class="sm:border-r sm:border-white/10 sm:pr-4">
+              <label for="qf-price" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1" data-i18n="qf_lbl_budget">Budget</label>
               <select id="qf-price" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
                 <option value="all">All Rates ($1,499+)</option>
                 <option value="under2000">Under $2,000</option>
@@ -378,415 +395,353 @@
                 <option value="superyacht">Superyacht ($5,000+)</option>
               </select>
             </div>
+            <div class="sm:border-r sm:border-white/10 sm:pr-4">
+              <label for="qf-marina" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1" data-i18n="qf_lbl_marina">Location</label>
+              <select id="qf-marina" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
+                <option value="all">All 3 Miami Marinas</option>
+                <option value="Miami Beach Marina">Miami Beach Marina</option>
+                <option value="Regal Marina">Regal Marina</option>
+                <option value="Sea Isle Marina">Sea Isle Marina</option>
+              </select>
+            </div>
+            <div>
+              <label for="qf-guests" class="block text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] mb-1" data-i18n="qf_lbl_guests">Party Size</label>
+              <select id="qf-guests" class="w-full bg-transparent text-sm font-medium text-[#FAF3E8] focus:outline-none cursor-pointer">
+                <option value="4">1–6 Guests (10% Off 50FT Sea Ray)</option>
+                <option value="8" selected>7–10 Guests</option>
+                <option value="13">11–13 Guests (USCG Max)</option>
+              </select>
+            </div>
           </div>
 
-          <button id="qf-search-btn" type="button" class="px-7 py-3.5 rounded-full bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center justify-center gap-2 shrink-0 font-semibold text-xs uppercase tracking-[0.18em]" aria-label="Find Yacht">
+          <button id="qf-search-btn" type="button" class="px-6 py-3 rounded-full bg-[#D8A96B] text-[#140F0C] hover:bg-[#F3D9AD] transition-colors inline-flex items-center justify-center gap-2 shrink-0 font-semibold text-xs uppercase tracking-[0.16em]" aria-label="Find Yacht">
             <i data-lucide="search" class="w-4 h-4"></i>
             <span data-i18n="qf_btn_mob">Find Yacht</span>
           </button>
         </div>
 
-        <!-- Minimalist KPI Row + Editorial Client Testimonial -->
-        <div class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <!-- 6 Full-Bleed Photographic Landing Page Cards (Pick Your Vibe) -->
+        <div id="experiences-showcase" class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B]/80 mb-1" data-i18n="kpi_rating_lbl">Google Rating</div>
-              <div class="font-luxury text-4xl font-normal text-[#FAF3E8]">5.0 ★</div>
+              <div class="text-[10px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="exp_bar_label">Curated Miami Experiences</div>
+              <h2 class="font-luxury text-3xl sm:text-4xl font-normal text-[#FAF3E8] mt-1" data-i18n="qf_title">
+                Curate Your <span class="italic text-[#F3D9AD]">Miami Voyage</span>
+              </h2>
             </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B]/80 mb-1" data-i18n="kpi_fleet_lbl">Curated Fleet</div>
-              <div class="font-luxury text-4xl font-normal text-[#FAF3E8]">9 Yachts</div>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B]/80 mb-1" data-i18n="kpi_marinas_lbl">Miami Marinas</div>
-              <div class="font-luxury text-4xl font-normal text-[#FAF3E8]">3 Piers</div>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B]/80 mb-1" data-i18n="kpi_concierge_lbl">Local Specialists</div>
-              <div class="font-luxury text-4xl font-normal text-[#FAF3E8]">24 / 7</div>
+            <div class="flex items-center gap-3 text-[11px] text-[#BFA992]">
+              <span class="text-[#F3D9AD] font-semibold">5.0 ★ Google</span>
+              <span>·</span>
+              <span>9 Yachts</span>
+              <span>·</span>
+              <span>3 Piers</span>
             </div>
           </div>
-          <div class="lg:col-span-5 lg:border-l lg:border-[#D8A96B]/20 lg:pl-8 space-y-3">
-            <blockquote class="font-luxury text-lg sm:text-xl text-[#FAF3E8]/90 italic leading-relaxed" data-i18n="trust_quote">
-              “We chartered a boat with Julio this past weekend and had a fantastic experience from start to finish. His communication was excellent throughout the entire process...”
-            </blockquote>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-white/55">
-              <span>— <strong class="text-[#FAF3E8]">Natalia Guzman</strong> · <span data-i18n="trust_sub">24 Google Reviews</span></span>
-              <a href="https://www.google.com/maps/search/?api=1&query=One+Marine+Miami+2500+NW+39th+St+Miami+FL+33142" target="_blank" rel="noopener noreferrer" class="text-[#D8A96B] hover:text-[#F3D9AD] hover:underline inline-flex items-center gap-1 font-medium">
-                <span data-i18n="trust_google_link">Google Reviews</span>
-                <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-        <!-- Curated Occasion & Management Landing Page Strip -->
-        <div class="mt-12 pt-8 border-t border-[#D8A96B]/20 flex flex-wrap items-center justify-between gap-4">
-          <span class="text-[11px] uppercase tracking-[0.24em] text-[#D8A96B] font-semibold" data-i18n="exp_bar_label">Curated Miami Experiences</span>
-          <div class="flex flex-wrap gap-2">
-            <a href="./birthdays.html" data-i18n="exp_birthdays" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Birthdays</a>
-            <a href="./bachelorettes.html" data-i18n="exp_bachelorettes" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Bachelorettes</a>
-            <a href="./sandbar-trips.html" data-i18n="exp_sandbar" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Sandbar Trips</a>
-            <a href="./corporate-events.html" data-i18n="exp_corporate" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Corporate Events</a>
-            <a href="./proposals.html" data-i18n="exp_proposals" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Proposals</a>
-            <a href="./yacht-management.html" data-i18n="exp_management" class="px-3.5 py-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 text-xs text-[#FAF3E8] hover:border-[#D8A96B] hover:text-[#F3D9AD] transition-colors">Yacht Management</a>
+
+          <div class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 lg:grid lg:grid-cols-6 lg:overflow-visible">
+            <a href="./birthdays.html" class="group relative w-[64vw] sm:w-[220px] lg:w-auto h-40 sm:h-44 shrink-0 snap-start rounded-2xl overflow-hidden border border-[#D8A96B]/25 hover:border-[#D8A96B] transition-colors">
+              <img src="/media/fleet/65ft-azimut-lchaim/0001.jpg" alt="Miami Birthday Yacht Charters" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/40 to-transparent"></div>
+              <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">From $1,499</div>
+                <div data-i18n="exp_birthdays" class="font-luxury text-xl text-[#FAF3E8] leading-tight">Birthdays</div>
+              </div>
+            </a>
+
+            <a href="./bachelorettes.html" class="group relative w-[64vw] sm:w-[220px] lg:w-auto h-40 sm:h-44 shrink-0 snap-start rounded-2xl overflow-hidden border border-[#D8A96B]/25 hover:border-[#D8A96B] transition-colors">
+              <img src="/media/fleet/60ft-azimut-freedom/boat-7.jpg" alt="Miami Bachelorette Yachts" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/40 to-transparent"></div>
+              <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">Bride Squad</div>
+                <div data-i18n="exp_bachelorettes" class="font-luxury text-xl text-[#FAF3E8] leading-tight">Bachelorettes</div>
+              </div>
+            </a>
+
+            <a href="./sandbar-trips.html" class="group relative w-[64vw] sm:w-[220px] lg:w-auto h-40 sm:h-44 shrink-0 snap-start rounded-2xl overflow-hidden border border-[#D8A96B]/25 hover:border-[#D8A96B] transition-colors">
+              <img src="/media/fleet/53ft-azimut-el-faraon/0.jpg" alt="Miami Sandbar Yacht Trips" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/40 to-transparent"></div>
+              <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">Haulover · Nixon</div>
+                <div data-i18n="exp_sandbar" class="font-luxury text-xl text-[#FAF3E8] leading-tight">Sandbar Trips</div>
+              </div>
+            </a>
+
+            <a href="./corporate-events.html" class="group relative w-[64vw] sm:w-[220px] lg:w-auto h-40 sm:h-44 shrink-0 snap-start rounded-2xl overflow-hidden border border-[#D8A96B]/25 hover:border-[#D8A96B] transition-colors">
+              <img src="/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg" alt="Miami Corporate Yacht Events" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/40 to-transparent"></div>
+              <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">105FT Flagship</div>
+                <div data-i18n="exp_corporate" class="font-luxury text-xl text-[#FAF3E8] leading-tight">Corporate Events</div>
+              </div>
+            </a>
+
+            <a href="./proposals.html" class="group relative w-[64vw] sm:w-[220px] lg:w-auto h-40 sm:h-44 shrink-0 snap-start rounded-2xl overflow-hidden border border-[#D8A96B]/25 hover:border-[#D8A96B] transition-colors">
+              <img src="/media/hero/hero-poster.jpg" alt="Miami Yacht Proposals" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/40 to-transparent"></div>
+              <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">Sunset · Live Sax</div>
+                <div data-i18n="exp_proposals" class="font-luxury text-xl text-[#FAF3E8] leading-tight">Proposals</div>
+              </div>
+            </a>
+
+            <a href="./yacht-management.html" class="group relative w-[64vw] sm:w-[220px] lg:w-auto h-40 sm:h-44 shrink-0 snap-start rounded-2xl overflow-hidden border border-[#D8A96B]/25 hover:border-[#D8A96B] transition-colors">
+              <img src="/media/marinas/miami-beach-marina.png" alt="Miami Yacht Management" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/40 to-transparent"></div>
+              <div class="relative z-10 h-full p-3.5 flex flex-col justify-end">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">For Owners</div>
+                <div data-i18n="exp_management" class="font-luxury text-xl text-[#FAF3E8] leading-tight">Yacht Management</div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ALL-OBSIDIAN MONUMENTAL 2-COLUMN DARK-OVERLAY FLEET SHOWCASE (#140F0C) -->
-    <section id="fleet" class="bg-[#140F0C] text-[#FAF3E8] py-24 sm:py-36 relative overflow-hidden">
-      <!-- Architectural Faint Background Watermark -->
-      <div class="editorial-watermark absolute top-8 right-6 text-[5.5rem] sm:text-[10rem] font-normal text-white/[0.025] leading-none hidden md:block">THE FLEET</div>
-
+    <!-- HORIZONTAL GLIDE LUXURY FLEET SHOWCASE (#140F0C) -->
+    <section id="fleet" class="bg-[#140F0C] text-[#FAF3E8] py-12 sm:py-16 relative overflow-hidden border-b hairline-gold">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div>
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#D8A96B] font-semibold" data-i18n="fleet_eyebrow">The Private Collection</span>
-            <h2 class="font-luxury text-5xl sm:text-7xl font-normal text-[#FAF3E8] mt-2 leading-[1.02]" data-i18n="fleet_title">
+            <h2 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] mt-1 leading-[1.04]" data-i18n="fleet_title">
               The Miami <span class="italic text-[#F3D9AD]">Charter Fleet</span>
             </h2>
           </div>
-          <div class="max-w-md space-y-2.5">
-            <p class="text-sm text-white/60 leading-relaxed" data-i18n="fleet_sub">
-              Every yacht is inspected for crew excellence, USCG safety, and Biscayne Bay comfort. Browse real photography, preview any vessel in the hero showcase, or customize instantly.
-            </p>
-            <div class="text-xs text-[#D8A96B] tracking-wide">
-              <span data-i18n="fleet_showing">Showing</span> <strong id="fleet-count" class="text-[#FAF3E8]">9</strong> <span data-i18n="fleet_of_9">of 9 vessels · USCG Cap: 13 Guests</span>
-            </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-[#D8A96B]">
+            <span><span data-i18n="fleet_showing">Showing</span> <strong id="fleet-count" class="text-[#FAF3E8]">9</strong> <span data-i18n="fleet_of_9">of 9 vessels · USCG Cap: 13 Guests</span></span>
+            <button id="fleet-view-toggle" type="button" class="px-3.5 py-1.5 rounded-full border border-[#D8A96B]/40 bg-[#1C1510] text-[#F3D9AD] hover:bg-[#D8A96B] hover:text-[#140F0C] font-semibold transition-colors" data-i18n="fleet_view_grid">
+              Show All 9
+            </button>
           </div>
         </div>
 
-        <!-- Single-Line Architectural Typographic Filter Strip -->
-        <div class="border-y border-white/10 py-3.5 mb-14 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-5 sm:gap-7">
-            <button type="button" data-marina="all" data-i18n="filter_all_marinas" class="marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]">All Marinas</button>
-            <button type="button" data-marina="Miami Beach Marina" class="marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent">Miami Beach</button>
-            <button type="button" data-marina="Regal Marina" class="marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent">Regal Marina</button>
-            <button type="button" data-marina="Sea Isle Marina" class="marina-filter-btn pb-1 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent">Sea Isle</button>
+        <!-- Single-Line Filter + Carousel Arrow Strip -->
+        <div class="border-y border-white/10 py-3 mb-7 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <button type="button" data-marina="all" data-i18n="filter_all_marinas" class="marina-filter-btn pb-0.5 text-xs uppercase tracking-[0.14em] font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]">All Marinas</button>
+            <button type="button" data-marina="Miami Beach Marina" class="marina-filter-btn pb-0.5 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent">Miami Beach</button>
+            <button type="button" data-marina="Regal Marina" class="marina-filter-btn pb-0.5 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent">Regal Marina</button>
+            <button type="button" data-marina="Sea Isle Marina" class="marina-filter-btn pb-0.5 text-xs uppercase tracking-[0.14em] font-medium text-white/55 hover:text-white border-b-2 border-transparent">Sea Isle</button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
-            <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.12em]">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.12em]">
               <button type="button" data-price="all" data-i18n="filter_all_rates" class="price-filter-btn pb-0.5 font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]">All Rates</button>
               <button type="button" data-price="under2000" data-i18n="filter_under2000" class="price-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent">Under $2,000</button>
               <button type="button" data-price="2000to3000" class="price-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent">$2k–$3k</button>
               <button type="button" data-price="superyacht" data-i18n="filter_superyacht" class="price-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent">Superyacht</button>
             </div>
-            <span class="hidden sm:inline-block w-px h-4 bg-white/15"></span>
-            <div class="hidden xl:flex items-center gap-3 text-[11px] uppercase tracking-[0.12em]">
-              <button type="button" data-length="all" data-i18n="filter_all_lengths" class="length-filter-btn pb-0.5 font-semibold text-[#F3D9AD] border-b-2 border-[#D8A96B]">All Sizes</button>
-              <button type="button" data-length="50-55" class="length-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent">50–55ft</button>
-              <button type="button" data-length="60-65" class="length-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent">60–65ft</button>
-              <button type="button" data-length="80-105" class="length-filter-btn pb-0.5 text-white/55 hover:text-white border-b-2 border-transparent">80–105ft</button>
-            </div>
-            <select id="fleet-sort" aria-label="Sort fleet" class="bg-transparent border border-white/15 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]">
+            <select id="fleet-sort" aria-label="Sort fleet" class="bg-transparent border border-white/15 rounded-full px-3 py-1 text-xs font-medium text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]">
               <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
               <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
               <option value="length-desc" data-i18n="sort_len_desc">Length: Largest First</option>
               <option value="length-asc" data-i18n="sort_len_asc">Length: Smallest First</option>
             </select>
-          </div>
-        </div>
-
-        <!-- 2-Column Monumental Dark-Overlay Fleet Grid (+ 21:9 Flagship Span) -->
-        <div id="fleet-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10"></div>
-      </div>
-    </section>
-
-    <!-- SCROLL-DRIVEN VESSEL REVEAL + FLOATING INSET CARD + TRIPTYCH + SIGNATURE VOYAGES (#1C1510) -->
-    <section id="vessel-reveal" class="bg-[#1C1510] text-[#FAF3E8] py-24 sm:py-36 border-t hairline-gold">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
-          <div>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="reveal_eyebrow">Scroll-Driven Fleet Showcase</span>
-            <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] mt-2 leading-[1.06]" data-i18n="reveal_title">
-              Four Tiers of <span class="italic text-[#F3D9AD]">Biscayne Bay Luxury</span>
-            </h2>
-          </div>
-          <p class="text-sm text-white/60 max-w-md" data-i18n="reveal_sub">Scroll to reveal each flagship class from agile 50FT day cruisers to our 105FT Dominator superyacht.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Sticky Visual Stage with Champagne-Bordered Inset Card -->
-          <div id="reveal-stage" class="lg:col-span-7 lg:sticky lg:top-24 rounded-xl overflow-hidden border border-[#D8A96B]/25 bg-[#241B15]">
-            <div class="relative h-80 sm:h-[500px] overflow-hidden">
-              <img id="reveal-stage-img" src="/media/fleet/50ft-sea-ray/photo-01.jpg" alt="50FT Sea Ray" class="w-full h-full object-cover transition-opacity duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C] via-black/25 to-transparent"></div>
-              <div id="reveal-stage-badge" class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#140F0C]/85 backdrop-blur-md border border-[#D8A96B]/35 text-[11px] uppercase tracking-wider font-medium text-[#F3D9AD]">From $1,499 · Sea Isle Marina</div>
-
-              <!-- Champagne Floating Inset Preview Card -->
-              <button type="button" id="reveal-inset-wrap" class="hidden sm:block absolute bottom-5 right-5 z-20 w-40 h-28 rounded-xl overflow-hidden border border-[#F3D9AD]/80 shadow-2xl hover:scale-105 transition-transform" aria-label="Open yacht gallery">
-                <img id="reveal-inset-img" src="/media/fleet/50ft-sea-ray/photo-02.jpg" alt="Interior &amp; deck preview" class="w-full h-full object-cover" loading="lazy" />
+            <div id="fleet-arrows" class="hidden sm:inline-flex items-center gap-1.5">
+              <button id="fleet-prev" type="button" aria-label="Previous yacht" class="w-8 h-8 rounded-full border border-[#D8A96B]/35 bg-[#1C1510] text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C] flex items-center justify-center transition-colors">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
-
-              <div class="absolute bottom-6 left-6 right-6 sm:right-52">
-                <h3 id="reveal-stage-name" class="font-luxury text-3xl sm:text-5xl font-normal text-[#FAF3E8]">50FT Sea Ray</h3>
-                <p id="reveal-stage-specs" class="text-xs text-white/70 mt-1"></p>
-                <div class="mt-4 flex flex-wrap items-center gap-2.5">
-                  <button type="button" id="reveal-btn-gallery" data-vessel-id="50ft-sea-ray" class="px-4 py-2 rounded-full bg-[#140F0C]/80 border border-white/25 text-xs font-medium text-[#FAF3E8] hover:bg-[#FAF3E8] hover:text-[#140F0C] transition-colors inline-flex items-center gap-1.5">
-                    <i data-lucide="images" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="btn_photos">Photos</span>
-                  </button>
-                  <button type="button" id="reveal-btn-3d" data-vessel-id="50ft-sea-ray" class="px-4 py-2 rounded-full bg-[#140F0C]/80 border border-[#D8A96B]/55 text-xs font-semibold text-[#F3D9AD] hover:bg-[#D8A96B] hover:text-[#140F0C] transition-colors inline-flex items-center gap-1.5">
-                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="btn_3d">Preview</span>
-                  </button>
-                  <button type="button" id="reveal-btn-book" data-vessel-id="50ft-sea-ray" class="px-5 py-2 rounded-full bg-[#D8A96B] text-[#140F0C] text-xs font-semibold hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-1.5">
-                    <span data-i18n="btn_customize">Customize</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div class="h-1 bg-white/10">
-              <div id="reveal-stage-progress" class="h-full bg-gradient-to-r from-[#D8A96B] to-[#F3D9AD] transition-all duration-500" style="width: 25%"></div>
-            </div>
-          </div>
-
-          <!-- 4 Scroll Chapters -->
-          <div id="reveal-chapters" class="lg:col-span-5 space-y-4"></div>
-        </div>
-
-        <!-- Luxury Lifestyle Triptych Mosaic -->
-        <div class="mt-24 pt-16 border-t hairline-gold">
-          <div class="text-center max-w-2xl mx-auto mb-10">
-            <h3 class="font-luxury text-2xl sm:text-4xl font-normal text-[#FAF3E8] leading-snug" data-i18n="mosaic_quote">
-              Bespoke charters, <span class="italic text-[#F3D9AD]">transforming days on Biscayne Bay into</span> unforgettable Miami memories.
-            </h3>
-          </div>
-          <div class="grid grid-cols-2 lg:grid-cols-12 gap-3">
-            <div class="col-span-2 lg:col-span-5 h-56 sm:h-72 rounded-xl overflow-hidden border border-white/10">
-              <img src="/media/fleet/80ft-azimut/1.jpg" alt="80FT Azimut Flybridge Cruiser in Miami" class="w-full h-full object-cover" loading="lazy" />
-            </div>
-            <div class="col-span-1 lg:col-span-4 h-56 sm:h-72 rounded-xl overflow-hidden relative border border-white/10">
-              <img src="/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg" alt="105FT Dominator Senay Superyacht" class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute inset-0 bg-black/25 flex items-center justify-center p-3 text-center">
-                <span class="text-xs sm:text-sm uppercase tracking-[0.26em] font-medium text-[#FAF3E8]">Star Island · Sandbar</span>
-              </div>
-            </div>
-            <div class="col-span-1 lg:col-span-3 h-56 sm:h-72 rounded-xl overflow-hidden border border-white/10">
-              <img src="/media/fleet/65ft-azimut-lchaim/0001.jpg" alt="65FT Azimut Lchaim" class="w-full h-full object-cover" loading="lazy" />
+              <button id="fleet-next" type="button" aria-label="Next yacht" class="w-8 h-8 rounded-full border border-[#D8A96B]/35 bg-[#1C1510] text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C] flex items-center justify-center transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Signature Voyages (Photography-Backed Package Cards) -->
-        <div class="mt-24 pt-16 border-t hairline-gold">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="pkg_eyebrow">Curated Itineraries</span>
-              <h3 class="font-luxury text-3xl sm:text-5xl font-normal text-[#FAF3E8] mt-2" data-i18n="pkg_title">
-                Choose Your <span class="italic text-[#F3D9AD]">Charter Experience</span>
-              </h3>
-            </div>
-            <p class="text-xs sm:text-sm text-white/60 max-w-md" data-i18n="pkg_sub">Select a signature Miami route to load its duration straight into your instant quote.</p>
-          </div>
-          <div id="charter-packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-        </div>
+        <!-- Horizontal Snap-Scroll Yacht Rail (or 3-Col Expanded Grid) -->
+        <div id="fleet-grid" class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4"></div>
       </div>
     </section>
 
-    <!-- DARK OBSIDIAN PRIVATE CHARTER ATELIER (#140F0C) -->
-    <section id="charter-builder" class="bg-[#140F0C] text-[#FAF3E8] py-24 sm:py-32 border-t hairline-gold">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+    <div id="charter-builder" class="sr-only" aria-hidden="true"></div>
+
+    <!-- HORIZONTAL CURATED UPGRADES & 24-PLATTER CATERING RAIL (#1C1510) -->
+    <section id="addons" class="bg-[#1C1510] text-[#FAF3E8] py-12 sm:py-16 border-b hairline-gold">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="ib_eyebrow">Bespoke Quote Configurator</span>
-            <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] mt-2" data-i18n="ib_title">
-              Private Charter <span class="italic text-[#F3D9AD]">Atelier</span>
-            </h2>
-          </div>
-          <p class="text-sm text-white/60 max-w-md" data-i18n="ib_sub">Pick any yacht, duration, date, start time, and toys for real-time transparent pricing synced with your reservation drawer.</p>
-        </div>
-        <div id="inline-builder-root"></div>
-      </div>
-    </section>
-
-    <!-- DARK EDITORIAL ONBOARD LIFESTYLE, WATERSPORTS & 24-PLATTER CATERING (#1C1510) -->
-    <section id="addons" class="bg-[#1C1510] text-[#FAF3E8] py-24 sm:py-32 border-t hairline-gold">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <!-- Left Editorial Photo + Intro -->
-          <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
             <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="addons_eyebrow">Onboard Provisioning</span>
-            <h2 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] leading-[1.06]" data-i18n="addons_title">
+            <h2 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] mt-1 leading-[1.06]" data-i18n="addons_title">
               Curated <span class="italic text-[#F3D9AD]">Add-Ons &amp; Toys</span>
             </h2>
-            <p class="text-sm text-white/65 leading-relaxed" data-i18n="addons_sub">
-              Add Seabobs, slides, floating pools, gourmet catering platters, live DJs, or private Sprinter transfers directly into your unified Charter Builder.
+            <p class="text-xs text-[#BFA992] mt-1.5 max-w-2xl" data-i18n="addons_rule_desc">
+              Water Slide &amp; Floating Pool require 6h+ charters. Catering requires 2+ platters &amp; 36h notice.
             </p>
-            <div class="relative rounded-xl overflow-hidden border border-[#D8A96B]/25">
-              <img src="/media/addons/watersports/seabob.jpg" alt="Seabob Underwater Scooter in Miami" class="w-full h-56 object-cover" loading="lazy" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#140F0C]/90 via-black/25 to-transparent"></div>
-              <div class="absolute bottom-3.5 left-4 right-4 text-xs text-[#FAF3E8]">
-                <strong class="block font-semibold text-[#F3D9AD]" data-i18n="addons_rule_title">Verified Policy Guardrails</strong>
-                <span class="text-white/75" data-i18n="addons_rule_desc">Water Slide &amp; Floating Pool require 6h+ charters. Catering requires 2+ platters &amp; 36h notice.</span>
-              </div>
-            </div>
           </div>
 
-          <!-- Right Interactive Add-Ons & Catering Grid -->
-          <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-2.5 mb-7">
-              <button type="button" data-addon-cat="all" data-i18n="addons_tab_all" class="addon-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#D8A96B] text-[#140F0C]">All Experiences</button>
-              <button type="button" data-addon-cat="Watersports" data-i18n="addons_tab_water" class="addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white">Watersports (8)</button>
-              <button type="button" data-addon-cat="Catering" data-i18n="addons_tab_catering" class="addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white">Catering Platters (24)</button>
-              <button type="button" data-addon-cat="Concierge" data-i18n="addons_tab_concierge" class="addon-cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white">Entertainment &amp; Concierge (5)</button>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-addon-cat="all" data-i18n="addons_tab_all" class="addon-cat-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-[#D8A96B] text-[#140F0C]">All Experiences</button>
+              <button type="button" data-addon-cat="Watersports" data-i18n="addons_tab_water" class="addon-cat-btn px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white">Watersports (8)</button>
+              <button type="button" data-addon-cat="Concierge" data-i18n="addons_tab_concierge" class="addon-cat-btn px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white">Entertainment &amp; Concierge (5)</button>
+              <button type="button" data-addon-cat="Catering" data-i18n="addons_tab_catering" class="addon-cat-btn px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-white/70 hover:border-[#D8A96B]/50 hover:text-white">Catering Platters (24)</button>
             </div>
-            <div id="addons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+            <div class="hidden sm:inline-flex items-center gap-1.5 shrink-0">
+              <button id="addons-prev" type="button" aria-label="Previous add-on" class="w-8 h-8 rounded-full border border-[#D8A96B]/35 bg-[#241B15] text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C] flex items-center justify-center transition-colors">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button id="addons-next" type="button" aria-label="Next add-on" class="w-8 h-8 rounded-full border border-[#D8A96B]/35 bg-[#241B15] text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C] flex items-center justify-center transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
         </div>
+
+        <div id="addons-policy-banner" class="hidden"></div>
+        <div id="addons-grid" class="luxury-rail flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4"></div>
       </div>
     </section>
 
-    <!-- FULL-SERVICE VESSEL MANAGEMENT (DEEP OBSIDIAN #140F0C) -->
-    <section id="management" class="bg-[#140F0C] text-[#FAF3E8] py-24 sm:py-32 border-t hairline-gold">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="mgmt_eyebrow">For Yacht Owners</span>
-            <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] mt-2 leading-[1.06]" data-i18n="mgmt_title">
-              Full-Service <span class="italic text-[#F3D9AD]">Vessel Management</span>
-            </h2>
-            <p class="text-sm text-white/60 mt-2 max-w-2xl" data-i18n="mgmt_sub">
-              Compare Silver, Gold &amp; Platinum ownership programs side-by-side or inspect our five turnkey operational pillars.
-            </p>
+    <!-- UNIFIED 4-TAB CONCIERGE HUB: REVIEWS · 3 MARINAS · YACHT MANAGEMENT · FAQ (#140F0C) -->
+    <section id="info-hub" class="bg-[#140F0C] text-[#FAF3E8] py-12 sm:py-16 border-b hairline-gold">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <!-- Centered 4-Tab Pill Bar -->
+        <div class="flex justify-center">
+          <div class="luxury-rail inline-flex overflow-x-auto max-w-full items-center gap-1.5 p-1.5 rounded-full bg-[#1C1510] border border-[#D8A96B]/25 shadow-xl">
+            <button type="button" data-hub-tab="reviews" data-i18n="hub_tab_reviews" class="hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#D8A96B] text-[#140F0C] transition-colors">Reviews &amp; Trust</button>
+            <button type="button" data-hub-tab="marinas" data-i18n="hub_tab_marinas" class="hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap text-[#DDD0BE] hover:text-white transition-colors">3 Miami Marinas</button>
+            <button type="button" data-hub-tab="management" data-i18n="hub_tab_mgmt" class="hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap text-[#DDD0BE] hover:text-white transition-colors">Yacht Management</button>
+            <button type="button" data-hub-tab="faq" data-i18n="hub_tab_faq" class="hub-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap text-[#DDD0BE] hover:text-white transition-colors">FAQ &amp; Policies</button>
           </div>
-          <button id="open-mgmt-modal" type="button" class="self-start lg:self-auto px-6 py-3 rounded-full bg-[#D8A96B] text-[#140F0C] font-semibold text-xs sm:text-sm hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-2 shadow-lg">
-            <i data-lucide="anchor" class="w-4 h-4"></i>
-            <span data-i18n="mgmt_cta">Request Management Proposal</span>
-          </button>
         </div>
 
-        <!-- Side-by-Side Silver / Gold / Platinum Comparison -->
-        <div id="mgmt-tiers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"></div>
-
-        <!-- 5 Operational Pillars -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div id="mgmt-tabs" class="lg:col-span-5 space-y-2.5"></div>
-          <div class="lg:col-span-7 bg-[#241B15] border border-[#D8A96B]/25 rounded-2xl p-6 sm:p-8 min-h-[300px] flex flex-col justify-between">
+        <!-- TAB 1: VERIFIED REVIEWS & OCCASION CARDS -->
+        <div id="reviews" data-hub-panel="reviews" class="space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div class="flex items-center gap-3 mb-4">
-                <div id="mgmt-icon-wrap" class="w-11 h-11 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/35 flex items-center justify-center text-[#F3D9AD]"></div>
-                <div>
-                  <div class="text-[11px] uppercase tracking-[0.2em] text-[#D8A96B] font-semibold" data-i18n="mgmt_pillar_label">Management Pillar</div>
-                  <h3 id="mgmt-detail-title" class="font-luxury text-2xl sm:text-3xl text-[#FAF3E8] font-medium">Financial Reporting</h3>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="reviews_eyebrow">Verified Client Trust</span>
+              <h2 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] mt-1" data-i18n="reviews_title">
+                5.0 ★ Miami <span class="italic text-[#F3D9AD]">Charter Reviews</span>
+              </h2>
+            </div>
+            <p class="text-sm text-[#DDD0BE] max-w-md" data-i18n="reviews_sub">24 verified 5-star Google reviews across private birthday, bachelorette, sandbar, and executive corporate charters.</p>
+          </div>
+
+          <div id="reviews-credentials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          <div id="reviews-featured"></div>
+          <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+
+        <!-- TAB 2: THREE PRIME MIAMI MARINAS -->
+        <div id="marinas" data-hub-panel="marinas" class="hidden space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="marinas_eyebrow">Three Prime Miami Marinas</span>
+              <h2 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] mt-1" data-i18n="marinas_title">
+                Where Your <span class="italic text-[#F3D9AD]">Journey Begins</span>
+              </h2>
+            </div>
+            <p class="text-sm text-white/60 max-w-md" data-i18n="marinas_sub">Click any departure marina to filter yachts docked right at that pier.</p>
+          </div>
+          <div id="marina-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- TAB 3: FULL-SERVICE VESSEL MANAGEMENT -->
+        <div id="management" data-hub-panel="management" class="hidden space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="mgmt_eyebrow">For Yacht Owners</span>
+              <h2 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] mt-1 leading-[1.06]" data-i18n="mgmt_title">
+                Full-Service <span class="italic text-[#F3D9AD]">Vessel Management</span>
+              </h2>
+              <p class="text-sm text-white/60 mt-1.5 max-w-2xl" data-i18n="mgmt_sub">
+                Compare Silver, Gold &amp; Platinum ownership programs side-by-side or inspect our five turnkey operational pillars.
+              </p>
+            </div>
+            <button id="open-mgmt-modal" type="button" class="self-start lg:self-auto px-6 py-3 rounded-full bg-[#D8A96B] text-[#140F0C] font-semibold text-xs sm:text-sm hover:bg-[#F3D9AD] transition-colors inline-flex items-center gap-2 shadow-lg">
+              <i data-lucide="anchor" class="w-4 h-4"></i>
+              <span data-i18n="mgmt_cta">Request Management Proposal</span>
+            </button>
+          </div>
+
+          <div id="mgmt-tiers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div id="mgmt-tabs" class="lg:col-span-5 space-y-2.5"></div>
+            <div class="lg:col-span-7 bg-[#241B15] border border-[#D8A96B]/25 rounded-2xl p-6 sm:p-8 min-h-[280px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4">
+                  <div id="mgmt-icon-wrap" class="w-11 h-11 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/35 flex items-center justify-center text-[#F3D9AD]"></div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-[0.2em] text-[#D8A96B] font-semibold" data-i18n="mgmt_pillar_label">Management Pillar</div>
+                    <h3 id="mgmt-detail-title" class="font-luxury text-2xl sm:text-3xl text-[#FAF3E8] font-medium">Financial Reporting</h3>
+                  </div>
                 </div>
+                <p id="mgmt-detail-sub" class="text-sm text-white/75 leading-relaxed mb-5"></p>
+                <ul id="mgmt-detail-list" class="space-y-2.5"></ul>
               </div>
-              <p id="mgmt-detail-sub" class="text-sm text-white/75 leading-relaxed mb-6"></p>
-              <ul id="mgmt-detail-list" class="space-y-3"></ul>
+              <div class="mt-6 pt-4 border-t border-[#D8A96B]/15 flex flex-wrap items-center justify-between gap-3 text-xs text-white/55">
+                <span data-i18n="mgmt_note">Tailored to private &amp; charter-revenue vessels in South Florida</span>
+                <button id="mgmt-consult-inline" type="button" data-i18n="mgmt_inline_btn" class="text-[#F3D9AD] font-semibold hover:text-[#FAF3E8] transition-colors">Schedule Owner Call →</button>
+              </div>
             </div>
-            <div class="mt-8 pt-4 border-t border-[#D8A96B]/15 flex flex-wrap items-center justify-between gap-3 text-xs text-white/55">
-              <span data-i18n="mgmt_note">Tailored to private &amp; charter-revenue vessels in South Florida</span>
-              <button id="mgmt-consult-inline" type="button" data-i18n="mgmt_inline_btn" class="text-[#F3D9AD] font-semibold hover:text-[#FAF3E8] transition-colors">Schedule Owner Call →</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: POLICIES & FAQ -->
+        <div id="faq" data-hub-panel="faq" class="hidden space-y-10">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
+              <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_pay_title">Accepted Payments</div>
+              <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_pay_body">Credit Card, Bank Wire Transfer, and Zelle. Booking deposit secures your date; balance due 48h prior (14 business days for select vessels).</p>
+            </div>
+            <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
+              <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_cancel_title">Cancellation &amp; Weather</div>
+              <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_cancel_body">Reschedule/cancellation windows: 3 business days (&lt;100 ft), 5 business days (100 ft+), 14 business days (holidays). Unsafe weather receives free reschedule.</p>
+            </div>
+            <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
+              <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_grat_title">Gratuity &amp; Deposits</div>
+              <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_grat_body">Customary 15–20% crew gratuity is not included in base pricing. Select vessels (including 65FT Allegra) require a $300 refundable security deposit.</p>
+            </div>
+            <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
+              <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_cap_title">USCG 13-Guest Standard</div>
+              <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_cap_body">In compliance with USCG bareboat charter operations, every vessel in our fleet carries up to 13 guests maximum.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-7">
+              <div id="faq-list" class="border-t border-[#D8A96B]/20"></div>
+            </div>
+            <div class="lg:col-span-5 lg:text-right space-y-4">
+              <div class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="faq_eyebrow">FAQ'S</div>
+              <h3 class="font-luxury text-4xl font-normal text-[#FAF3E8] leading-[1.06]" data-i18n="faq_heading">
+                Frequently Asked<br /><span class="italic text-[#F3D9AD]">Questions</span>
+              </h3>
+              <p class="text-sm text-white/60 leading-relaxed lg:ml-auto max-w-md" data-i18n="faq_helper">
+                Everything you need to know about USCG guest capacity, Miami boarding piers, catering notice windows, and captain-led itineraries.
+              </p>
+              <div class="pt-2 flex flex-wrap lg:justify-end gap-3 text-xs">
+                <a href="tel:6454005499" class="px-4 py-2 rounded-full border border-[#D8A96B]/35 text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C] transition-colors">645-400-5499</a>
+                <a href="https://wa.me/16454005499" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-[#D8A96B]/35 text-[#F3D9AD] hover:bg-[#F3D9AD] hover:text-[#140F0C] transition-colors">WhatsApp 24/7</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VERIFIED REVIEWS & USCG CREDENTIALS SECTION (#reviews) -->
-    <section id="reviews" class="bg-[#1C1510] text-[#FAF3E8] py-24 sm:py-28 border-t border-[#D8A96B]/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="reviews_eyebrow">Verified Client Trust</span>
-            <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] mt-2" data-i18n="reviews_title">
-              5.0 ★ Miami <span class="italic text-[#F3D9AD]">Charter Reviews</span>
-            </h2>
-          </div>
-          <p class="text-sm text-[#DDD0BE] max-w-md" data-i18n="reviews_sub">24 verified 5-star Google reviews across private birthday, bachelorette, sandbar, and executive corporate charters.</p>
-        </div>
-
-        <div id="reviews-credentials" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        <div id="reviews-featured"></div>
-        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- DEPARTURE POINTS (MARINAS - DEEP OBSIDIAN #140F0C) -->
-    <section id="marinas" class="bg-[#140F0C] text-[#FAF3E8] py-24 sm:py-28 border-t border-[#D8A96B]/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div>
-            <span class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="marinas_eyebrow">Three Prime Miami Marinas</span>
-            <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] mt-2" data-i18n="marinas_title">
-              Where Your <span class="italic text-[#F3D9AD]">Journey Begins</span>
-            </h2>
-          </div>
-          <p class="text-sm text-white/60 max-w-md" data-i18n="marinas_sub">Click any departure marina to filter yachts docked right at that pier.</p>
-        </div>
-        <div id="marina-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- ASYMMETRIC 2-COLUMN FAQ + SUNSET SKYLINE CTA BANNER (#140F0C) -->
-    <section id="faq" class="bg-[#140F0C] text-[#FAF3E8] pt-20 sm:pt-28 border-t border-[#D8A96B]/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <!-- Reconciled Policies Strip -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-          <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
-            <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_pay_title">Accepted Payments</div>
-            <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_pay_body">Credit Card, Bank Wire Transfer, and Zelle. Booking deposit secures your date; balance due 48h prior (14 business days for select vessels).</p>
-          </div>
-          <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
-            <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_cancel_title">Cancellation &amp; Weather</div>
-            <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_cancel_body">Reschedule/cancellation windows: 3 business days (&lt;100 ft), 5 business days (100 ft+), 14 business days (holidays). Unsafe weather receives free reschedule.</p>
-          </div>
-          <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
-            <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_grat_title">Gratuity &amp; Deposits</div>
-            <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_grat_body">Customary 15–20% crew gratuity is not included in base pricing. Select vessels (including 65FT Allegra) require a $300 refundable security deposit.</p>
-          </div>
-          <div class="bg-[#241B15] border border-[#D8A96B]/18 rounded-2xl p-5">
-            <div class="text-[#D8A96B] text-[11px] uppercase tracking-[0.18em] font-semibold mb-2" data-i18n="pol_cap_title">USCG 13-Guest Standard</div>
-            <p class="text-xs text-white/75 leading-relaxed" data-i18n="pol_cap_body">In compliance with USCG bareboat charter operations, every vessel in our fleet carries up to 13 guests maximum.</p>
-          </div>
-        </div>
-
-        <!-- Asymmetric 2-Column Split -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div class="lg:col-span-7">
-            <div id="faq-list" class="border-t border-[#D8A96B]/20"></div>
-          </div>
-          <div class="lg:col-span-5 lg:text-right space-y-4">
-            <div class="text-[11px] uppercase tracking-[0.28em] text-[#D8A96B] font-semibold" data-i18n="faq_eyebrow">FAQ'S</div>
-            <h3 class="font-luxury text-4xl sm:text-5xl font-normal text-[#FAF3E8] leading-[1.06]" data-i18n="faq_heading">
-              Frequently Asked<br /><span class="italic text-[#F3D9AD]">Questions</span>
-            </h3>
-            <p class="text-sm text-white/60 leading-relaxed lg:ml-auto max-w-md" data-i18n="faq_helper">
-              Everything you need to know about USCG guest capacity, Miami boarding piers, catering notice windows, and captain-led itineraries.
-            </p>
-            <div class="pt-2 flex flex-wrap lg:justify-end gap-3 text-xs">
-              <a href="tel:6454005499" class="px-4 py-2 rounded-full border border-[#D8A96B]/35 text-[#FAF3E8] hover:bg-[#D8A96B] hover:text-[#140F0C] transition-colors">645-400-5499</a>
-              <a href="https://wa.me/16454005499" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-[#D8A96B]/35 text-[#F3D9AD] hover:bg-[#F3D9AD] hover:text-[#140F0C] transition-colors">WhatsApp 24/7</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-Bleed Sunset Pre-Footer CTA Banner (mirrors Golden Sunset Hero) -->
-      <div class="relative overflow-hidden border-t border-[#D8A96B]/15">
-        <img src="/media/hero/hero-poster.jpg?v=2" alt="One Marine Miami Golden Sunset Skyline" class="w-full h-[400px] sm:h-[460px] object-cover opacity-55" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#140F0C] via-black/35 to-[#140F0C]"></div>
-        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center -mt-[300px] sm:-mt-[340px] pb-20 sm:pb-24 z-10">
-          <h2 class="font-luxury text-4xl sm:text-6xl font-normal text-[#FAF3E8] leading-[1.06]" data-i18n="cta_banner_title">
-            Ready to Charter Your <span class="italic text-[#F3D9AD]">Dream Yacht in Miami?</span>
-          </h2>
-          <p class="text-sm text-white/75 mt-4 max-w-xl mx-auto" data-i18n="cta_banner_sub">
-            Lock your preferred yacht, watersports toys, and departure marina in under 60 seconds with direct concierge confirmation.
-          </p>
-          <button id="cta-open-builder" type="button" class="mt-8 inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-[#F3D9AD]/60 bg-[#140F0C]/65 backdrop-blur-md text-[#FAF3E8] text-sm font-medium hover:bg-[#D8A96B] hover:text-[#140F0C] hover:border-[#D8A96B] transition-colors">
-            <span data-i18n="cta_banner_btn">Let's build your charter</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
-        </div>
+    <!-- COMPACT FULL-BLEED SUNSET PRE-FOOTER CTA BANNER -->
+    <section class="relative overflow-hidden bg-[#140F0C]">
+      <img src="/media/hero/hero-poster.jpg?v=2" alt="One Marine Miami Golden Sunset Skyline" class="w-full h-[260px] sm:h-[320px] object-cover opacity-55" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#140F0C] via-black/40 to-[#140F0C]"></div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center -mt-[215px] sm:-mt-[250px] pb-12 sm:pb-14 z-10">
+        <h2 class="font-luxury text-3xl sm:text-5xl font-normal text-[#FAF3E8] leading-[1.06]" data-i18n="cta_banner_title">
+          Ready to Charter Your <span class="italic text-[#F3D9AD]">Dream Yacht in Miami?</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-white/75 mt-3 max-w-xl mx-auto" data-i18n="cta_banner_sub">
+          Lock your preferred yacht, watersports toys, and departure marina in under 60 seconds with direct concierge confirmation.
+        </p>
+        <button id="cta-open-builder" type="button" class="mt-6 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#D8A96B] text-[#140F0C] text-xs sm:text-sm font-semibold hover:bg-[#F3D9AD] transition-colors shadow-xl">
+          <span data-i18n="cta_banner_btn">Let's build your charter</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
       </div>
     </section>
   </main>
 
   <!-- MONACO ARCHITECTURAL FOOTER WITH CHAMPAGNE-FADED WORDMARK (#140F0C) -->
-  <footer class="bg-[#140F0C] text-[#FAF3E8] pt-16 pb-8 border-t border-[#D8A96B]/15 overflow-hidden">
+  <footer class="bg-[#140F0C] text-[#FAF3E8] pt-14 pb-24 lg:pb-8 border-t border-[#D8A96B]/15 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Top 3-Column Contact Row -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 border-b border-[#D8A96B]/15">
@@ -855,141 +810,187 @@
     </div>
   </footer>
 
-  <!-- SLIDE-OVER CHARTER BUILDER & UNIFIED CART DRAWER -->
-  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-[#140F0C]/75 backdrop-blur-sm"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-navy border-l border-gold/30 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-5 border-b border-white/10 flex items-center justify-between">
-      <div>
-        <div class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold" data-i18n="cart_eyebrow">Interactive Quote</div>
-        <h3 class="font-display text-2xl font-semibold text-white" data-i18n="cart_title">Charter Builder</h3>
+  <!-- STICKY MOBILE CONCIERGE CHECKOUT BAR -->
+  <div id="mobile-sticky-bar" class="lg:hidden fixed bottom-3 inset-x-3 z-40 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="rounded-full bg-[#19120E]/95 backdrop-blur-xl border border-[#D8A96B]/40 p-2 pl-4 shadow-[0_14px_40px_rgba(0,0,0,0.65)] flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div id="sticky-vessel-name" class="text-xs font-semibold text-[#FAF3E8] truncate">80FT Azimut</div>
+        <div id="sticky-total-price" class="text-[11px] text-[#F3D9AD] font-semibold">Est. $3,500</div>
       </div>
-      <button id="close-cart-btn" type="button" class="p-2 rounded-lg text-[#BFA992] hover:text-white hover:bg-white/10" aria-label="Close drawer">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button id="sticky-checkout-btn" type="button" class="shrink-0 px-4 py-2 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] text-xs font-semibold transition-colors" data-i18n="sticky_checkout">
+        Checkout →
       </button>
     </div>
+  </div>
 
-    <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-5">
-      <!-- Vessel Select -->
-      <div>
-        <label for="cart-vessel" class="block text-xs uppercase tracking-wider text-[#BFA992] mb-1.5" data-i18n="cart_vessel_label">Selected Yacht</label>
-        <select id="cart-vessel" class="w-full bg-abyss border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold"></select>
-        <div id="cart-vessel-meta" class="text-xs text-[#BFA992] mt-1.5"></div>
-      </div>
-
-      <!-- Duration Selector (4h, 6h, 8h, Full Day, Multi-Day) -->
-      <div>
-        <label class="block text-xs uppercase tracking-wider text-[#BFA992] mb-1.5" data-i18n="cart_dur_label">Duration</label>
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="duration-btns">
-          <button type="button" data-hours="4h" class="dur-btn py-2 rounded-lg text-xs font-semibold bg-gold text-abyss">4h</button>
-          <button type="button" data-hours="6h" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-gold/40">6h</button>
-          <button type="button" data-hours="8h" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-gold/40">8h</button>
-          <button type="button" data-hours="fullDay" data-i18n="dur_full" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-gold/40">Full Day</button>
-          <button type="button" data-hours="multiDay" data-i18n="dur_multi" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-gold/40">Multi-Day</button>
+  <!-- 2-STEP PRIVATE BOARDING PASS CHECKOUT DRAWER -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-[#140F0C]/75 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#19120E] border-l border-[#D8A96B]/30 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col text-[#FAF3E8]">
+    <!-- Pinned Boarding Pass Header + 2-Step Pills -->
+    <div class="p-4 sm:p-5 border-b border-[#D8A96B]/20 bg-[#140F0C] space-y-3 shrink-0">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="cart-vessel-img" src="/media/fleet/80ft-azimut/1.jpg" alt="Selected Yacht" class="w-14 h-11 rounded-lg object-cover border border-[#D8A96B]/35 shrink-0" />
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-[0.22em] text-[#D8A96B] font-semibold" data-i18n="cart_eyebrow">Interactive Quote</div>
+            <h3 id="cart-vessel-title" class="font-luxury text-xl sm:text-2xl font-medium text-[#FAF3E8] truncate leading-tight">80FT Azimut</h3>
+            <div id="cart-vessel-meta" class="text-[11px] text-[#BFA992] truncate">Miami Beach Marina · Up to 13 guests</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="text-right">
+            <div class="text-[9px] uppercase tracking-[0.18em] text-[#BFA992]">Total</div>
+            <div id="cart-header-total" class="font-luxury text-2xl font-medium text-[#F3D9AD] leading-none">$3,500</div>
+          </div>
+          <button id="close-cart-btn" type="button" class="p-2 rounded-full text-[#BFA992] hover:text-white hover:bg-white/10" aria-label="Close drawer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Date, Multi-Day End Date & Start Time -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-[#1C1510] border border-[#D8A96B]/20 text-[11px]">
+        <button id="checkout-tab-1" type="button" class="py-1.5 px-3 rounded-full font-semibold bg-[#D8A96B] text-[#140F0C] transition-colors" data-i18n="checkout_step1">1. Customize Trip</button>
+        <button id="checkout-tab-2" type="button" class="py-1.5 px-3 rounded-full font-medium text-[#BFA992] hover:text-white transition-colors" data-i18n="checkout_step2">2. Lock Date</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4">
+      <!-- STEP 1: CUSTOMIZE TRIP -->
+      <div id="checkout-step-1" class="space-y-4">
         <div>
-          <label for="cart-date" class="block text-xs uppercase tracking-wider text-[#BFA992] mb-1.5" data-i18n="cart_date_label">Charter Date</label>
-          <input id="cart-date" type="date" class="w-full bg-abyss border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-gold" />
+          <label for="cart-vessel" class="block text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-1.5" data-i18n="cart_vessel_label">Selected Yacht</label>
+          <select id="cart-vessel" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]"></select>
         </div>
+
         <div>
-          <label for="cart-start-time" class="block text-xs uppercase tracking-wider text-[#BFA992] mb-1.5" data-i18n="cart_time_label">Start Time</label>
-          <select id="cart-start-time" class="w-full bg-abyss border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-gold">
-            <option value="09:00">09:00 AM (Morning)</option>
-            <option value="10:30" selected>10:30 AM (Midday)</option>
-            <option value="12:00">12:00 PM (Noon)</option>
-            <option value="14:00">02:00 PM (Afternoon)</option>
-            <option value="15:30">03:30 PM (Sunset)</option>
-          </select>
+          <label class="block text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-1.5" data-i18n="cart_dur_label">Duration</label>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="duration-btns">
+            <button type="button" data-hours="4h" class="dur-btn py-2 rounded-lg text-xs font-semibold bg-[#D8A96B] text-[#140F0C]">4h</button>
+            <button type="button" data-hours="6h" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-[#D8A96B]/40">6h</button>
+            <button type="button" data-hours="8h" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-[#D8A96B]/40">8h</button>
+            <button type="button" data-hours="fullDay" data-i18n="dur_full" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-[#D8A96B]/40">Full Day</button>
+            <button type="button" data-hours="multiDay" data-i18n="dur_multi" class="dur-btn py-2 rounded-lg text-xs font-medium bg-white/5 text-[#DDD0BE] border border-white/10 hover:border-[#D8A96B]/40">Multi-Day</button>
+          </div>
         </div>
-      </div>
 
-      <div id="multi-day-wrap" class="hidden">
-        <label for="cart-end-date" class="block text-xs uppercase tracking-wider text-[#BFA992] mb-1.5" data-i18n="cart_end_date_label">Return Date (Multi-Day)</label>
-        <input id="cart-end-date" type="date" class="w-full bg-abyss border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-gold" />
-        <p id="multi-day-error" class="hidden text-[11px] text-rose-400 mt-1"></p>
-      </div>
-
-      <!-- Guests -->
-      <div>
-        <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="uppercase tracking-wider text-[#BFA992]" data-i18n="cart_guests_label">Party Size (USCG Max 13)</span>
-          <span id="cart-guests-val" class="font-semibold text-goldLight">8 Guests</span>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="cart-date" class="block text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-1.5" data-i18n="cart_date_label">Charter Date</label>
+            <input id="cart-date" type="date" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-2.5 py-2 text-xs text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]" />
+          </div>
+          <div>
+            <label for="cart-start-time" class="block text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-1.5" data-i18n="cart_time_label">Start Time</label>
+            <select id="cart-start-time" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-2.5 py-2 text-xs text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]">
+              <option value="09:00">09:00 AM (Morning)</option>
+              <option value="10:30" selected>10:30 AM (Midday)</option>
+              <option value="12:00">12:00 PM (Noon)</option>
+              <option value="14:00">02:00 PM (Afternoon)</option>
+              <option value="15:30">03:30 PM (Sunset)</option>
+            </select>
+          </div>
         </div>
-        <input id="cart-guests" type="range" min="1" max="13" value="8" class="w-full accent-amber-400" />
-        <p id="cart-small-group-note" class="hidden text-[11px] text-emerald-400 mt-1"></p>
-      </div>
 
-      <!-- Selected Add-Ons & Catering -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs uppercase tracking-wider text-[#BFA992]" data-i18n="cart_addons_label">Selected Add-Ons &amp; Catering</span>
-          <a href="#addons" id="cart-browse-addons" class="text-xs text-goldLight hover:underline" data-i18n="cart_browse_addons">+ Browse Add-Ons</a>
+        <div id="multi-day-wrap" class="hidden">
+          <label for="cart-end-date" class="block text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-1.5" data-i18n="cart_end_date_label">Return Date (Multi-Day)</label>
+          <input id="cart-end-date" type="date" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-2.5 py-2 text-xs text-[#FAF3E8] focus:outline-none focus:border-[#D8A96B]" />
+          <p id="multi-day-error" class="hidden text-[11px] text-rose-400 mt-1"></p>
         </div>
-        <div id="cart-addons-list" class="space-y-2"></div>
-        <div id="cart-violations" class="space-y-2 mt-2"></div>
-      </div>
 
-      <!-- 10% First Charter Discount Toggle -->
-      <label class="flex items-center justify-between p-3 rounded-xl bg-gold/10 border border-gold/30 cursor-pointer">
         <div>
-          <div class="text-xs font-semibold text-goldLight" data-i18n="cart_offer_title">Apply 10% First-Charter Offer</div>
-          <div class="text-[11px] text-[#BFA992]" data-i18n="cart_offer_sub">Available with newsletter signup</div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="uppercase tracking-[0.18em] text-[#BFA992]" data-i18n="cart_guests_label">Party Size (USCG Max 13)</span>
+            <span id="cart-guests-val" class="font-semibold text-[#F3D9AD]">8 Guests</span>
+          </div>
+          <input id="cart-guests" type="range" min="1" max="13" value="8" class="w-full accent-[#D8A96B]" />
+          <p id="cart-small-group-note" class="hidden text-[11px] text-emerald-400 mt-1"></p>
         </div>
-        <input id="cart-discount-toggle" type="checkbox" class="w-4 h-4 accent-amber-400" />
-      </label>
 
-      <!-- Guest Contact Form & Summary -->
-      <form id="charter-request-form" class="space-y-3 pt-2 border-t border-white/10">
-        <div class="text-xs uppercase tracking-wider text-[#BFA992]" data-i18n="cart_details_label">Your Details (Confirmed Within 24 Hours)</div>
-        <input id="req-name" type="text" required placeholder="Full Name" class="w-full bg-abyss border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold" />
-        <div class="grid grid-cols-2 gap-2.5">
-          <input id="req-email" type="email" required placeholder="Email Address" class="w-full bg-abyss border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold" />
-          <input id="req-phone" type="tel" required placeholder="Phone Number" class="w-full bg-abyss border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold" />
+        <!-- Quick-Tap Popular Water Toys -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#BFA992]">Quick-Add Water Toys</span>
+            <a href="#addons" id="cart-browse-addons" class="text-xs text-[#F3D9AD] hover:underline" data-i18n="cart_browse_addons">+ All Upgrades</a>
+          </div>
+          <div id="cart-quick-toys" class="grid grid-cols-2 gap-2"></div>
         </div>
-        <textarea id="req-notes" rows="2" placeholder="Special requests (occasion, catering notes, custom quotes...)" class="w-full bg-abyss border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold"></textarea>
 
-        <!-- Summary Box -->
-        <div class="rounded-xl bg-abyss/90 border border-white/10 p-4 space-y-2 text-xs">
-          <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_departure">Departure</span><span id="sum-departure-val" class="text-white font-medium">Miami Beach Marina</span></div>
-          <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_schedule">Schedule</span><span id="sum-schedule-val" class="text-white font-medium">—</span></div>
-          <div class="flex justify-between text-[#DDD0BE] pt-1 border-t border-white/10"><span id="sum-base-label">Base Charter (4h)</span><span id="sum-base-val">$2,800</span></div>
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#BFA992] mb-2" data-i18n="cart_addons_label">Selected Add-Ons &amp; Catering</div>
+          <div id="cart-addons-list" class="space-y-2"></div>
+          <div id="cart-violations" class="space-y-2 mt-2"></div>
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-[#D8A96B]/10 border border-[#D8A96B]/30 cursor-pointer">
+          <div>
+            <div class="text-xs font-semibold text-[#F3D9AD]" data-i18n="cart_offer_title">Apply 10% First-Charter Offer</div>
+            <div class="text-[11px] text-[#BFA992]" data-i18n="cart_offer_sub">Available with newsletter signup</div>
+          </div>
+          <input id="cart-discount-toggle" type="checkbox" class="w-4 h-4 accent-[#D8A96B]" />
+        </label>
+
+        <button id="checkout-next-btn" type="button" class="w-full py-3.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-sm transition-colors shadow-xl disabled:opacity-45 disabled:cursor-not-allowed" data-i18n="checkout_continue">
+          Continue to Guest Details →
+        </button>
+      </div>
+
+      <!-- STEP 2: BOARDING PASS SUMMARY + 3-FIELD GUEST CHECKOUT -->
+      <div id="checkout-step-2" class="hidden space-y-4">
+        <button id="checkout-back-btn" type="button" class="text-xs font-semibold text-[#D8A96B] hover:text-[#F3D9AD] transition-colors" data-i18n="checkout_back">
+          ← Edit Trip Details
+        </button>
+
+        <!-- Boarding Pass Itemized Ledger -->
+        <div class="rounded-2xl bg-[#140F0C] border border-[#D8A96B]/35 p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_departure">Departure</span><span id="sum-departure-val" class="text-[#FAF3E8] font-medium">Miami Beach Marina</span></div>
+          <div class="flex justify-between text-[#BFA992]"><span data-i18n="sum_schedule">Schedule</span><span id="sum-schedule-val" class="text-[#FAF3E8] font-medium">—</span></div>
+          <div class="flex justify-between text-[#DDD0BE] pt-2 border-t border-white/10"><span id="sum-base-label">Base Charter (4h)</span><span id="sum-base-val">$2,800</span></div>
           <div id="sum-weekday-row" class="hidden flex justify-between text-emerald-400"><span data-i18n="sum_weekday">Mon–Wed Weekday Perk</span><span id="sum-weekday-val">-$100</span></div>
           <div id="sum-smallgroup-row" class="hidden flex justify-between text-emerald-400"><span data-i18n="sum_smallgroup">Small Group Discount (&lt;10)</span><span id="sum-smallgroup-val">-$0</span></div>
           <div class="flex justify-between text-[#DDD0BE]"><span data-i18n="sum_addons">Priced Add-Ons &amp; Catering</span><span id="sum-addons-val">$0</span></div>
-          <div id="sum-discount-row" class="hidden flex justify-between text-goldLight"><span data-i18n="sum_offer">First-Charter Offer (10%)</span><span id="sum-discount-val">-$280</span></div>
-          <div class="pt-2 border-t border-white/10 flex justify-between items-baseline">
-            <span class="font-semibold text-white text-sm" data-i18n="sum_total">Estimated Total</span>
-            <span id="sum-total-val" class="font-display text-2xl font-semibold text-goldLight">$2,800</span>
+          <div id="sum-discount-row" class="hidden flex justify-between text-[#F3D9AD]"><span data-i18n="sum_offer">First-Charter Offer (10%)</span><span id="sum-discount-val">-$280</span></div>
+          <div class="pt-2.5 border-t border-[#D8A96B]/20 flex justify-between items-baseline">
+            <span class="font-semibold text-[#FAF3E8] text-sm" data-i18n="sum_total">Estimated Total</span>
+            <span id="sum-total-val" class="font-luxury text-3xl font-medium text-[#F3D9AD]">$2,800</span>
           </div>
           <div id="sum-included-note" class="hidden text-[11px] text-emerald-400 pt-0.5"></div>
-          <div id="sum-quote-note" class="hidden text-[11px] text-aqua pt-0.5"></div>
+          <div id="sum-quote-note" class="hidden text-[11px] text-[#F3D9AD] pt-0.5"></div>
           <div id="sum-deposit-note" class="text-[10px] text-[#9C8772] pt-1" data-i18n="sum_footer">
             Excludes customary 15–20% crew gratuity &amp; applicable $300 refundable deposit.
           </div>
         </div>
 
-        <button id="submit-charter-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-abyss font-semibold text-sm hover:brightness-110 transition-all shadow-lg shadow-gold/20 disabled:opacity-45 disabled:cursor-not-allowed" data-i18n="cart_submit_btn">
-          Request Charter Confirmation
-        </button>
-      </form>
+        <!-- Minimal 3-Field Contact Form -->
+        <form id="charter-request-form" class="space-y-3">
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold" data-i18n="cart_details_label">Your Details (Confirmed Within 24 Hours)</div>
+          <input id="req-name" type="text" required placeholder="Full Name" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
+          <input id="req-phone" type="tel" required placeholder="Phone / WhatsApp Number" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
+          <input id="req-email" type="email" required placeholder="Email Address" class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
+          <input id="req-notes" type="text" placeholder="Optional occasion or special request..." class="w-full bg-[#140F0C] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-[#FAF3E8] placeholder-[#9C8772] focus:outline-none focus:border-[#D8A96B]" />
 
-      <!-- Post-submit confirmation + WhatsApp handoff -->
-      <div id="charter-confirmation" class="hidden rounded-2xl glass-gold p-4 space-y-3 text-xs">
-        <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
-          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-          <span data-i18n="confirm_title">Charter Request Received</span>
-        </div>
-        <p id="charter-confirm-summary" class="text-[#F2E8DA] leading-relaxed"></p>
-        <div class="flex flex-col gap-2">
-          <a id="charter-whatsapp-link" href="https://wa.me/16454005499" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-500 text-abyss font-semibold text-center hover:brightness-110 transition-all">
-            Send Quote Directly on WhatsApp →
-          </a>
-          <button id="charter-new-btn" type="button" class="w-full py-2 rounded-xl bg-white/10 text-white hover:bg-white/15">
-            Modify Charter Details
+          <button id="submit-charter-btn" type="submit" class="w-full py-3.5 rounded-full bg-[#D8A96B] hover:bg-[#F3D9AD] text-[#140F0C] font-semibold text-sm transition-colors shadow-xl disabled:opacity-45 disabled:cursor-not-allowed" data-i18n="cart_submit_btn">
+            Lock My Charter Quote →
           </button>
+          <p class="text-center text-[11px] text-[#BFA992]" data-i18n="checkout_trust">$0 charged today · Confirmed fast · Free weather reschedule</p>
+        </form>
+
+        <!-- Post-submit Boarding Pass Confirmation + WhatsApp handoff -->
+        <div id="charter-confirmation" class="hidden rounded-2xl glass-gold p-5 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              <span data-i18n="confirm_title">Boarding Pass Issued</span>
+            </div>
+            <span id="charter-ref-id" class="px-2.5 py-0.5 rounded-full bg-[#140F0C] border border-[#D8A96B]/40 text-[10px] font-mono text-[#F3D9AD]">OMM-CONFIRMED</span>
+          </div>
+          <p id="charter-confirm-summary" class="text-[#F2E8DA] leading-relaxed"></p>
+          <div class="flex flex-col gap-2">
+            <a id="charter-whatsapp-link" href="https://wa.me/16454005499" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-full bg-emerald-500 text-[#140F0C] font-semibold text-center hover:brightness-110 transition-all">
+              Send Boarding Pass on WhatsApp →
+            </a>
+            <button id="charter-new-btn" type="button" class="w-full py-2 rounded-full bg-white/10 text-white hover:bg-white/15">
+              Modify Charter Details
+            </button>
+          </div>
         </div>
       </div>
     </div>
