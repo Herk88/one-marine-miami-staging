@@ -220,6 +220,7 @@ export function computeFunnelMetrics(events = [], leads = []) {
   let builderStarts = 0;
   let whatsappClicks = 0;
   let phoneClicks = 0;
+  let googleReviewClicks = 0;
 
   for (const ev of events) {
     const t = ev?.eventType || '';
@@ -228,11 +229,12 @@ export function computeFunnelMetrics(events = [], leads = []) {
     else if (t === 'vessel_customize' || t === 'cart_drawer_open' || t === 'quick_finder_search') builderStarts += 1;
     else if (t === 'whatsapp_click') whatsappClicks += 1;
     else if (t === 'phone_click') phoneClicks += 1;
+    else if (t === 'google_review_click') googleReviewClicks += 1;
   }
 
   const leadsCount = leads.length;
   const pipelineValue = leads.reduce((sum, l) => sum + parseAmount(l?.estimatedTotal), 0);
-  const conversionRate = pageViews > 0 ? Number(((leadsCount / pageViews) * 100).toFixed(1)) : 0;
+  const conversionRate = pageViews > 0 ? Math.min(100, Number(((leadsCount / pageViews) * 100).toFixed(1))) : 0;
 
   return {
     pageViews,
@@ -240,6 +242,7 @@ export function computeFunnelMetrics(events = [], leads = []) {
     builderStarts,
     whatsappClicks,
     phoneClicks,
+    googleReviewClicks,
     leadsCount,
     pipelineValue,
     conversionRate,
@@ -367,8 +370,17 @@ export async function submitCrmLead(data) {
     label: lead.formName,
     language: lead.language,
   });
-  await sendToAppsScript(lead);
-  return lead;
+  const posted = await sendToAppsScript(lead);
+  let confirmed = false;
+  if (posted) {
+    try {
+      const remote = await fetchRemoteCrmData();
+      confirmed = Array.isArray(remote?.leads) && remote.leads.some((l) => l.leadId === lead.leadId);
+    } catch {
+      confirmed = false;
+    }
+  }
+  return { lead, confirmed };
 }
 
 export async function submitCrmFeedback(data) {

@@ -33,7 +33,7 @@ export function renderInlineBuilder({
       <div class="lg:col-span-7 space-y-5">
         <!-- Yacht Select + Thumbnail -->
         <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
-          <img src="${v.img}" alt="${v.name}" class="w-full sm:w-36 h-28 sm:h-24 rounded-xl object-cover border border-[#D8A96B]/30 shrink-0" loading="lazy" />
+          <img src="${v.img}" alt="${v.name}" class="w-full sm:w-36 h-28 sm:h-24 rounded-xl object-cover border border-[#D8A96B]/30 shrink-0" />
           <div class="flex-1 space-y-1.5">
             <label for="ib-vessel" class="block text-[11px] uppercase tracking-[0.18em] text-[#D8A96B] font-semibold">${
               isEs ? '1. Selecciona Tu Yate' : '1. Select Your Yacht'

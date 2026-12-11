@@ -47,7 +47,7 @@ export function renderAddonsSection({
       }`;
       card.innerHTML = `
         <div class="relative h-44 overflow-hidden bg-[#140F0C]">
-          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" />
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241B15] via-transparent to-black/25"></div>
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#140F0C]/85 border border-[#D8A96B]/30 text-[#F3D9AD] text-[10px] uppercase tracking-wider font-medium">${isEs ? 'Catering' : 'Gourmet Platter'}</span>
           ${
@@ -121,7 +121,7 @@ export function renderAddonsSection({
     card.innerHTML = `
       <div>
         <div class="relative h-44 overflow-hidden bg-[#140F0C]">
-          <img src="${a.img}" alt="${name}" class="w-full h-full object-cover" loading="lazy" />
+          <img src="${a.img}" alt="${name}" class="w-full h-full object-cover" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241B15] via-transparent to-black/25"></div>
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#140F0C]/85 border border-[#D8A96B]/30 text-[#F3D9AD] text-[10px] uppercase tracking-wider font-medium">${catLabel}</span>
           ${

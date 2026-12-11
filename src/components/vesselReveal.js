@@ -132,7 +132,7 @@ export function renderVesselReveal({
       }">
         <div>
           <div class="relative h-40 overflow-hidden bg-[#140F0C]">
-            <img src="${imgSrc}" alt="${isEs ? pkg.titleEs : pkg.title}" class="w-full h-full object-cover" loading="lazy" />
+            <img src="${imgSrc}" alt="${isEs ? pkg.titleEs : pkg.title}" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#241B15] via-black/25 to-transparent"></div>
             <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
               <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold ${

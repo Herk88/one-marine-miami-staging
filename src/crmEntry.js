@@ -420,26 +420,40 @@ function initCrmDashboard() {
     });
 
     document.getElementById('crm-test-lead-btn')?.addEventListener('click', async () => {
-      const testLead = await submitCrmLead({
-        formName: 'crm-self-test',
-        sourcePage: 'crm.html',
-        occasion: 'Birthday Charter',
-        name: '[TEST] Live Pipeline Verification',
-        phone: '+1 305 555 0199',
-        email: 'crm.verify@example.com',
-        vessel: '80FT Azimut',
-        marina: 'Miami Beach Marina',
-        duration: '6h',
-        date: '2026-12-27',
-        startTime: '13:30',
-        guests: 10,
-        addons: 'Seabob, Floating Pool',
-        estimatedTotal: 4700,
-        notes: '[TEST] End-to-end CRM pipeline test entry.',
-        language: 'en',
-      });
-      syncNotice = `Logged test lead ${testLead.leadId}${getCrmEndpoint() ? ' and posted to Google Sheet.' : ' locally.'}`;
-      remoteState = null;
+      try {
+        const { lead: testLead, confirmed } = await submitCrmLead({
+          formName: 'crm-self-test',
+          sourcePage: 'crm.html',
+          occasion: 'Birthday Charter',
+          name: '[TEST] Live Pipeline Verification',
+          phone: '+1 305 555 0199',
+          email: 'crm.verify@example.com',
+          vessel: '80FT Azimut',
+          marina: 'Miami Beach Marina',
+          duration: '6h',
+          date: '2026-12-27',
+          startTime: '13:30',
+          guests: 10,
+          addons: 'Seabob, Floating Pool',
+          estimatedTotal: 4700,
+          notes: '[TEST] End-to-end CRM pipeline test entry.',
+          language: 'en',
+        });
+        if (confirmed) {
+          syncNotice = `Test lead ${testLead.leadId} posted and confirmed in Google Sheet.`;
+        } else {
+          syncNotice = `Test lead ${testLead.leadId} saved locally but NOT confirmed in Google Sheet — check the connection and try Sync.`;
+        }
+        if (getCrmEndpoint()) {
+          try {
+            remoteState = await fetchRemoteCrmData(getCrmEndpoint());
+          } catch (err) {
+            syncNotice += ` (Live re-read failed: ${err.message})`;
+          }
+        }
+      } catch (err) {
+        syncNotice = `Test lead failed: ${err.message}`;
+      }
       render();
     });
 
@@ -487,6 +501,20 @@ function initCrmDashboard() {
   };
 
   render();
+
+  // Auto-sync with the live Sheet on load so the dashboard shows remote
+  // leads/events (not just the 3 local test scenarios) without a manual Sync.
+  if (getCrmEndpoint()) {
+    fetchRemoteCrmData(getCrmEndpoint())
+      .then((d) => {
+        remoteState = d;
+        render();
+      })
+      .catch((err) => {
+        syncNotice = `Live sync unavailable: ${err.message} (showing local data).`;
+        render();
+      });
+  }
 }
 
 window.addEventListener('DOMContentLoaded', initCrmDashboard);

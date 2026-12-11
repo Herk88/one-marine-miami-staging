@@ -70,7 +70,7 @@ export function renderFleetSection({
     const hi = isEs ? v.highlightEs : v.highlight;
 
     card.innerHTML = `
-      <img src="${v.img}" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 cursor-pointer open-gallery-trigger" data-gallery="${v.id}" loading="lazy" />
+      <img src="${v.img}" alt="${v.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 cursor-pointer open-gallery-trigger" data-gallery="${v.id}" />
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140F0C] via-[#140F0C]/55 to-black/25"></div>
 
       <!-- Top Meta Bar -->

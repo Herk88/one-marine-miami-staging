@@ -258,10 +258,10 @@ window.addEventListener('DOMContentLoaded', () => {
   // Populate Cart vessel dropdown
   const cartSelect = document.getElementById('cart-vessel');
   FLEET.forEach((v) => {
-    cartSelect.add(new Option(`${v.name} — From $${v.price.toLocaleString()}`, v.id));
+    cartSelect?.add(new Option(`${v.name} — From $${v.price.toLocaleString()}`, v.id));
   });
 
-  cartSelect.addEventListener('change', (e) => {
+  cartSelect?.addEventListener('change', (e) => {
     state.cart.vesselId = e.target.value;
     hero.loadVessel(e.target.value);
     rerenderAddons();
@@ -429,7 +429,7 @@ window.addEventListener('DOMContentLoaded', () => {
       rerenderFleet();
     });
   });
-  document.getElementById('fleet-sort').addEventListener('change', (e) => {
+  document.getElementById('fleet-sort')?.addEventListener('change', (e) => {
     state.fleetSort = e.target.value;
     rerenderFleet();
   });
@@ -444,7 +444,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   // Cart drawer & 2-Step Checkout controls
-  document.getElementById('open-cart-btn').addEventListener('click', () => {
+  document.getElementById('open-cart-btn')?.addEventListener('click', () => {
     trackCrmEvent('cart_drawer_open', { page: 'home', label: 'header-book-now', language: state.lang });
     setCheckoutStep(1);
     openCartDrawer();
@@ -458,9 +458,9 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('checkout-tab-2')?.addEventListener('click', () => setCheckoutStep(2));
   document.getElementById('checkout-next-btn')?.addEventListener('click', () => setCheckoutStep(2));
   document.getElementById('checkout-back-btn')?.addEventListener('click', () => setCheckoutStep(1));
-  document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
-  document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
-  document.getElementById('cart-browse-addons').addEventListener('click', closeCartDrawer);
+  document.getElementById('close-cart-btn')?.addEventListener('click', closeCartDrawer);
+  document.getElementById('cart-backdrop')?.addEventListener('click', closeCartDrawer);
+  document.getElementById('cart-browse-addons')?.addEventListener('click', closeCartDrawer);
 
   document.querySelectorAll('.dur-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -471,33 +471,33 @@ window.addEventListener('DOMContentLoaded', () => {
       syncBuilders();
     });
   });
-  document.getElementById('cart-date').addEventListener('change', (e) => {
+  document.getElementById('cart-date')?.addEventListener('change', (e) => {
     state.cart.date = e.target.value;
     if (state.cart.duration === 'multiDay' && (!state.cart.endDate || state.cart.endDate <= state.cart.date)) {
       state.cart.endDate = getDefaultMultiDayEnd(state.cart.date);
     }
     syncBuilders();
   });
-  document.getElementById('cart-end-date').addEventListener('change', (e) => {
+  document.getElementById('cart-end-date')?.addEventListener('change', (e) => {
     state.cart.endDate = e.target.value;
     syncBuilders();
   });
-  document.getElementById('cart-start-time').addEventListener('change', (e) => {
+  document.getElementById('cart-start-time')?.addEventListener('change', (e) => {
     state.cart.startTime = e.target.value;
     syncBuilders();
   });
-  document.getElementById('cart-guests').addEventListener('input', (e) => {
+  document.getElementById('cart-guests')?.addEventListener('input', (e) => {
     state.cart.guests = Number(e.target.value);
     syncBuilders();
   });
-  document.getElementById('cart-discount-toggle').addEventListener('change', (e) => {
+  document.getElementById('cart-discount-toggle')?.addEventListener('change', (e) => {
     state.cart.firstCharterDiscount = e.target.checked;
     syncBuilders();
   });
 
   const charterForm = document.getElementById('charter-request-form');
   const confirmBox = document.getElementById('charter-confirmation');
-  charterForm.addEventListener('submit', async (e) => {
+  charterForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const quote = calculateCharterQuote(state.cart);
     if (!quote.canSubmit) {
@@ -523,7 +523,7 @@ window.addEventListener('DOMContentLoaded', () => {
       estimatedTotal: `$${quote.finalTotal.toLocaleString()}`,
       ...contact,
     });
-    const createdLead = await submitCrmLead({
+    const { lead: createdLead } = await submitCrmLead({
       formName: 'charter-request',
       sourcePage: 'index.html',
       occasion: 'Private Charter',
@@ -555,15 +555,15 @@ window.addEventListener('DOMContentLoaded', () => {
     showToast(state.lang === 'es' ? 'Solicitud enviada a One Marine.' : 'Charter request sent to One Marine!');
   });
 
-  document.getElementById('charter-new-btn').addEventListener('click', () => {
+  document.getElementById('charter-new-btn')?.addEventListener('click', () => {
     setCheckoutStep(1);
   });
 
-  document.getElementById('lang-toggle').addEventListener('click', () => {
+  document.getElementById('lang-toggle')?.addEventListener('click', () => {
     applyLanguage(state.lang === 'en' ? 'es' : 'en');
   });
 
-  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
     document.getElementById('mobile-menu').classList.toggle('hidden');
   });
   document.querySelectorAll('.mobile-nav-link').forEach((l) => {
@@ -577,16 +577,16 @@ window.addEventListener('DOMContentLoaded', () => {
   const openMgmt = () => mgmtModal.classList.remove('hidden');
   const closeMgmt = () => mgmtModal.classList.add('hidden');
 
-  document.getElementById('open-offer-btn').addEventListener('click', openOffer);
-  document.getElementById('mobile-offer-btn').addEventListener('click', () => {
+  document.getElementById('open-offer-btn')?.addEventListener('click', openOffer);
+  document.getElementById('mobile-offer-btn')?.addEventListener('click', () => {
     document.getElementById('mobile-menu').classList.add('hidden');
     openOffer();
   });
-  document.getElementById('close-offer-modal').addEventListener('click', closeOffer);
-  offerModal.addEventListener('click', (e) => {
+  document.getElementById('close-offer-modal')?.addEventListener('click', closeOffer);
+  offerModal?.addEventListener('click', (e) => {
     if (e.target === offerModal) closeOffer();
   });
-  document.getElementById('offer-form').addEventListener('submit', async (e) => {
+  document.getElementById('offer-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const data = Object.fromEntries(fd.entries());
@@ -611,13 +611,13 @@ window.addEventListener('DOMContentLoaded', () => {
     );
   });
 
-  document.getElementById('open-mgmt-modal').addEventListener('click', openMgmt);
-  document.getElementById('mgmt-consult-inline').addEventListener('click', openMgmt);
-  document.getElementById('close-mgmt-modal').addEventListener('click', closeMgmt);
-  mgmtModal.addEventListener('click', (e) => {
+  document.getElementById('open-mgmt-modal')?.addEventListener('click', openMgmt);
+  document.getElementById('mgmt-consult-inline')?.addEventListener('click', openMgmt);
+  document.getElementById('close-mgmt-modal')?.addEventListener('click', closeMgmt);
+  mgmtModal?.addEventListener('click', (e) => {
     if (e.target === mgmtModal) closeMgmt();
   });
-  document.getElementById('mgmt-form').addEventListener('submit', async (e) => {
+  document.getElementById('mgmt-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const data = Object.fromEntries(fd.entries());
@@ -674,6 +674,24 @@ window.addEventListener('DOMContentLoaded', () => {
   } else {
     refreshIcons();
   }
+  // Delegated fallback: any checkout-open control reopens the drawer even if
+  // its direct listener was never attached (partial init / bfcache restore).
+  // openCartDrawer is idempotent, so double-firing with a direct listener is harmless.
+  document.addEventListener('click', (e) => {
+    if (e.target?.closest?.('#open-cart-btn, #sticky-checkout-btn, #hero-schedule-btn, #cta-open-builder, .book-vessel-btn')) {
+      setCheckoutStep(1);
+      openCartDrawer();
+    }
+  });
+
+  // bfcache restore: re-sync the drawer to a known (closed) state.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      closeCartDrawer();
+      setCheckoutStep(1);
+    }
+  });
+
   if ((deepVessel && FLEET.some((v) => v.id === deepVessel)) || window.location.hash === '#charter-builder') {
     setCheckoutStep(1);
     openCartDrawer();

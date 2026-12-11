@@ -44,7 +44,7 @@ export function createGalleryModal({ refreshIcons }) {
       .map(
         (p, idx) => `
           <button type="button" data-idx="${idx}" aria-label="View photo ${idx + 1}">
-            <img src="${p}" alt="${title} thumbnail ${idx + 1}" class="w-full h-full object-cover" loading="lazy" />
+            <img src="${p}" alt="${title} thumbnail ${idx + 1}" class="w-full h-full object-cover" />
           </button>
         `
       )
