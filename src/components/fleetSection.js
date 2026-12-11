@@ -75,7 +75,7 @@ export function renderFleetSection({
   visible.forEach((v) => {
     const card = document.createElement('article');
     card.className = `${
-      isCarousel ? 'w-[86vw] sm:w-[400px] lg:w-[420px] shrink-0 snap-start' : ''
+      isCarousel ? 'w-[86vw] sm:w-[400px] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start' : ''
     } min-h-[440px] sm:min-h-[480px] relative rounded-[1.75rem] overflow-hidden shadow-xl shadow-black/10 group bg-[#140F0C] flex flex-col justify-between`;
 
     const hi = isEs ? v.highlightEs : v.highlight;

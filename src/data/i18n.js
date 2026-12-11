@@ -66,7 +66,7 @@ export const I18N = {
     orbit_on: 'Orbit: On',
     orbit_off: 'Orbit: Off',
     qf_eyebrow: 'Private Charter Concierge',
-    qf_title: 'Curate Your <span class="italic text-[#F3D9AD]">Miami Voyage</span>',
+    qf_title: 'Curate Your <span class="italic text-[#9A7434]">Miami Voyage</span>',
     qf_sub: 'Filter Miami’s premier crewed fleet by experience, marina, vessel size, party size, and charter budget.',
     qf_lbl_exp: 'Experience',
     qf_lbl_marina: 'Location',
@@ -97,7 +97,7 @@ export const I18N = {
     pkg_sub: 'Select a signature Miami route to load its duration straight into your instant quote.',
     pkg_cta: 'Load Into Builder →',
     fleet_eyebrow: 'The Private Collection',
-    fleet_title: 'The Miami <span class="italic text-[#F3D9AD]">Charter Fleet</span>',
+    fleet_title: 'The Miami <span class="italic text-[#9A7434]">Charter Fleet</span>',
     fleet_sub:
       'Every yacht is inspected for crew excellence, USCG safety, and Biscayne Bay comfort. Browse real photography, preview any vessel in the hero showcase, or customize instantly.',
     fleet_showing: 'Showing',
@@ -128,7 +128,7 @@ export const I18N = {
     ib_complete_btn: 'Complete Reservation →',
     ib_wa_btn: 'Send Instant WhatsApp Quote',
     addons_eyebrow: 'Onboard Provisioning',
-    addons_title: 'Curated <span class="italic text-[#F3D9AD]">Add-Ons &amp; Toys</span>',
+    addons_title: 'Curated <span class="italic text-[#9A7434]">Add-Ons &amp; Toys</span>',
     addons_sub:
       'Add Seabobs, slides, floating pools, gourmet catering platters, live DJs, or private Sprinter transfers directly into your unified Charter Builder.',
     addons_rule_title: 'Verified Policy Guardrails',
@@ -139,7 +139,7 @@ export const I18N = {
     addons_tab_catering: 'Catering Platters (24)',
     addons_tab_concierge: 'Entertainment & Concierge (5)',
     mgmt_eyebrow: 'For Yacht Owners',
-    mgmt_title: 'Full-Service <span class="italic text-[#F3D9AD]">Vessel Management</span>',
+    mgmt_title: 'Full-Service <span class="italic text-[#9A7434]">Vessel Management</span>',
     mgmt_sub:
       'Compare Silver, Gold & Platinum ownership programs side-by-side or inspect our five turnkey operational pillars.',
     mgmt_cta: 'Request Management Proposal',
@@ -154,13 +154,13 @@ export const I18N = {
     exp_proposals: 'Proposals',
     exp_management: 'Yacht Management',
     reviews_eyebrow: 'Verified Client Trust',
-    reviews_title: '5.0 ★ Miami <span class="italic text-[#F3D9AD]">Charter Reviews</span>',
+    reviews_title: '5.0 ★ Miami <span class="italic text-[#9A7434]">Charter Reviews</span>',
     reviews_sub:
       '24 verified 5-star Google reviews across private birthday, bachelorette, sandbar, and executive corporate charters.',
     footer_leave_review: 'Leave a Review',
     footer_crew_review: 'Crew Review Request Tool',
     marinas_eyebrow: 'Three Prime Miami Marinas',
-    marinas_title: 'Where Your <span class="italic text-[#F3D9AD]">Journey Begins</span>',
+    marinas_title: 'Where Your <span class="italic text-[#9A7434]">Journey Begins</span>',
     marinas_sub: 'Click any departure marina to filter yachts docked right at that pier.',
     pol_pay_title: 'Accepted Payments',
     pol_pay_body:
@@ -175,7 +175,7 @@ export const I18N = {
     pol_cap_body:
       'In compliance with USCG bareboat charter operations, every vessel in our fleet carries up to 13 guests maximum.',
     faq_eyebrow: "FAQ'S",
-    faq_heading: 'Frequently Asked<br /><span class="italic text-[#F3D9AD]">Questions</span>',
+    faq_heading: 'Frequently Asked<br /><span class="italic text-[#9A7434]">Questions</span>',
     faq_helper:
       'Everything you need to know about USCG guest capacity, Miami boarding piers, catering notice windows, and captain-led itineraries.',
     cta_banner_title: 'Ready to Charter Your <span class="italic text-[#F3D9AD]">Dream Yacht in Miami?</span>',
@@ -303,7 +303,7 @@ export const I18N = {
     orbit_on: 'Órbita: Sí',
     orbit_off: 'Órbita: No',
     qf_eyebrow: 'Concierge Privado de Chárter',
-    qf_title: 'Diseña Tu <span class="italic text-[#F3D9AD]">Travesía en Miami</span>',
+    qf_title: 'Diseña Tu <span class="italic text-[#9A7434]">Travesía en Miami</span>',
     qf_sub: 'Filtra nuestra flota en Miami por duración, marina, eslora, invitados y presupuesto.',
     qf_lbl_exp: 'Experiencia',
     qf_lbl_marina: 'Marina',
@@ -334,7 +334,7 @@ export const I18N = {
     pkg_sub: 'Selecciona una ruta en Miami para cargar su duración directamente en tu cotización instantánea.',
     pkg_cta: 'Cargar al Cotizador →',
     fleet_eyebrow: 'Colección Privada',
-    fleet_title: 'Nuestra <span class="italic text-[#F3D9AD]">Flota en Miami</span>',
+    fleet_title: 'Nuestra <span class="italic text-[#9A7434]">Flota en Miami</span>',
     fleet_sub:
       'Cada yate es verificado por su tripulación, seguridad USCG y confort. Explora fotos reales, destácalo en portada o personaliza tu chárter al instante.',
     fleet_showing: 'Mostrando',
@@ -365,7 +365,7 @@ export const I18N = {
     ib_complete_btn: 'Completar Reserva →',
     ib_wa_btn: 'Enviar Cotización por WhatsApp',
     addons_eyebrow: 'Hospitalidad a Bordo',
-    addons_title: 'Extras y <span class="italic text-[#F3D9AD]">Juguetes Acuáticos</span>',
+    addons_title: 'Extras y <span class="italic text-[#9A7434]">Juguetes Acuáticos</span>',
     addons_sub:
       'Agrega Seabobs, toboganes, piscinas flotantes, catering gourmet, DJ en vivo o transporte Sprinter directamente a tu cotizador unificado.',
     addons_rule_title: 'Reglas de Reserva Verificadas',
@@ -376,7 +376,7 @@ export const I18N = {
     addons_tab_catering: 'Catering (24)',
     addons_tab_concierge: 'Música y Concierge (5)',
     mgmt_eyebrow: 'Para Propietarios',
-    mgmt_title: 'Gestión Integral <span class="italic text-[#F3D9AD]">de Yates</span>',
+    mgmt_title: 'Gestión Integral <span class="italic text-[#9A7434]">de Yates</span>',
     mgmt_sub:
       'Compara nuestros programas Silver, Gold y Platinum lado a lado o explora los cinco pilares operativos.',
     mgmt_cta: 'Solicitar Propuesta de Gestión',
@@ -391,13 +391,13 @@ export const I18N = {
     exp_proposals: 'Propuestas',
     exp_management: 'Gestión de Yates',
     reviews_eyebrow: 'Confianza Comprobada',
-    reviews_title: 'Reseñas 5.0 ★ <span class="italic text-[#F3D9AD]">en Miami</span>',
+    reviews_title: 'Reseñas 5.0 ★ <span class="italic text-[#9A7434]">en Miami</span>',
     reviews_sub:
       '24 reseñas verificadas de 5 estrellas en Google de clientes en cumpleaños, despedidas, sandbar y eventos corporativos.',
     footer_leave_review: 'Dejar Reseña',
     footer_crew_review: 'Herramienta de Reseñas (Crew)',
     marinas_eyebrow: 'Tres Marinas Principales en Miami',
-    marinas_title: 'Donde Comienza <span class="italic text-[#F3D9AD]">Tu Travesía</span>',
+    marinas_title: 'Donde Comienza <span class="italic text-[#9A7434]">Tu Travesía</span>',
     marinas_sub: 'Haz clic en cualquier marina para filtrar los yates disponibles en ese muelle.',
     pol_pay_title: 'Métodos de Pago',
     pol_pay_body:
@@ -412,7 +412,7 @@ export const I18N = {
     pol_cap_body:
       'En cumplimiento con las regulaciones USCG, cada yate de la flota admite un máximo de 13 pasajeros.',
     faq_eyebrow: 'PREGUNTAS',
-    faq_heading: 'Preguntas<br /><span class="italic text-[#F3D9AD]">Frecuentes</span>',
+    faq_heading: 'Preguntas<br /><span class="italic text-[#9A7434]">Frecuentes</span>',
     faq_helper:
       'Todo lo que necesitas saber sobre capacidad USCG de 13 invitados, muelles en Miami, catering y navegación con capitán.',
     cta_banner_title: '¿Listo Para Reservar Tu <span class="italic text-[#F3D9AD]">Yate Ideal en Miami?</span>',
