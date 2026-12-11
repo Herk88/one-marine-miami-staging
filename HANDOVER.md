@@ -51,13 +51,13 @@ is verified vs. still to check. Only claim DONE when verified live.
 - Apps Script DEPLOYED 2026-12-10 7:09 PM (Execute as Me, Anyone).
   Web App URL (live, verified `{"ok":true}`):
   https://script.google.com/macros/s/AKfycbwgtQJP6qHy_kkJpXGqZCUs0fqSgF4kWj0hmrB8OyL5y1BItuYdBazZBUCPzuwEcgPZ/exec
-- **DONE & VERIFIED LIVE (2026-12-10 7:30 PM, commits `f47479e` main / `c5f5c0b` gh-pages):**
+- **DONE & VERIFIED LIVE (2026-12-10 7:45 PM, commits `f47479e` + `3e18e73` main / `02fb7ee` gh-pages):**
   - Baked Web App URL into `DEFAULT_CRM_ENDPOINT` in `src/lib/crmClient.js`.
   - Added `formatSheetDate()` & `formatSheetTime()` in `src/crmEntry.js` so Sheets ISO timestamps render cleanly (`2026-12-19 · 5:00 PM`) instead of `1899-12-30` strings.
-  - Verified live E2E write -> Google Sheet -> read-back on `https://herk88.github.io/one-marine-miami-staging/crm.html` (`OMM-MXI91G32-QZDS` appended via `Send Test Lead` -> persisted in `Leads & Charters` -> read back via `Sync Sheet` -> 4 leads / `$18,849` pipeline, 0 console errors) and verified `13/13` unit tests across 2 passes + code diff (`20ba89c..f47479e`).
-- **Known issues caught during live E2E (to fix next):**
-  - Phone numbers starting with `+` (e.g. `+1 305 555 0199` on `OMM-MXI91G32-QZDS`) turn into `#ERROR!` when `appendRow()` writes them to Google Sheets because Sheets parses leading `+` as a formula. Needs prefix `' + phone` (or `safeCell_()` escaping leading `+`, `=`, `-`, `@`) in `apps-script/Code.gs` + Apps Script Web App re-deploy.
-  - Note: `DEFAULT_TEST_SCENARIOS` still assumes `(3)` in button label when Sheets has `4` `[TEST]` rows (including `OMM-MXI91G32-QZDS`).
+  - Added `sanitizeForSheetCell()` in `src/lib/crmClient.js` (and `safeSheetText_()` in `apps-script/Code.gs`) so leading `+`/`=`/`-`/`@` values store safely as literal text in Sheets instead of `#ERROR!`; made `Show [TEST] Scenarios (N)` count dynamic and masked legacy `#ERROR!` cells cleanly in `src/crmEntry.js`.
+  - Verified live E2E write -> Google Sheet -> read-back on `https://herk88.github.io/one-marine-miami-staging/crm.html` (`OMM-MXI9I8KW-UCW7` appended via `Send Test Lead` -> persisted in `Leads & Charters` -> read back via `Sync Sheet` with literal `+1 305 555 0199` phone, dynamic count `(5)`, and `0` console errors) across 2 full passes (`npm run test` `13/13` both passes + `GET` `/exec` returning `ok: true` with `phone: "+1 305 555 0199"`).
+- **Housekeeping note before showing Mel:**
+  - The 2 automated E2E test rows (`OMM-MXI91G32-QZDS` with legacy `#ERROR!`, and `OMM-MXI9I8KW-UCW7`) are still sitting at the top of `Leads & Charters` in **One Marine CRM — Master Sheet** alongside `OMM-TEST-001`..`003`. Delete those 2 extra rows from the Sheet when resetting to the 3 clean starter scenarios, and optionally re-paste updated `apps-script/Code.gs` via **Deploy → Manage deployments** if you want server-side protection for non-website POSTs too (website POSTs are already protected client-side).
 - NOTE: a separate Muse artifact CRM ("One Marine CRM", 6 stages, TEST
   leads Alex & Jordan / Mia / Corporate Test Co.) also exists. Do not
   confuse the two builds. This repo build is the one wired live.
@@ -73,18 +73,18 @@ is verified vs. still to check. Only claim DONE when verified live.
   and who exactly receives it. Do not send to an assumed address.
 
 ### Still missing / blocked
-- **Staging routes verified HTTP 200 live (2026-12-10):**
-  All 10 built entries returned HTTP `200` on `https://herk88.github.io/one-marine-miami-staging/`: `/` (with `#reviews` present), `birthdays.html`, `bachelorettes.html`, `sandbar-trips.html`, `corporate-events.html`, `proposals.html`, `yacht-management.html`, `review.html`, `review-request.html`, and `crm.html`.
-- **Remaining unverified / open on landing pages & reviews:**
-  - Deep interactive browser QA (EN/ES toggle + form submissions) on the 6 individual landing pages, `review.html`, and `review-request.html` is still pending (only HTTP 200 + unit tests `13/13` verified so far).
-  - Real Google review link (`GOOGLE_REVIEW_URL` / GBP Place ID) is still EMPTY until client provides GBP access.
-  - Commit `5e23064` wired `src/data/reviews.js` to `/media/reviews/*.jpg` with graceful initials/icon fallback, but `public/media/reviews/` image files do not exist yet in the repo.
-- Diagnostic + GBP optimization blocked on client access (Search Console,
-  Analytics, Google Business Profile).
-- Still needed FROM the client: confirm watersports rates; dedicated photos
-  for 52FT Julia Valentine and 65FT Allegra (site shows wrong boats' photos);
-  Stripe keys; DNS access.
-- 3D yacht is OUT OF SCOPE — do not build it. Video hero replaces it.
+- **Landing pages, reviews & review tools — VERIFIED LIVE ON STAGING (2026-12-10, `3e18e73` main / `02fb7ee` gh-pages):**
+  - All 10 built entries return HTTP `200` on `https://herk88.github.io/one-marine-miami-staging/`: `/`, `birthdays.html`, `bachelorettes.html`, `sandbar-trips.html`, `corporate-events.html`, `proposals.html`, `yacht-management.html`, `review.html`, `review-request.html`, and `crm.html`.
+  - `#reviews` cleaned in `src/data/reviews.js` + `src/components/reviewsSection.js` (and enforced in `tests/pricing.test.mjs`): removed the 4 unverified testimonials and broken `/media/reviews/*.jpg` refs; shows ONLY **Natalia Guzman's** verified Google review + 4 factual bilingual **Occasion Highlights** linking directly to the landing pages (**0 invented testimonials, 0 console errors, 0 failed image requests** verified live).
+  - Fixed 3 bilingual template bugs in `src/landingPageEntry.js` (`v.guests` instead of undefined `v.capacity`, `Custom Quote` / `Cotización` when `a.price == null`, and `nameEs` / `descEs` support), verified live on `/birthdays.html` in ES (`13 Invitados USCG`, `Cotización`, 0 broken images).
+  - Interactively verified `yacht-management.html` (EN/ES), `review.html` (5★ Google prompt flow + 2★ private recovery flow), and `review-request.html` (personalized URL + WhatsApp generator), all with `0` console errors.
+- **Still blocked on client / Hernan (cannot be automated safely without client access or Hernan's go-ahead):**
+  - Proposal + agreement ready in Muse's workspace, NOT sent until Hernan confirms channel + exact recipient.
+  - Real Google Business Profile direct review URL (`GOOGLE_REVIEW_URL` currently uses Google Maps query; needs exact Place ID / GBP access).
+  - Diagnostic + GBP optimization blocked on client access (Search Console, Analytics, Google Business Profile).
+  - Still needed FROM the client: confirm watersports rates; dedicated photos for 52FT Julia Valentine and 65FT Allegra (site shows wrong boats' photos); Stripe keys; DNS access.
+  - Untracked local files `public/media/hero/author-alejandro.jpg` & `author-marcus-elena.jpg` remain unstaged locally (unused after removing invented testimonials; safe to delete whenever convenient).
+  - 3D yacht is OUT OF SCOPE — do not build it. Video hero replaces it.
 
 ## Verification rule (Hernan)
 
@@ -103,7 +103,7 @@ end-to-end test passes AND check the code, not just the UI.
 ## Session log
 
 - **2026-12-10 (Muse):** Created this file. OpenCode/repo committed it as `5e23064`, in the same commit that wired the reviews section to real photos with graceful fallback. Hernan granted the Muse GitHub App access to all repositories, so Muse can push here directly now.
-- **2026-12-10 7:30 PM EST (Gemini / Antigravity):**
-  - **Changed:** Baked live Apps Script `/exec` URL into `src/lib/crmClient.js` (`f47479e`), added `formatSheetDate()` / `formatSheetTime()` in `src/crmEntry.js`, rebuilt & deployed all 10 staging routes (`c5f5c0b` on `gh-pages`), and synced earlier hero redesign (`20ba89c`) with OpenCode's editorial copy.
-  - **Verified live:** Two full passes (`npm run test` 13/13 both passes, code diff `20ba89c..f47479e`, `GET` on `/exec` returning `ok: true`); live E2E write -> Google Sheet -> read-back on `https://herk88.github.io/one-marine-miami-staging/crm.html` (`OMM-MXI91G32-QZDS` persisted and synced back with 0 console errors and clean date/time formatting); HTTP `200` confirmed on all 10 live GitHub Pages staging routes (`/` through `crm.html`).
-  - **Found / Next:** Fix leading `+` phone formula parsing (`#ERROR!` on `OMM-MXI91G32-QZDS`) in `apps-script/Code.gs` and re-deploy the Apps Script Web App (`Manage deployments`), and remove the extra `[TEST]` row before demoing CRM to Mel. Add real images under `public/media/reviews/` (or adjust `5e23064` image refs) and interactively QA the 6 landing pages + review flows in EN/ES.
+- **2026-12-10 7:45 PM EST (Gemini / Antigravity):**
+  - **Changed:** Fixed CRM leading-`+` phone formula bug (`sanitizeForSheetCell()` in `src/lib/crmClient.js` + `safeSheetText_()` in `apps-script/Code.gs`), added dynamic `[TEST]` count & `#ERROR!` guard in `src/crmEntry.js`, cleaned `src/data/reviews.js` & `src/components/reviewsSection.js` to show ONLY Natalia Guzman's verified review + 4 real bilingual occasion cards (zero invented testimonials, zero `/media/reviews/` 404s), fixed `v.guests` / `Custom Quote` (`Cotización`) / ES translations in `src/landingPageEntry.js`, tightened `tests/pricing.test.mjs`, and deployed `3e18e73` (`main`) / `02fb7ee` (`gh-pages`).
+  - **Verified live (2 full passes):** `npm run test` `13/13` on both Pass 1 & Pass 2; GitHub Pages `status: built` + HTTP `200` on all 10 routes; live staging E2E on `crm.html` (`OMM-MXI9I8KW-UCW7` synced with literal `+1 305 555 0199` confirmed in browser & `/exec` GET), `birthdays.html` ES (`13 Invitados USCG`, `Cotización`, 0 errors/404s), `/#reviews` (0 errors/404s), plus interactive QA on `yacht-management.html`, `review.html`, and `review-request.html`.
+  - **Next (Muse / Hernan):** Everything engineering-wise on staging & CRM is DONE and verified live. Only client-blocked/approval items remain (confirm recipient & channel before sending proposal/agreement; get GBP Place ID, Search Console, Analytics, watersports rates, Julia Valentine & Allegra photos, Stripe keys, DNS access; delete the 2 extra E2E test rows from Master Sheet before showing Mel).
