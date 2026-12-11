@@ -351,3 +351,45 @@ html[data-theme="brand"] .glass-gold .text-gold { color: #A9BCCB !important; }
 html[data-theme="navy"] .glass-gold .text-gold { color: #7FB8D9 !important; }
 html[data-theme="light"] .glass-gold .text-gold { color: #BFD9E8 !important; }
 
+
+/* Reviews & Trust visuals (2026-12-11, Hernan screenshot, Light theme):
+   Navy/Light theme rule [class*="bg-[#D8A96B]"] also matched the tinted
+   bg-[#D8A96B]/15 trust badges + author monogram, turning them solid blue
+   while text-[#9A7434] mapped to the SAME blue -> invisible icons/initials.
+   Dedicated classes below carry their own colors in every theme and use
+   none of the substring-matched utility classes. Icons (star, shield-check,
+   anchor, clock, cake, sparkles, sun, briefcase) are all in src/lib/icons.js.
+   Champagne Gold stays primary-buttons-only in Brand; rating stars are the
+   existing gold exception. */
+.trust-icon-badge, .author-monogram {
+  background-color: #0A1F33; color: #FFFFFF;
+  border: 1px solid rgba(10,31,51,0.25);
+  box-shadow: 0 4px 14px rgba(10,31,51,0.18);
+}
+html[data-theme="light"] .trust-icon-badge,
+html[data-theme="light"] .author-monogram {
+  background-color: #14486B; color: #FFFFFF;
+  border-color: rgba(20,72,107,0.30);
+  box-shadow: 0 4px 14px rgba(20,72,107,0.20);
+}
+.trust-icon-badge svg { width: 20px; height: 20px; color: #FFFFFF; stroke-width: 2.2; }
+.author-monogram span { color: #FFFFFF; }
+.review-stars svg.review-star {
+  width: 20px; height: 20px;
+  fill: #C9A227; color: #A8841A; stroke-width: 1.6;
+}
+/* Occasion highlight cards: old from-white/via-white/30 gradient washed the
+   bottom half of every photo pale. Fade only the very bottom edge now. */
+.occasion-photo-fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 28px;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%);
+}
+.occasion-icon-chip {
+  background-color: rgba(10,31,51,0.85); color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 4px 12px rgba(10,31,51,0.30);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+html[data-theme="light"] .occasion-icon-chip { background-color: rgba(20,72,107,0.88); }
+.occasion-icon-chip svg { width: 18px; height: 18px; color: #FFFFFF; stroke-width: 2.2; }

@@ -4,7 +4,7 @@ import { heroSrc } from '../lib/heroSrc.js';
 
 function renderStars(count = 5) {
   return Array.from({ length: count })
-    .map(() => `<i data-lucide="star" class="w-3.5 h-3.5 fill-[#D8A96B] text-[#9A7434]"></i>`)
+    .map(() => `<i data-lucide="star" class="review-star"></i>`)
     .join('');
 }
 
@@ -25,16 +25,16 @@ function renderAuthorMonogram(author) {
     .join('')
     .toUpperCase();
   return `
-    <div class="w-11 h-11 rounded-full bg-[#D8A96B]/15 border border-[#D8A96B]/35 shrink-0 flex items-center justify-center">
-      <span class="text-xs font-semibold text-[#9A7434]">${escapeHtml(initials)}</span>
+    <div class="author-monogram w-11 h-11 rounded-full shrink-0 flex items-center justify-center" aria-hidden="true">
+      <span class="text-sm font-semibold tracking-wide">${escapeHtml(initials)}</span>
     </div>
   `;
 }
 
 function renderCredentialBadge(icon) {
   return `
-    <div class="w-10 h-10 rounded-xl bg-[#D8A96B]/15 border border-[#D8A96B]/30 shrink-0 flex items-center justify-center">
-      <i data-lucide="${escapeHtml(icon)}" class="w-4 h-4 text-[#9A7434]"></i>
+    <div class="trust-icon-badge w-11 h-11 rounded-xl shrink-0 flex items-center justify-center">
+      <i data-lucide="${escapeHtml(icon)}" class="w-5 h-5"></i>
     </div>
   `;
 }
@@ -71,7 +71,7 @@ export function renderReviewsSection({ state, refreshIcons }) {
         <div class="flex items-baseline gap-3">
           <span class="font-luxury text-6xl sm:text-7xl font-normal text-[#140F0C]">${REVIEW_STATS.rating}</span>
           <div class="space-y-1">
-            <div class="flex items-center gap-1">${renderStars(5)}</div>
+            <div class="review-stars flex items-center gap-1" aria-label="5 out of 5 stars">${renderStars(5)}</div>
             <p class="text-xs text-[#140F0C]/60">${isEs ? 'Calificación perfecta de clientes' : 'Across all verified Miami charters'}</p>
           </div>
         </div>
@@ -113,9 +113,9 @@ export function renderReviewsSection({ state, refreshIcons }) {
         <div>
           <div class="relative h-32 sm:h-36 overflow-hidden bg-[#FAF6EE]">
             <img data-src="${escapeHtml(heroSrc(h.img || '/media/hero/hero-poster.jpg'))}" loading="lazy" decoding="async" alt="${escapeHtml(copy.occasion)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent"></div>
-            <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/55 backdrop-blur-md border border-[#D8A96B]/35 flex items-center justify-center">
-              <i data-lucide="${escapeHtml(h.icon)}" class="w-4 h-4 text-[#9A7434]"></i>
+            <div class="occasion-photo-fade"></div>
+            <span class="occasion-icon-chip absolute top-3 left-3 w-9 h-9 rounded-lg flex items-center justify-center">
+              <i data-lucide="${escapeHtml(h.icon)}" class="w-[18px] h-[18px]"></i>
             </span>
           </div>
           <div class="p-5 pb-3 space-y-2">
