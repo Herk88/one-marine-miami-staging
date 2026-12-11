@@ -11,7 +11,7 @@ export const LANDING_PAGES = {
   birthdays: {
     slug: 'birthdays',
     href: './birthdays.html',
-    heroImg: '/media/fleet/65ft-azimut-lchaim/0001.jpg',
+    heroImg: '/media/hero/birthdays.jpg',
     fleetIds: ['50ft-sea-ray', '65ft-azimut-lchaim', '80ft-azimut'],
     addonIds: ['dj', 'floating-pool', 'waterslide', 'decor'],
     showManagementTiers: false,
@@ -78,7 +78,7 @@ export const LANDING_PAGES = {
   bachelorettes: {
     slug: 'bachelorettes',
     href: './bachelorettes.html',
-    heroImg: '/media/fleet/60ft-azimut-freedom/boat-7.jpg',
+    heroImg: '/media/hero/bachelorettes.jpg',
     fleetIds: ['50ft-azimut-good-vibes', '60ft-azimut-freedom', '65ft-azimut-lchaim'],
     addonIds: ['photo-video', 'decor', 'cabana', 'seabob'],
     showManagementTiers: false,
@@ -145,7 +145,7 @@ export const LANDING_PAGES = {
   'sandbar-trips': {
     slug: 'sandbar-trips',
     href: './sandbar-trips.html',
-    heroImg: '/media/fleet/53ft-azimut-el-faraon/0.jpg',
+    heroImg: '/media/hero/sandbar-trips.jpg',
     fleetIds: ['50ft-sea-ray', '53ft-azimut-el-faraon', '52ft-azimut-julia-valentine'],
     addonIds: ['floating-pool', 'seabob', 'paddleboard', 'jetski'],
     showManagementTiers: false,
@@ -212,7 +212,7 @@ export const LANDING_PAGES = {
   'corporate-events': {
     slug: 'corporate-events',
     href: './corporate-events.html',
-    heroImg: '/media/fleet/105ft-dominator-senay/7593brochure1-1.jpeg',
+    heroImg: '/media/hero/corporate-events.jpg',
     fleetIds: ['80ft-azimut', '105ft-dominator-senay', '65ft-azimut-lchaim'],
     addonIds: ['transport', 'dj', 'sax', 'photo-video'],
     showManagementTiers: false,
@@ -279,7 +279,7 @@ export const LANDING_PAGES = {
   proposals: {
     slug: 'proposals',
     href: './proposals.html',
-    heroImg: '/media/hero/hero-poster.jpg',
+    heroImg: '/media/hero/proposals.jpg',
     fleetIds: ['50ft-sea-ray', '65ft-azimut-lchaim', '80ft-azimut'],
     addonIds: ['decor', 'photo-video', 'sax', 'floating-pool'],
     showManagementTiers: false,
@@ -346,7 +346,7 @@ export const LANDING_PAGES = {
   'yacht-management': {
     slug: 'yacht-management',
     href: './yacht-management.html',
-    heroImg: '/media/marinas/miami-beach-marina.png',
+    heroImg: '/media/hero/yacht-management.jpg',
     fleetIds: ['65ft-azimut-lchaim', '80ft-azimut', '105ft-dominator-senay'],
     addonIds: ['photo-video', 'transport', 'decor'],
     showManagementTiers: true,
