@@ -304,3 +304,10 @@ end-to-end test passes AND check the code, not just the UI.
   fleet cards. Homepage audited: no other card h2/h3 inherited the scale
   (CTA h2 keeps .ed-cta rule, CRM h2 excluded). Hero video loop untouched.
   Tests 15/15. Deploy commits in session report / git log.
+
+- **2026-12-11 ~9:10 PM EST (Muse — new fonts + Hernan's videos wired, binaries BLOCKED on push):**
+  - **Fonts (Hernan: generic typo, seen on other sites):** Cormorant Garamond + Geist REPLACED sitewide with **Fraunces** (variable optical-size serif, italic, latin-ext for ES) + **Schibsted Grotesk** (grotesque with character, latin-ext). Applied all 10 shells + privacy/terms + tailwind.config + main.css. Giant maxima trimmed slightly (hero 132→118px, section 88→80px, landing h1 116→104px) since Fraunces runs wider/heavier; hierarchy/card caps unchanged. display=swap + preconnect kept; Google serves unicode-range subsets.
+  - **Videos found** in Drive folder "website videos to use" (One Marine Miami): 9 MP4s, all 10s — hero `One-Marine-4K-Mobile-01-Hero-Miami-Skyline-Sunset-Orbit-3840x2160.mp4` (26.9MB), `...06-Marina-Departure-Descending...` (49.4MB), 7 generic `image_20261211_1448*.mp4` (7.3–17MB, 720p, one vertical). "Website Pictures" folder empty.
+  - **Optimized + wired:** hero skyline → `public/media/hero/hero-skyline.mp4` 2.8MB 1920x1080 + `hero-skyline-mobile.mp4` 1.1MB 720x1280 crop + posters; marina departure → `marina-departure.mp4` 2.1MB 1280x720 lazy below-fold video in flagship MIAMI break (IO load/play/pause, photo beneath). Hero code tries new video first, **error-falls-back to previous hero loop** — so live site never breaks.
+  - **BLOCKER:** the 6 new binaries (2 hero MP4s, marina MP4, 3 posters) CANNOT be pushed via Muse's text-only GitHub connector. They sit in local `public/media/hero/`. Gemini/Hernan must commit them to main + gh-pages (or Hernan uploads via GitHub web); then new hero/marina go live automatically, no code change. Until then live hero = previous loop, marina break = photo. Do NOT claim new videos live.
+  - Tests 15/15. iPhone/desktop visual check Hernan's (fonts especially).

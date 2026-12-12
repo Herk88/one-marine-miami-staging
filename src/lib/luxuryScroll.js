@@ -20,6 +20,30 @@ const REVEAL_SELECTORS = [
 ].join(',');
 
 export function initLuxuryScroll() {
+  // Lazy below-fold videos (Hernan's marina departure): fetch+play only
+  // near viewport, pause off-screen. If the binary is not deployed yet
+  // (404), remove the video so the photo beneath shows — never a void.
+  const lazyVideos = document.querySelectorAll('video[data-lazy-video]');
+  if (lazyVideos.length && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) {
+            v.addEventListener('error', () => v.remove(), true);
+            v.addEventListener('canplay', () => v.classList.replace('opacity-0', 'opacity-100'));
+            v.src = v.dataset.lazyVideo;
+          }
+          v.muted = true;
+          v.play().catch(() => {});
+        } else if (v.src) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '240px' });
+    lazyVideos.forEach((v) => vio.observe(v));
+  }
+
   if (typeof window === 'undefined' || REDUCED()) return;
   document.documentElement.classList.add('lux-motion');
 

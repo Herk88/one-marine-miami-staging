@@ -1,10 +1,20 @@
 import { refreshIcons } from '../lib/icons.js';
 import { FLEET } from '../data/catalog.js';
 
-const DESKTOP_VIDEO = '/media/hero/hero-video.mp4?v=2';
-const DESKTOP_POSTER = '/media/hero/hero-poster.jpg?v=2';
-const MOBILE_VIDEO = '/media/hero/hero-video-mobile.mp4?v=1';
-const MOBILE_POSTER = '/media/hero/hero-poster-mobile.jpg?v=1';
+// Hernan's new hero (Drive "website videos to use", 2026-12-11):
+// Miami skyline sunset orbit. Optimized binaries live in
+// public/media/hero/hero-skyline*.mp4 — NOTE they cannot be pushed via
+// Muse's text-only GitHub connector; until Gemini/Hernan commits them,
+// the error fallback below keeps the previous hero looping live.
+const DESKTOP_VIDEO = '/media/hero/hero-skyline.mp4?v=1';
+const DESKTOP_POSTER = '/media/hero/hero-skyline-poster.jpg?v=1';
+const MOBILE_VIDEO = '/media/hero/hero-skyline-mobile.mp4?v=1';
+const MOBILE_POSTER = '/media/hero/hero-skyline-poster-mobile.jpg?v=1';
+const FALLBACK_DESKTOP_VIDEO = '/media/hero/hero-video.mp4?v=2';
+const FALLBACK_DESKTOP_POSTER = '/media/hero/hero-poster.jpg?v=2';
+const FALLBACK_MOBILE_VIDEO = '/media/hero/hero-video-mobile.mp4?v=1';
+const FALLBACK_MOBILE_POSTER = '/media/hero/hero-poster-mobile.jpg?v=1';
+let heroFellBack = false;
 
 export function createHeroShowcase(_state) {
   let activeVesselId = '65ft-azimut-lchaim';
@@ -53,7 +63,13 @@ export function createHeroShowcase(_state) {
       videoEl.classList.add('opacity-0');
     }
     if (imgA) {
-      imgA.src = isMobileViewport() ? MOBILE_POSTER : DESKTOP_POSTER;
+      imgA.onerror = () => {
+        imgA.onerror = null;
+        imgA.src = isMobileViewport() ? FALLBACK_MOBILE_POSTER : FALLBACK_DESKTOP_POSTER;
+      };
+      imgA.src = heroFellBack
+        ? (isMobileViewport() ? FALLBACK_MOBILE_POSTER : FALLBACK_DESKTOP_POSTER)
+        : (isMobileViewport() ? MOBILE_POSTER : DESKTOP_POSTER);
       imgA.classList.remove('opacity-0');
       // Slow zoom + drift on the hero photo (mobile poster especially):
       // visible movement, transform-only (2026-12-11 Hernan request).
@@ -79,8 +95,12 @@ export function createHeroShowcase(_state) {
     if (!videoEl) return;
 
     const isMobile = isMobileViewport();
-    const targetSrc = isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO;
-    const targetPoster = isMobile ? MOBILE_POSTER : DESKTOP_POSTER;
+    const targetSrc = heroFellBack
+      ? (isMobile ? FALLBACK_MOBILE_VIDEO : FALLBACK_DESKTOP_VIDEO)
+      : (isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO);
+    const targetPoster = heroFellBack
+      ? (isMobile ? FALLBACK_MOBILE_POSTER : FALLBACK_DESKTOP_POSTER)
+      : (isMobile ? MOBILE_POSTER : DESKTOP_POSTER);
 
     videoEl.muted = true;
     videoEl.defaultMuted = true;
@@ -186,6 +206,13 @@ export function createHeroShowcase(_state) {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = !!(navigator.connection && navigator.connection.saveData);
     if (videoEl) {
+      videoEl.addEventListener('error', () => {
+        if (!heroFellBack) {
+          heroFellBack = true;
+          activeSourceUrl = '';
+          syncVideoSource({ autoplay: true });
+        }
+      }, true);
       if (reduced || saveData) {
         // Reduced-motion / data-saver: poster photo only, no download.
         isVideoPaused = true;

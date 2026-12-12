@@ -12,17 +12,18 @@ body {
   background-color: #140F0C;
   color: #FAF3E8;
   background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(216, 169, 107, 0.08), transparent 70%);
-  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
   letter-spacing: -0.025em;
 }
 
 .font-luxury {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
   letter-spacing: -0.015em;
 }
 
@@ -33,7 +34,7 @@ body {
 .editorial-watermark {
   pointer-events: none;
   user-select: none;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
   letter-spacing: -0.03em;
 }
 
@@ -484,7 +485,7 @@ main section h2.font-luxury { letter-spacing: -0.015em; }
 /* Hero: full viewport, giant headline */
 .ed-hero { min-height: 100svh; }
 #studio-3d h1[data-i18n="hero_min_title"] {
-  font-size: clamp(54px, 10.5vw, 132px) !important;
+  font-size: clamp(50px, 9.5vw, 118px) !important;
   line-height: 0.94 !important;
   letter-spacing: -0.025em !important;
 }
@@ -498,7 +499,7 @@ main section h2.font-luxury { letter-spacing: -0.015em; }
    2026-12-11, Sandbar Trips). */
 main section h2.font-luxury.text-5xl,
 main section h2.font-luxury.sm\:text-6xl {
-  font-size: clamp(48px, 7vw, 88px) !important;
+  font-size: clamp(44px, 6.5vw, 80px) !important;
   line-height: 0.98 !important;
   letter-spacing: -0.02em !important;
   font-weight: 400 !important;
@@ -558,7 +559,7 @@ html[data-theme="light"] .ed-fleet { background-color: #14486B !important; }
 .ed-break { height: 78vh !important; }
 .ed-giant {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-family: 'Geist','Inter',system-ui,sans-serif; font-weight: 600;
+  font-family: 'Schibsted Grotesk',system-ui,sans-serif; font-weight: 600;
   font-size: clamp(72px, 17vw, 260px); letter-spacing: 0.08em; line-height: 1;
   color: rgba(247,241,230,0.16); pointer-events: none; user-select: none; z-index: 1;
 }
@@ -581,7 +582,7 @@ html[data-theme="light"] .ed-fleet { background-color: #14486B !important; }
 .ed-footer .font-display { font-size: clamp(3.4rem, 15.5vw, 15rem) !important; }
 
 /* Landing pages: same editorial treatment */
-.lp-hero h1 { font-size: clamp(50px, 9vw, 116px) !important; line-height: 0.96 !important; letter-spacing: -0.02em !important; }
+.lp-hero h1 { font-size: clamp(46px, 8.5vw, 104px) !important; line-height: 0.96 !important; letter-spacing: -0.02em !important; }
 .lp-hero { min-height: 92svh; }
 main section h2.font-luxury { font-weight: 400; }
 
